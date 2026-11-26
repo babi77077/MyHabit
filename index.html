@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Шинэ Би</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0a0d2a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Шинэ Би">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&family=Playfair+Display:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff7f3;--card:#fff;--ink:#2a1d33;--mut:#8a7a8f;--line:#f1e3e6;--plum:#5b2a6e;--rose:#e85d8a;--gold:#d4a24c;--ok:#3fb68b;--soft:#fbeef2;--sh:0 8px 24px rgba(91,42,110,.08)}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:radial-gradient(600px 340px at 100% -5%,#ffe0ea 0,transparent 70%),radial-gradient(500px 300px at -10% 10%,#f3e6ff 0,transparent 70%),var(--bg);color:var(--ink);font:16.5px/1.5 Nunito,system-ui,-apple-system,sans-serif;padding-bottom:calc(86px + env(safe-area-inset-bottom));-webkit-tap-highlight-color:transparent;min-height:100vh}
+h1,h2,h3,.serif{font-family:"Playfair Display",Georgia,serif;letter-spacing:-.2px;margin:0}
+h1{font-size:28px}h2{font-size:22px;margin:22px 0 10px}h3{font-size:18px}
+button{font:inherit;font-weight:800;border:0;cursor:pointer;border-radius:999px;padding:11px 18px;background:var(--plum);color:#fff;box-shadow:0 4px 0 #3d1a4b;transition:transform .1s,box-shadow .1s}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 #3d1a4b}
+button.rose{background:var(--rose);box-shadow:0 4px 0 #b83d66}
+button.gold{background:var(--gold);box-shadow:0 4px 0 #a37a2f}
+button.ghost{background:#fff;color:var(--plum);border:2px solid var(--line);box-shadow:0 3px 0 var(--line)}
+button.sm{padding:7px 13px;font-size:14px}
+button:disabled{opacity:.45;cursor:default;transform:none}
+input,select,textarea{font:inherit;width:100%;padding:11px 14px;border:2px solid var(--line);border-radius:16px;background:#fff;color:var(--ink);outline:none}
+input:focus,select:focus,textarea:focus{border-color:#e7b3c6}
+label{font-weight:800;font-size:14px;color:var(--mut);display:block;margin:10px 0 4px}
+main{max-width:720px;margin:0 auto;padding:14px 16px}
+header{padding:calc(10px + env(safe-area-inset-top)) 16px 4px;max-width:720px;margin:0 auto;display:flex;align-items:center;gap:10px}
+.logo{display:flex;align-items:center;gap:9px;font-family:"Playfair Display",serif;font-weight:800;font-size:22px;color:var(--plum)}
+.logo i{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;font-style:normal;color:#fff;background:linear-gradient(135deg,var(--plum),var(--rose));box-shadow:0 4px 12px rgba(232,93,138,.35);font-size:18px}
+.sp{flex:1}
+.ptsb{background:#fff;border:2px solid #d6e8f8;border-radius:999px;padding:5px 12px;font-weight:900;color:#2f7fc8}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:16px;margin:12px 0;box-shadow:var(--sh)}
+.hero{border-radius:28px;padding:20px;color:#fff;background:linear-gradient(140deg,#5b2a6e,#8e3a7e 55%,#e85d8a);box-shadow:0 16px 34px -14px #8e3a7e;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,#ffffff38,transparent 70%)}
+.hero>*{position:relative;z-index:1}
+.hero .mut{color:#ffffffcc}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.mut{color:var(--mut)}.small{font-size:14px}.tiny{font-size:12.5px}
+.ring{width:96px;height:96px;flex:none}
+.lvl{display:inline-flex;gap:6px;align-items:center;background:#ffffff26;border:1px solid #ffffff44;border-radius:999px;padding:4px 12px;font-weight:800;font-size:14px}
+.bar{height:9px;border-radius:9px;background:#ffffff33;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#ffd37a,#fff);border-radius:9px}
+.bar.lt{background:#f6e7ec}.bar.lt i{background:linear-gradient(90deg,var(--rose),var(--gold))}
+.quote{display:flex;gap:12px;align-items:flex-start;background:linear-gradient(135deg,#fff,#fff3e3);border:2px solid #f6dcb4;border-radius:22px;padding:14px 16px;margin:12px 0}
+.quote .qe{font-size:30px;flex:none;line-height:1}
+.quote b{display:block;font-family:"Playfair Display",serif;font-size:17px;line-height:1.35;color:#5a3a1a}
+.quote span{display:block;color:#9a7a55;font-size:13.5px;margin-top:4px;font-weight:700}
+.warn{background:#fff0f3;border:2px dashed #f4a9c0;border-radius:20px;padding:12px 14px;margin:12px 0;font-weight:700;color:#a33a63}
+.cat{margin:18px 0 6px;display:flex;align-items:center;gap:8px;font-weight:900;color:var(--c)}
+.cat .cb{font-size:12px;background:color-mix(in srgb,var(--c) 14%,#fff);color:var(--c);border-radius:999px;padding:2px 9px}
+.hab{display:flex;align-items:center;gap:12px;background:#fff;border:2px solid var(--line);border-radius:22px;padding:11px 13px;margin:8px 0;cursor:pointer;user-select:none;transition:background .15s,border-color .15s,transform .1s;box-shadow:0 3px 0 var(--line)}
+.hab:active{transform:translateY(2px)}
+.hab .hi{width:44px;height:44px;border-radius:15px;display:grid;place-items:center;font-size:23px;background:color-mix(in srgb,var(--c) 13%,#fff);flex:none}
+.hab b{display:block;font-weight:800;line-height:1.25}
+.hab .pp{font-size:12.5px;color:var(--mut);font-weight:700}
+.hab .ck{margin-left:auto;width:32px;height:32px;border-radius:50%;border:2.5px solid #e6cfd8;display:grid;place-items:center;flex:none;font-weight:900;color:#fff}
+.hab.on{background:color-mix(in srgb,var(--c) 9%,#fff);border-color:color-mix(in srgb,var(--c) 45%,#fff);box-shadow:0 3px 0 color-mix(in srgb,var(--c) 45%,#fff)}
+.hab.on .ck{background:var(--c);border-color:var(--c)}
+.hab.on b{text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--c) 50%,transparent)}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:50;background:#ffffffee;backdrop-filter:blur(14px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+nav a{display:flex;flex-direction:column;align-items:center;gap:1px;text-decoration:none;color:var(--mut);font-size:11.5px;font-weight:800;padding:5px 0;border-radius:16px}
+nav a span{font-size:22px;line-height:1.1}
+nav a.on{color:var(--plum);background:var(--soft)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.rw{background:#fff;border:2px solid var(--line);border-radius:22px;padding:14px;display:flex;flex-direction:column;gap:6px;box-shadow:0 3px 0 var(--line)}
+.rw .re{font-size:34px;line-height:1}
+.rw b{line-height:1.25}
+.rw .cost{font-weight:900;color:#2f7fc8}
+.pill{display:inline-block;border-radius:999px;padding:3px 10px;font-size:12.5px;font-weight:800;background:var(--soft);color:var(--plum)}
+.li{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px dashed var(--line)}.li:last-child{border-bottom:0}
+.li .x{margin-left:auto}
+.stat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stat div{background:#fff;border:1px solid var(--line);border-radius:18px;padding:10px;text-align:center}
+.stat b{display:block;font-size:22px;font-weight:900;color:var(--plum)}
+.stat span{font-size:12px;color:var(--mut);font-weight:700}
+.heat{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.heat i{aspect-ratio:1;border-radius:8px;background:#f6e7ec;display:block}
+.days{display:flex;gap:6px;flex-wrap:wrap}
+.days label{margin:0;display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;border:2px solid var(--line);color:var(--ink);cursor:pointer;font-size:13px}
+.days input{display:none}.days label:has(input:checked){background:var(--plum);color:#fff;border-color:var(--plum)}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{background:#fff;color:var(--ink);border:2px solid var(--line);box-shadow:none;padding:7px 12px;font-size:14px}
+.seg button.on{background:var(--plum);color:#fff;border-color:var(--plum)}
+.mood{display:flex;gap:6px}.mood button{flex:1;font-size:24px;padding:8px 0;background:#fff;border:2px solid var(--line);box-shadow:none}.mood button.on{background:#fff3e3;border-color:var(--gold)}
+.goal{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px dashed var(--line);cursor:pointer}
+.goal .gc{width:26px;height:26px;border-radius:9px;border:2.5px solid #e6cfd8;flex:none;display:grid;place-items:center;color:#fff;font-weight:900;font-size:14px;margin-top:1px}
+.goal.on .gc{background:var(--ok);border-color:var(--ok)}.goal.on span{text-decoration:line-through;color:var(--mut)}
+.pillar{border-radius:22px;padding:14px;color:#fff;background:linear-gradient(140deg,var(--a),var(--b))}
+.pillar b{display:block;font-family:"Playfair Display",serif;font-size:18px}
+.pillar ul{margin:6px 0 0;padding-left:18px;font-size:14.5px}
+.modal{position:fixed;inset:0;z-index:90;background:rgba(42,29,51,.45);backdrop-filter:blur(4px);display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--bg);width:100%;max-width:720px;max-height:88vh;overflow:auto;border-radius:28px 28px 0 0;padding:18px 16px calc(20px + env(safe-area-inset-bottom))}
+.cheer{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top));transform:translate(-50%,-170%);z-index:99;display:flex;gap:12px;align-items:center;width:min(92vw,460px);padding:14px 16px;border-radius:22px;color:#fff;background:linear-gradient(135deg,#5b2a6e,#e85d8a);box-shadow:0 16px 40px rgba(91,42,110,.4);transition:transform .45s cubic-bezier(.2,1.3,.4,1)}
+.cheer.on{transform:translate(-50%,0)}
+.cheer .ce{font-size:34px;flex:none}.cheer b{display:block;line-height:1.3}.cheer small{display:block;opacity:.9;margin-top:2px}
+.toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:16px;font-weight:800;z-index:98;opacity:0;transition:.3s;pointer-events:none}
+.toast.on{opacity:1}
+.empty{text-align:center;color:var(--mut);padding:18px}
+.fx{animation:fx .35s ease}@keyframes fx{from{opacity:0;transform:translateY(8px)}}
+.tree{background:linear-gradient(180deg,#eef8ff,#fff7f3 70%);border:1px solid var(--line);border-radius:28px;padding:12px 12px 10px;margin:4px 0 12px;box-shadow:var(--sh)}
+.tree svg{width:100%;height:auto;display:block}
+.tree .ap{cursor:pointer}.tree .fut{opacity:.55}
+.tree .tdy{animation:tp 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes tp{50%{transform:scale(1.35)}}
+.tlg{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;font-size:12.5px;font-weight:800;color:var(--mut);margin-top:4px}
+.tlg i{display:inline-block;width:11px;height:11px;border-radius:50%;vertical-align:-1px;margin-right:4px;border:1px solid #e5b9bf}
+
+/* ===== Сонгодог урлагийн галерей ===== */
+:root{--bg:#f4ede0;--card:#fffdf8;--ink:#2b2220;--mut:#7d6f63;--line:#e4d5bb;--plum:#5a1e2e;--rose:#a8455a;--gold:#b08a3c;--ok:#5f8a62;--soft:#f5e9e2;--sh:0 12px 28px rgba(70,40,20,.12);--frame:linear-gradient(135deg,#8a6a2a,#e6c77a 30%,#a8823a 55%,#f1d792 75%,#8a6a2a)}
+body{background:radial-gradient(700px 360px at 50% -8%,#fffaf0 0,transparent 70%),repeating-linear-gradient(0deg,rgba(120,90,50,.035) 0 1px,transparent 1px 4px),repeating-linear-gradient(90deg,rgba(120,90,50,.025) 0 1px,transparent 1px 5px),#f1e8d8!important}
+h1,h2,h3,.serif,.logo{font-family:"Cormorant Garamond","Playfair Display",Georgia,serif!important;font-weight:700}
+h1{font-size:32px}h2{font-size:26px}h3{font-size:21px}
+.logo{font-size:26px!important;color:var(--plum)!important;letter-spacing:.5px}
+.logo i{border-radius:50%!important;background:var(--frame)!important;color:#5a1e2e!important;box-shadow:0 2px 8px rgba(120,80,20,.35)!important}
+.ptsb{border-color:#e6d3a8!important;background:#fffdf6!important}
+.card{border-radius:6px!important;border:1px solid #cdb27a!important;box-shadow:0 0 0 5px #fffdf8,0 0 0 6px #d9c18b,var(--sh)!important;margin:18px 6px!important}
+button{background:var(--plum);box-shadow:0 0 0 1.5px #c9a65e inset,0 4px 0 #3a1019}
+button:active{box-shadow:0 0 0 1.5px #c9a65e inset,0 1px 0 #3a1019}
+button.rose{background:var(--rose);box-shadow:0 0 0 1.5px #e4c58a inset,0 4px 0 #7a2c3c}
+button.gold{background:var(--frame);color:#3a2410;box-shadow:0 4px 0 #7a5a20}
+button.ghost{background:#fffdf8;color:var(--plum);border:1.5px solid #d9c18b;box-shadow:0 3px 0 #e8dcc2}
+.hero{background:radial-gradient(circle at 80% 0,#8a2f45 0,transparent 55%),repeating-linear-gradient(45deg,rgba(255,255,255,.03) 0 6px,transparent 6px 14px),linear-gradient(160deg,#4a1624,#6b2433)!important;border-radius:6px!important;box-shadow:0 0 0 4px #4a1624,0 0 0 8px #c9a65e,0 0 0 9px #8a6a2a,var(--sh)!important;margin:18px 8px!important}
+.hero h1{font-size:34px}
+.lvl{border-color:#e4c58a!important;color:#ffe9b8}
+.quote{border-radius:4px!important;background:#fffcf3!important;border:1px solid #cdb27a!important;box-shadow:0 0 0 4px #fffcf3,0 0 0 5px #e0cc9c}
+.quote b{font-family:"Cormorant Garamond",Georgia,serif!important;font-style:italic;font-size:21px!important;color:#3a2a20!important}
+.quote span{color:#9a7a45!important;letter-spacing:.5px}
+.hab{border-radius:10px!important;border:1px solid #e0cfa8!important;box-shadow:0 2px 0 #eadfc6!important;background:#fffdf8!important}
+.hab.on{background:color-mix(in srgb,var(--c) 7%,#fffdf8)!important;border-color:color-mix(in srgb,var(--c) 50%,#e0cfa8)!important}
+.hab .hi{border-radius:50%!important}
+.cat{font-family:"Cormorant Garamond",serif;font-size:21px}
+.warn{border-radius:6px!important;background:#fbf0ec!important;border-color:#d9a3a8!important}
+nav{background:#fffaf0f2!important;border-top:2px solid #d9c18b!important;grid-template-columns:repeat(7,1fr)!important;padding-left:2px!important;padding-right:2px!important}
+nav a{font-size:9.8px!important;letter-spacing:-.2px}nav a span{font-size:20px!important}nav a.on{background:#f3e3d6!important;color:var(--plum)!important}
+.tree{border-radius:6px!important;background:linear-gradient(180deg,#f7f0dc,#fffdf8)!important;border:1px solid #cdb27a!important;box-shadow:0 0 0 5px #fffdf8,0 0 0 6px #d9c18b,var(--sh)!important;margin:18px 6px!important}
+.rw{border-radius:8px!important;border:1px solid #e0cfa8!important;box-shadow:0 0 0 3px #fffdf8,0 0 0 4px #e8d8b0!important;background:#fffdf8!important}
+.pillar{border-radius:6px!important;box-shadow:0 0 0 3px #fffdf8,0 0 0 4px #d9c18b}
+.sheet{background:#f6efe1!important;border-top:3px solid #c9a65e}
+/* алтан жааз — өнөөдрийн танхим */
+.frame{margin:10px 4px 18px;padding:12px;background:var(--frame);border-radius:4px;box-shadow:0 14px 30px rgba(60,30,10,.28),inset 0 0 0 2px #6e5420}
+.frin{background:#2a1a10;padding:6px;box-shadow:inset 0 0 0 2px #f1d792}
+.scene{display:block;width:100%;height:auto}
+.plaque{margin:10px auto 0;max-width:94%;background:linear-gradient(#fffaf0,#f3e7c8);border:1px solid #8a6a2a;border-radius:3px;padding:8px 12px;text-align:center;color:#3a2a20}
+.plaque .tiny{letter-spacing:2.5px;color:#8a6a2a;font-weight:800}
+.plaque b{display:block;font-family:"Cormorant Garamond",serif;font-size:22px;margin:2px 0}
+.plaque p{margin:2px 0 0;font-size:13.5px;line-height:1.45}
+/* ус */
+.cups{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin-top:10px}
+.cup{all:unset;cursor:pointer;display:grid;place-items:center;padding:2px}
+.cup svg{width:100%;max-width:34px;height:auto}
+.cup .wf{fill:transparent;transition:fill .25s}.cup.on .wf{fill:#7fb9dc}
+/* сэрүүлэг */
+.note-box{background:#fffcf3;border:1px dashed #c9a65e;border-radius:6px;padding:10px 12px;font-size:14px;margin:10px 4px}
+.al .ali,.ali{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:24px;background:#f5e9d6;flex:none;box-shadow:inset 0 0 0 1.5px #d9c18b}
+.ali.big{width:84px;height:84px;font-size:44px;margin:0 auto 8px}
+.al.off{opacity:.55}
+.sw{position:relative;width:52px;height:30px;margin:0;flex:none}.sw input{display:none}
+.sw span{position:absolute;inset:0;border-radius:999px;background:#e2d6c0;transition:.2s}.sw span:after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0003;transition:.2s}
+.sw input:checked+span{background:var(--plum)}.sw input:checked+span:after{left:25px}
+.ring-al{text-align:center;padding:10px 0}
+
+/* хуанли */
+.cgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:8px}
+.cgrid.head span{text-align:center;font-size:12px;font-weight:800;color:var(--mut)}
+.cd{all:unset;box-sizing:border-box;cursor:pointer;aspect-ratio:1/1.08;border-radius:6px;background:#fffdf8;border:1px solid #e8dcc2;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:4px 2px 4px;position:relative}
+.cd.emp{background:transparent;border:0;cursor:default}
+.cd .dnum{font-weight:800;font-size:14px;line-height:1}
+.cd.tdy{border:2px solid var(--gold);background:#fff7e6}
+.cd.sel{background:var(--plum);border-color:var(--plum);color:#fff}
+.cd.sel .hb2{background:#ffffff33}
+.dots{display:flex;gap:2px;align-items:center;min-height:12px}
+.dn,.dn.lg{display:inline-block;width:7px;height:7px;border-radius:50%;background:#7a5aa8}
+.dp,.dp.lg{display:inline-grid;place-items:center;min-width:12px;height:12px;border-radius:6px;background:var(--gold);color:#fff;font-size:9px;font-weight:900;font-style:normal;padding:0 2px}
+.hb2{width:80%;height:4px;border-radius:3px;background:#f0e4d8;overflow:hidden}.hb2 i{display:block;height:100%;background:#d0394f}
+.hbl{display:inline-block;width:18px;height:4px;border-radius:3px;background:linear-gradient(90deg,#d0394f 60%,#f0e4d8 60%);vertical-align:middle}
+.pl{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px dashed var(--line)}
+.pl .pck{all:unset;cursor:pointer;width:26px;height:26px;border-radius:50%;border:2px solid #d9c18b;display:grid;place-items:center;flex:none;color:#fff;font-weight:900}
+.pl.on .pck{background:var(--ok);border-color:var(--ok)}.pl.on .ptx{text-decoration:line-through;color:var(--mut)}
+.ptm{font-weight:900;color:var(--plum);min-width:44px;font-size:14px}.ptx{flex:1;line-height:1.3}
+textarea{font-family:"Cormorant Garamond",Georgia,serif!important;font-size:19px!important;line-height:1.5;background:repeating-linear-gradient(#fffdf8 0 30px,#eadfc8 30px 31px)!important}
+/* ===================== v5: Шөнийн тэнгэр · болор тунгалаг ===================== */
+:root{color-scheme:dark;--bg:#080b22;--card:rgba(255,255,255,.07);--ink:#f5f1ff;--mut:#b9b2dc;--line:rgba(255,255,255,.14);--plum:#d8cbff;--rose:#ff9cc2;--gold:#ecc56f;--ok:#6fe0aa;--soft:rgba(255,255,255,.08);
+ --glass:linear-gradient(150deg,rgba(255,255,255,.15),rgba(255,255,255,.04) 45%,rgba(190,170,255,.07));--gl-b:1px solid rgba(255,255,255,.19);
+ --gl-sh:inset 0 1px 0 rgba(255,255,255,.32),inset 0 -1px 0 rgba(255,255,255,.05),0 0 0 1px rgba(236,197,111,.10),0 22px 44px -24px rgba(0,0,0,.85)}
+html{background:#070a1f}
+html body{background:radial-gradient(900px 500px at 85% -10%,rgba(120,80,200,.38),transparent 60%),radial-gradient(700px 520px at -10% 30%,rgba(40,90,190,.30),transparent 65%),radial-gradient(800px 600px at 60% 110%,rgba(170,60,140,.22),transparent 60%),linear-gradient(180deg,#060920 0%,#0c1036 45%,#171245 100%)!important;background-attachment:fixed!important;color:var(--ink)}
+#sky{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+#sky i{position:absolute;left:0;top:0;width:1px;height:1px;border-radius:50%;background:transparent}
+#sky .s2{animation:tw 4.5s ease-in-out infinite}#sky .s3{animation:tw 7s ease-in-out infinite 1.3s;filter:drop-shadow(0 0 2px #fff)}
+@keyframes tw{50%{opacity:.35}}
+#sky .moon{position:absolute;right:5vw;top:14vh;width:40px;height:40px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fffbe9,#f0dca0 60%,#d9bd72);box-shadow:0 0 40px 10px rgba(255,230,160,.22),0 0 120px 40px rgba(180,160,255,.12);opacity:.5}
+#sky .moon:after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 70% 60%,rgba(170,140,90,.25) 0 6px,transparent 7px),radial-gradient(circle at 40% 72%,rgba(170,140,90,.2) 0 4px,transparent 5px)}
+#sky .shoot{position:absolute;width:120px;height:1.6px;background:linear-gradient(90deg,#fff,rgba(255,255,255,0));border-radius:2px;opacity:0;transform:rotate(-28deg)}
+#sky .shoot.go{animation:shoot 1.3s ease-out}
+@keyframes shoot{0%{opacity:0;transform:rotate(-28deg) translateX(0)}12%{opacity:1}100%{opacity:0;transform:rotate(-28deg) translateX(-340px)}}
+@media (prefers-reduced-motion:reduce){#sky *{animation:none!important}}
+header,main{position:relative;z-index:1}
+/* гарчиг */
+html body h1{color:#fbefcf;text-shadow:0 0 22px rgba(236,197,111,.35)}
+html body h2,html body h3{color:#f3e9ff}
+html body .logo{color:#f6e3a8!important;text-shadow:0 0 18px rgba(236,197,111,.4)}
+html body .ptsb{background:rgba(255,255,255,.08)!important;border:1px solid rgba(160,210,255,.4)!important;color:#bfe6ff;backdrop-filter:blur(10px)}
+/* болор карт */
+html body .card,html body .tree,html body .rw,html body .stat div,html body .kpi div,html body .mq,html body .quote{background:var(--glass)!important;border:var(--gl-b)!important;box-shadow:var(--gl-sh)!important;backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);border-radius:24px!important;color:var(--ink)}
+html body .card,html body .tree{margin:14px 0!important;position:relative}
+html body .card:before,html body .tree:before,html body .mq:before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.07) 42%,transparent 54%)}
+html body .hero{background:radial-gradient(circle at 88% 8%,rgba(255,228,160,.4),transparent 38%),radial-gradient(circle at 10% 100%,rgba(255,140,200,.25),transparent 50%),linear-gradient(140deg,#1d2266,#3b2a86 55%,#7a3f96)!important;border:1px solid rgba(255,255,255,.25);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 24px 50px -24px rgba(120,80,255,.7)!important;border-radius:28px!important}
+html body .hero:after{background:radial-gradient(circle,rgba(255,255,255,.28),transparent 70%)}
+html body .hero:before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background-image:radial-gradient(1.2px 1.2px at 20% 30%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 70% 20%,#fff 50%,transparent 51%),radial-gradient(1.4px 1.4px at 45% 75%,#ffeebb 50%,transparent 51%),radial-gradient(1px 1px at 85% 60%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 30% 85%,#fff 50%,transparent 51%);opacity:.8}
+html body .lvl{background:rgba(255,255,255,.12)!important}
+/* товч */
+html body button:where(:not(.cd,.cup,.pck,.chip)){background:linear-gradient(135deg,#9b86ff,#c872d8);color:#fff;border:0;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 8px 20px -8px rgba(170,120,255,.8)}
+html body button:where(:not(.cd,.cup,.pck,.chip)):active{transform:translateY(2px)}
+html body button.rose{background:linear-gradient(135deg,#ff9ec4,#c870d8);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 8px 20px -8px rgba(255,120,190,.8)}
+html body button.gold{background:linear-gradient(135deg,#fff0bf,#e8bf62 55%,#c9963f);color:#2a1906;box-shadow:inset 0 1px 0 #fff,0 8px 22px -8px rgba(236,197,111,.85)}
+html body button.ghost{background:rgba(255,255,255,.08);color:var(--ink);border:1px solid rgba(255,255,255,.24);box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
+html body .seg button{background:rgba(255,255,255,.06);color:var(--ink);border:1px solid rgba(255,255,255,.2);box-shadow:none}
+html body .seg button.on{background:linear-gradient(135deg,#f6e3a8,#d9a84e);color:#2a1906;border-color:transparent}
+html body .seg.sm2 button{padding:5px 9px;font-size:12px}
+html body .mood button{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.2);box-shadow:none}
+html body .mood button.on{background:rgba(236,197,111,.25);border-color:#ecc56f;box-shadow:0 0 16px rgba(236,197,111,.35)}
+/* оролт */
+html body input,html body select,html body textarea{background:rgba(255,255,255,.07)!important;color:var(--ink)!important;border:1px solid rgba(255,255,255,.2)!important;border-radius:16px}
+html body input:focus,html body select:focus,html body textarea:focus{border-color:#ecc56f!important;box-shadow:0 0 0 3px rgba(236,197,111,.18)}
+html body textarea{background:repeating-linear-gradient(rgba(255,255,255,.035) 0 30px,rgba(255,255,255,.12) 30px 31px)!important}
+html body input::placeholder,html body textarea::placeholder{color:rgba(220,212,255,.45)}
+option,optgroup{background:#151a45;color:#f5f1ff}
+html body label{color:var(--mut)}
+/* элементүүд */
+html body .pill{background:rgba(255,255,255,.1);color:#f6e3a8;border:1px solid rgba(236,197,111,.25)}
+html body .bar.lt{background:rgba(255,255,255,.12)}html body .bar.lt i{background:linear-gradient(90deg,#b9a2ff,#ecc56f)}
+html body .li,html body .pl,html body .goal{border-bottom:1px dashed rgba(255,255,255,.12)}
+html body .quote b{color:#fff6dd!important}html body .quote span{color:#ecc56f!important}
+html body .warn{background:rgba(255,120,170,.1)!important;border:1px dashed rgba(255,160,200,.45)!important;color:#ffd0e2}
+html body .note-box{background:rgba(236,197,111,.08);border:1px dashed rgba(236,197,111,.5);color:var(--ink)}
+html body .cat{color:color-mix(in srgb,var(--c) 70%,#fff)}
+html body .cat .cb{background:color-mix(in srgb,var(--c) 28%,transparent);color:#fff}
+html body .hab{background:var(--glass)!important;border:var(--gl-b)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.22)!important;border-radius:18px!important;backdrop-filter:blur(14px)}
+html body .hab .hi{background:color-mix(in srgb,var(--c) 30%,rgba(255,255,255,.05))}
+html body .hab .ck{border-color:rgba(255,255,255,.35)}
+html body .hab.on{background:linear-gradient(150deg,color-mix(in srgb,var(--c) 30%,transparent),rgba(255,255,255,.05))!important;border-color:color-mix(in srgb,var(--c) 60%,transparent)!important;box-shadow:0 0 18px -4px color-mix(in srgb,var(--c) 70%,transparent)!important}
+html body .hab .pp{color:var(--mut)}
+html body .ali{background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(236,197,111,.45)}
+html body .sw span{background:rgba(255,255,255,.18)}html body .sw input:checked+span{background:linear-gradient(135deg,#9b86ff,#c872d8)}
+html body .days label{border:1px solid rgba(255,255,255,.25);color:var(--ink)}html body .days label:has(input:checked){background:linear-gradient(135deg,#9b86ff,#c872d8);border-color:transparent}
+html body .goal .gc{border-color:rgba(255,255,255,.35)}
+html body .stat b{color:#f6e3a8}
+html body .rw .cost{color:#9fe3ff}
+html body .heat i{background:rgba(255,255,255,.07)}
+html body nav{background:rgba(10,12,40,.72)!important;border-top:1px solid rgba(236,197,111,.35)!important;backdrop-filter:blur(20px) saturate(160%)}
+html body nav a{color:#a9a2d0}html body nav a.on{background:rgba(255,255,255,.1)!important;color:#f6e3a8!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
+html body .modal{background:rgba(3,4,20,.6)}
+html body .sheet{background:linear-gradient(180deg,#1a1d52,#0f1236)!important;border-top:1px solid rgba(236,197,111,.6);color:var(--ink)}
+html body .cheer{background:linear-gradient(135deg,rgba(40,38,120,.94),rgba(130,60,160,.94));border:1px solid rgba(255,255,255,.3);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 18px 44px rgba(0,0,0,.5);backdrop-filter:blur(12px)}
+html body .cheer b{font-family:"Cormorant Garamond",Georgia,serif;font-size:19px}
+html body .toast{background:rgba(20,22,66,.95);border:1px solid rgba(255,255,255,.2)}
+html body .plaque,html body .plaque b,html body .plaque p{color:#2b2220}
+html body .frame{box-shadow:0 18px 40px rgba(0,0,0,.6),0 0 40px -10px rgba(236,197,111,.35),inset 0 0 0 2px #6e5420}
+html body .tree{background:radial-gradient(260px 140px at 50% 100%,rgba(120,200,140,.15),transparent 70%),var(--glass)!important}
+html body .tree b.serif{color:#f6e3a8!important}
+html body .tlg{color:var(--mut)}
+html body .mut{color:var(--mut)}
+html body a{color:#cbbcff}
+/* урмын үг */
+.mtv{display:grid;gap:10px;margin:14px 0}
+html body .mq{padding:16px 18px;position:relative;overflow:hidden}
+.mq .mh{display:flex;justify-content:space-between;font-size:12.5px;font-weight:900;letter-spacing:1.5px;color:#f6e3a8;text-transform:uppercase}
+.mq .mn{opacity:.6;letter-spacing:0}
+.mq b{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:22px;line-height:1.32;margin-top:6px;color:#fffaf0}
+.mq .au{display:block;margin-top:6px;font-size:13px;font-weight:700;color:#ecc56f}
+html body .mq.ev{background:radial-gradient(200px 80px at 90% 0,rgba(180,160,255,.22),transparent 70%),var(--glass)!important}
+.mq.lock b{font-style:normal;font-size:17px;opacity:.75}
+/* ахиц */
+.chart{width:100%;height:auto;display:block;margin-top:8px}.cpt{cursor:pointer}
+.kpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}
+html body .kpi div{padding:12px 6px;text-align:center;border-radius:18px!important}
+.kpi b{display:block;font-size:19px;font-weight:900;color:#fff6dd}.kpi span{font-size:11.5px;color:var(--mut);font-weight:700}
+.kpi .up{color:#7ff0b8}.kpi .dn2{color:#ffa3c4}
+.cbar{margin:10px 0}.cb2{height:10px;border-radius:10px;background:rgba(255,255,255,.1);overflow:hidden;margin-top:4px}.cb2 i{display:block;height:100%;border-radius:10px;background:linear-gradient(90deg,color-mix(in srgb,var(--c) 60%,#fff),var(--c));box-shadow:0 0 12px var(--c)}
+.wkb{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:10px;text-align:center}
+.wkb .wv{display:flex;align-items:flex-end;height:70px;border-radius:12px;background:rgba(255,255,255,.06);overflow:hidden;border:1px solid rgba(255,255,255,.1)}
+.wkb .wv i{display:block;width:100%;background:linear-gradient(0deg,#9b86ff,#ecc56f);border-radius:10px 10px 0 0;box-shadow:0 0 14px rgba(236,197,111,.4)}
+.wkb b{display:block;font-size:12px;margin-top:3px}.wkb small{font-size:11px;color:var(--mut);font-weight:800}
+.wkb .td .wv{border-color:#ecc56f;box-shadow:0 0 12px rgba(236,197,111,.35)}
+.hero.pg .ring{width:104px;height:104px}
+/* хуанли+ */
+.cm{font-size:28px;color:#fbefcf}
+.msum{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:12px 0 4px;text-align:center}
+.msum div{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:7px 2px}
+.msum b{display:block;font-size:16px;color:#fff6dd}.msum span{font-size:11px;color:var(--mut);font-weight:700}
+html body .cd{background:linear-gradient(180deg,rgba(236,197,111,calc(var(--p)*.55)),rgba(155,134,255,calc(var(--p)*.30)) 70%,rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.13);border-radius:12px;color:var(--ink)}
+html body .cd.fut{opacity:.7}
+html body .cd.emp{background:transparent;border:0}
+html body .cd.tdy{border:1.5px solid #ecc56f;box-shadow:0 0 14px rgba(236,197,111,.45)}
+html body .cd.sel{background:linear-gradient(160deg,#a892ff,#c872d8);border-color:#fff;color:#fff;box-shadow:0 0 18px rgba(200,140,255,.6)}
+html body .cd.full:after{content:"✦";position:absolute;right:3px;top:1px;font-size:9px;color:#fff3c4;text-shadow:0 0 6px #ecc56f}
+.cd .dmo{font-size:10px;line-height:1}
+.dt{display:inline-block;width:6px;height:6px;border-radius:50%}
+html body .dn{background:#d8cbff}
+html body .hb2{background:rgba(255,255,255,.12)}html body .hb2 i{background:linear-gradient(90deg,#ecc56f,#fff3c4)}
+.lgd{justify-content:center;gap:10px;margin-top:10px}.lgd i{vertical-align:0}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.chip{all:unset;cursor:pointer;font-size:13px;font-weight:800;padding:6px 11px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);color:var(--ink)}
+.chip.on{background:color-mix(in srgb,var(--tg,#ecc56f) 35%,transparent);border-color:var(--tg,#ecc56f);box-shadow:0 0 12px -2px var(--tg,#ecc56f)}
+.addp{margin-top:8px;padding:12px;border-radius:18px;background:rgba(255,255,255,.04);border:1px dashed rgba(255,255,255,.18)}
+html body .pl{border-left:3px solid var(--tg,transparent);padding-left:8px}
+html body .pl .pck{border-color:rgba(255,255,255,.4)}html body .pl.on .pck{background:var(--ok);border-color:var(--ok)}
+.tgc{display:inline-block;font-size:11px;font-weight:800;padding:1px 7px;border-radius:999px;background:color-mix(in srgb,var(--tg) 22%,transparent);color:color-mix(in srgb,var(--tg) 70%,#fff);vertical-align:1px}
+.tgc.rp{background:rgba(255,255,255,.08);color:var(--mut)}
+html body .ptm{color:#f6e3a8}
+.agd{display:flex;gap:12px;padding:10px 0;border-bottom:1px dashed rgba(255,255,255,.12);cursor:pointer}.agd:last-child{border-bottom:0}
+.agl{width:62px;flex:none;text-align:center;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:4px 0}
+.agl b{display:block;font-size:20px;color:#fbefcf;font-family:"Cormorant Garamond",serif}.agl span{font-size:10.5px;color:var(--mut);font-weight:800}
+.agi{display:flex;gap:7px;align-items:center;font-size:14.5px;padding:2px 0}.agi i{width:7px;height:7px;border-radius:50%;background:var(--tg);flex:none;box-shadow:0 0 6px var(--tg)}
+/* цомог */
+.alc{margin:6px 0 12px}.alh{font-family:"Cormorant Garamond",serif;font-weight:700;font-size:20px;color:#f6e3a8;margin:8px 0 2px}
+
+</style>
+</head>
+<body>
+<header><div class="logo"><i>❦</i>Шинэ Би</div><span class="sp"></span><span class="ptsb" id="ptsb">💎 0</span></header>
+<main id="app"></main>
+<nav id="nav"></nav>
+<div class="cheer" id="cheer"></div><div class="toast" id="toast"></div><div id="mdl"></div>
+<script>
+(function(){
+/* ---------- туслах ---------- */
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const ds=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const today=()=>ds(new Date());
+const dn=s=>Math.round(new Date(s+'T12:00:00').getTime()/864e5);
+const addDays=(s,n)=>ds(new Date(new Date(s+'T12:00:00').getTime()+n*864e5));
+const uid=()=>Math.random().toString(36).slice(2,9);
+const fmt=n=>Math.round(n).toLocaleString('en').replace(/,/g,' ');
+const WD=['Ня','Да','Мя','Лх','Пү','Ба','Бя'];
+const MONTHS=['1-р сар','2-р сар','3-р сар','4-р сар','5-р сар','6-р сар','7-р сар','8-р сар','9-р сар','10-р сар','11-р сар','12-р сар'];
+/* ---------- ангилал ---------- */
+const CATS={hl:['💪','Эрүүл мэнд','#3fb68b'],gr:['📚','Хөгжил','#5b7cfa'],mi:['🌸','Сэтгэл санаа','#b36be0'],fi:['💰','Санхүү, ажил','#c8902f'],be:['💄','Гоо сайхан','#e85d8a'],sh:['🛍️','Худалдан авалт','#f08a4b'],nw:['✨','Шинэ дадал','#22a8a3']};
+const H=(ic,t,cat,pts,days)=>({id:uid(),ic,t,cat,pts,days:days||null});
+const DEF_H=()=>[
+ H('⏰','06:30-д босох','hl',10),H('💧','2 литр ус уух','hl',5),H('🏃‍♀️','30 минут дасгал хийх','hl',15),H('🥗','Ногоо, жимс идэх','hl',5),H('🌙','23:00-аас өмнө унтах','hl',10),
+ H('🇬🇧','Англи хэл (БАБИ апп)','gr',15),H('📖','20 хуудас ном унших','gr',10),H('🎧','15 минут шинэ зүйл сурах','gr',5),
+ H('🙏','Талархах 3 зүйл бичих','mi',5),H('🧘‍♀️','10 минут амьсгал, бясалгал','mi',5),H('📵','Дэлгэцийн цаг 2 цагаас бага','mi',10),
+ H('🧾','Өдрийн зарлагаа бичих','fi',5),H('🎯','Хамгийн чухал 1 ажлаа хийх','fi',10),H('📝','Маргаашаа төлөвлөх','fi',5),
+ H('🧴','Өглөө, орой арьсаа арчлах','be',5),H('☀️','Нарны тос түрхэх','be',5),H('💅','Үс, хумс, биеэ арчлах','be',10,[0]),
+ H('🛍️','Төлөвлөөгүй юм худалдаж аваагүй','sh',10),
+ H('🤸‍♀️','5 минут сунгалт','nw',5)];
+const R=(ic,t,cost)=>({id:uid(),ic,t,cost});
+const DEF_R=()=>[R('🍰','Амттан идэх эрх',300),R('☕','Дуртай кафедаа кофе',450),R('🎬','Кино үзэх үдэш',750),R('📚','Шинэ ном',1200),R('💆‍♀️','Массаж, гоо сайхны салон',2700),R('💸','Өөртөө 50 000₮-ийн бэлэг',4500),R('👗','Шинэ хувцас',6000)];
+const DEF_G=()=>({m6:['5 км тасралтгүй алхаж/гүйж чаддаг болох','Англи хэл A2 → B1 түвшин','12 ном уншиж дуусгах','Сар бүр орлогынхоо 10%-ийг хуримтлуулах','Өдөр бүр арьс арчлах дадалтай болох','Дэлгэцийн цагийг өдөрт 2 цагаас бага болгох'].map(t=>({t,done:false})),
+ y1:['Англи хэл B2 / IELTS 6.0+','24 ном унших','3 сарын зардалтай тэнцэх нөөц мөнгөтэй болох','Хүч, тэсвэр, эрүүл жинтэй болох','Олны өмнө итгэлтэй илтгэдэг болох','Шинэ ур чадвар эзэмших (жолоо, хөгжим, код гэх мэт)'].map(t=>({t,done:false}))});
+const LV=[[0,'🌱','Эхлэгч'],[500,'🌿','Тууштай'],[1500,'🔥','Сахилгат'],[3500,'💪','Хүчирхэг'],[7000,'🧠','Ухаалаг'],[12000,'✨','Гэрэлт'],[20000,'👑','Дээд зэргийн эмэгтэй']];
+/* ---------- ухаан: ишлэл, зүйр үг, зөвлөгөө ---------- */
+const QUOTES=[
+['Мянган бээрийн аян нэг алхмаас эхэлдэг.','Лао Цзы'],
+['Сахилга бат бол зорилго ба амжилт хоёрын хоорондох гүүр.','Жим Рон'],
+['Бид юуг давтан хийдэг, тэр нь л бид юм. Тиймээс шилдэг байдал бол үйлдэл биш, дадал.','Уилл Дюрант, Аристотелийн санаагаар'],
+['Амжилт бол өдөр бүр давтдаг жижиг хүчин чармайлтуудын нийлбэр.','Роберт Колльер'],
+['Хийгдэж дуусах хүртэл бүх зүйл боломжгүй мэт санагддаг.','Нельсон Мандела'],
+['Урагшлахын нууц бол эхлэх явдал.','Марк Твен'],
+['Амьдралд айх зүйл гэж үгүй, зөвхөн ойлгох зүйл бий.','Мари Кюри'],
+['Эмэгтэй хүн цайны уут шиг: халуун усанд орох хүртлээ хэр хүчтэйгээ мэддэггүй.','Элеонор Рузвельтэд хамааруулдаг'],
+['Ирээдүйг таамаглах хамгийн сайн арга бол түүнийг өөрөө бүтээх.','Питер Друкер'],
+['Хүссэн зүйлдээ хүрэхийн тулд урьд нь хэзээ ч хийж байгаагүй зүйлээ хийх хэрэгтэй.','Мэргэн үг'],
+['Өнөөдрийн хийж буй зүйл чинь маргаашийн чамайг бүтээж байна.','Мэргэн үг']];
+const PROV=[
+['Дусал дусал хуримтлагдаж далай болно.','Монгол зүйр үг'],
+['Хүн болох багаасаа, хүлэг болох унаганаасаа.','Монгол зүйр үг'],
+['Сурсан эрдэм суурин тэвш.','Монгол зүйр үг'],
+['Ажил хийвэл дуустал, давс хийвэл уустал.','Монгол зүйр үг'],
+['Хичээвэл бүтэхгүй юм гэж үгүй.','Монгол зүйр үг'],
+['Нүд айдаг, гар бүтээдэг.','Монгол зүйр үг'],
+['Ганц мод гал болдоггүй, ганц хүн айл болдоггүй.','Монгол зүйр үг'],
+['Эрт боссон хүн нэгийг үзнэ, орой унтсан хүн нэгийг сонсоно.','Монгол зүйр үг'],
+['Хэлсэн үгэндээ эзэн, хийсэн хэрэгтээ хариуцлагатай.','Монгол сургаал']];
+const MINE=[
+['Чи өчигдрийн өөрөөсөө аль хэдийн илүү болсон байна.','💖'],['Залхуурал түр зуурын, бахархал мөнхийн.','🔥'],['Төгс биш, тогтмол байх нь чухал.','🔁'],['Хэцүү байна уу? Тэгвэл чи өсөж байна.','🌱'],
+['Хоёр дахь удаагаа бүү алгас. Нэг алдаа бол осол, хоёр бол шинэ дадал.','⚠️'],['5 минут л эхэл. Эхэлсэн ажил өөрөө үргэлжилдэг.','⏱️'],['Чамин эмэгтэй гэдэг нь гадаад төрх биш, өөрийгөө хүндэлдэг зан.','👑'],
+['Өөрийгөө хайрлах нь өөртөө өгсөн амлалтаа биелүүлэх явдал.','🫶'],['Чиний хүч дадлуудад чинь нуугдаж байна.','💪'],['Мөнгөө хянаж буй эмэгтэй ирээдүйгээ хянаж байна.','💰'],
+['Өнөөдөр тарьсан үр 6 сарын дараа цэцэглэнэ.','🌷'],['Чамайг юу ч зогсоож чадахгүй — зөвхөн чи өөрөө.','🚀'],['Сэтгэл санаа тайван бол шийдвэр ухаалаг.','🧘‍♀️'],['Хамгийн сайн хөрөнгө оруулалт бол өөртөө оруулах хөрөнгө.','📚'],
+['Бусдыг биш, өчигдрийн өөрийгөө гүйц.','🏃‍♀️'],['Ядарсан бол амар, гэхдээ бууж бүү өг.','🌙'],['Чи үүнийг хүртэх ёстой. Үргэлжлүүл!','🌟']];
+const TIPS=[
+['Хэт том биш, жижиг эхэл','Шинэ дадлыг эхний 2 долоо хоногт 2–5 минутаар эхэл. Тогтмол болсны дараа л нэмэгдүүл.'],
+['Хоёр дахь удаагаа бүү алгас','Нэг өдөр алгасах нь хэвийн. Харин дараалан хоёр алгасвал хуучин зуршил буцаж ирдэг.'],
+['Дадлыг дадалд уя','«Шүдээ угаасны дараа 3 талархал бичнэ» гэх мэт байгаа дадал дээрээ шинийг холбо.'],
+['Орчноо өөрчил','Номоо дэрэн дээрээ, усаа ширээн дээрээ, утсаа өөр өрөөнд тавь. Хүсэл зоригоос илүү орчин хүчтэй.'],
+['Өглөөний эхний цаг чинийх','Сэрээд эхний 30 минутад утас бүү үз. Өдрөө өөрөө удирд.'],
+['24 цагийн дүрэм','Төлөвлөөгүй юм авмаар санагдвал 24 цаг хүлээ. Ихэнх хүсэл маргааш нь алга болдог.'],
+['Шагнал нь зорилгоо эсэргүүцэх ёсгүй','Эрүүл хооллох дадлын шагнал нь их хэмжээний амттан биш, жишээ нь гоё аяга, массаж байж болно.'],
+['Өөрийгөө хүнээр нь тодорхойл','«Би гүйх гэж байна» биш, «Би гүйдэг эмэгтэй» гэж хэл. Таних тэмдэг дадлыг хамгаална.'],
+['Оройдоо 2 минут дүгнэ','Юу сайн болсон, маргааш юуг өөрөөр хийх вэ? Энэ 2 минут долоо хоногийг өөрчилнө.'],
+['Нойр бол супер хүч','Сахилга бат ядарсан тархинд ажилладаггүй. 7–8 цаг унт.'],
+['Хамгийн хэцүүгээ эхэлж хий','Өдрийн хамгийн чухал, хэцүү ажлаа өглөө хий. Үлдсэн өдөр хөнгөн өнгөрнө.'],
+['Явцаа харагдуул','Хуудас дээрх ногоон тэмдэг, алмаз чинь тархинд «би чадаж байна» гэсэн дохио өгнө.'],
+['Хэн нэгэнтэй хуваалц','Найз, гэр бүлдээ зорилгоо хэл. Хариуцлага хүлээх хүн байвал тууштай болдог.'],
+['Мэдрэмжийг хүлээх хэрэггүй','Урам зориг үйлдлийн дараа ирдэг. Эхлээд хий, мэдрэмж араас нь дагана.'],
+['«Үгүй» гэж хэлж сур','Зорилгод чинь хамааралгүй урилга, худалдан авалт, цаг үрэх зүйлд эелдгээр татгалз.']];
+/* ---------- төлөв ---------- */
+const KEY='shinebi_v1';
+const fresh=()=>({v:1,ts:0,name:'',start:today(),habits:DEF_H(),log:{},pts:0,earned:0,bonus:{},rewards:DEF_R(),redeemed:[],spend:[],budget:0,wish:[],saved:0,goals:DEF_G(),vision:'Нэг жилийн дараа би хүчирхэг, ухаалаг, чамин, өөртөө итгэлтэй, санхүүгээ хянадаг эмэгтэй болсон байна.',journal:{},lastOpen:''});
+let S=Object.assign(fresh(),{m3:1});try{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(v&&v.v)S=Object.assign(fresh(),v)}catch(e){}
+function migrate(){if(!S.m3){S.rewards.forEach(r=>r.cost*=3);S.m3=1;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}}migrate();
+let DOC=null,svT=null;
+function save(){S.ts=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}clearTimeout(svT);svT=setTimeout(()=>{if(DOC)DOC.set({json:JSON.stringify(S)}).catch(()=>{})},1200)}
+/* ---------- тооцоо ---------- */
+const dueOn=(h,d)=>!h.days||!h.days.length||h.days.includes(new Date(d+'T12:00:00').getDay());
+const todays=d=>S.habits.filter(h=>dueOn(h,d));
+const doneOf=d=>S.log[d]||{};
+const pctOf=d=>{const L=todays(d);if(!L.length)return 0;const o=doneOf(d);return L.filter(h=>o[h.id]).length/L.length};
+const goodDay=d=>pctOf(d)>=.8;
+function streak(){let n=0,d=today();if(!goodDay(d))d=addDays(d,-1);while(goodDay(d)&&n<3650){n++;d=addDays(d,-1)}return n}
+function hStreak(h){let n=0,d=today();if(!(doneOf(d)[h.id]))d=addDays(d,-1);let guard=0;while(guard++<400){if(!dueOn(h,d)){d=addDays(d,-1);continue}if(doneOf(d)[h.id]){n++;d=addDays(d,-1)}else break}return n}
+function h30(h){let a=0,b=0;for(let i=0;i<30;i++){const d=addDays(today(),-i);if(dueOn(h,d)){b++;if(doneOf(d)[h.id])a++}}return b?Math.round(a/b*100):0}
+const lvlOf=x=>{let r=LV[0],nx=null;LV.forEach((l,i)=>{if(x>=l[0]){r=l;nx=LV[i+1]||null}});return {r,nx}};
+function addPts(n){S.pts+=n;if(n>0)S.earned+=n;else S.earned=Math.max(0,S.earned+n)}
+function toggle(hid){const d=today(),h=S.habits.find(x=>x.id===hid);if(!h)return;S.log[d]=S.log[d]||{};const on=!S.log[d][hid];
+ if(on){S.log[d][hid]=1;addPts(h.pts)}else{delete S.log[d][hid];addPts(-h.pts)}
+ const B=S.bonus[d]||{};const all=pctOf(d)===1;
+ if(all&&!B.all){B.all=1;addPts(20);setTimeout(()=>cheer('🎉 Өнөөдрийн бүх дадал биеллээ! +20 урамшуулал','Чи өөртөө өгсөн амлалтаа биелүүллээ. Ийм л байх ёстой!','👑'),250)}
+ else if(!all&&B.all){B.all=0;addPts(-20)}
+ const st=streak();if(on&&goodDay(d)&&st>0&&st%7===0&&!B.w){B.w=1;addPts(50);setTimeout(()=>cheer(`🔥 ${st} өдөр дараалан! +50 алмаз`,'Сахилга бат чинь чамайг өөрчилж байна.','🏆'),900)}
+ S.bonus[d]=B;save();
+ if(on&&!all&&Math.random()<.3){const m=MINE[Math.floor(Math.random()*MINE.length)];setTimeout(()=>toast(m[1]+' '+m[0]),200)}}
+/* ---------- UI жижиг ---------- */
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2600)}
+function cheer(t,s,em){const c=$('#cheer');c.innerHTML=`<span class="ce">${em||'💖'}</span><span><b>${esc(t)}</b>${s?`<small>${esc(s)}</small>`:''}</span>`;c.classList.add('on');clearTimeout(c._t);c._t=setTimeout(()=>c.classList.remove('on'),5200);c.onclick=()=>c.classList.remove('on')}
+function modal(html){$('#mdl').innerHTML=`<div class="modal" id="mbg"><div class="sheet fx">${html}</div></div>`;$('#mbg').onclick=e=>{if(e.target.id==='mbg')closeM()}}
+function closeM(){$('#mdl').innerHTML=''}
+const allQ=()=>[...QUOTES.map(q=>[q[0],q[1],'✨']),...PROV.map(q=>[q[0],q[1],'🐎']),...MINE.map(q=>[q[0],'Шинэ Би',q[1]])];
+const qOfDay=()=>{const L=allQ();return L[dn(today())%L.length]};
+function ringSVG(p,txt){const r=40,c=2*Math.PI*r;return `<svg class="ring" viewBox="0 0 100 100"><circle cx="50" cy="50" r="${r}" stroke="#ffffff33" stroke-width="10" fill="none"/><circle cx="50" cy="50" r="${r}" stroke="#ffd37a" stroke-width="10" fill="none" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c*(1-p)}" transform="rotate(-90 50 50)"/><text x="50" y="56" text-anchor="middle" font-size="20" font-weight="900" fill="#fff" font-family="Nunito">${txt}</text></svg>`}
+
+/* ---------- 365 алимтай мод ---------- */
+const CAN=[[180,165,118],[92,195,72],[268,195,72],[128,100,70],[232,100,70],[180,72,64],[112,248,52],[248,248,52],[180,228,82]];
+let APOS=null;
+function applePos(){if(APOS)return APOS;const inC=(x,y)=>CAN.some(([cx,cy,r])=>(x-cx)**2+(y-cy)**2<=(r-7)**2);let sp=13.5,P=[];
+ while(sp>8){P=[];const h=sp*.866;let row=0;for(let y=10;y<320;y+=h,row++)for(let x=8+(row%2)*sp/2;x<354;x+=sp)if(inC(x,y))P.push([x,y]);if(P.length>=365)break;sp-=.3}
+ let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+ for(let i=P.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[P[i],P[j]]=[P[j],P[i]]}
+ APOS=P.slice(0,365).map(([x,y])=>[x+(rnd()-.5)*2.4,y+(rnd()-.5)*2.4]);APOS.r=Math.min(5.6,sp*.42);return APOS}
+function appleSVG(x,y,r,p,cls,i){const base=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="#fffafa" stroke="#e7c3c8" stroke-width=".8"/>`;let fill='';
+ if(p>=.999)fill=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="#e23b4e"/><circle cx="${(x-r*.35).toFixed(1)}" cy="${(y-r*.35).toFixed(1)}" r="${(r*.28).toFixed(1)}" fill="#fff" opacity=".55"/><path d="M${x.toFixed(1)} ${(y-r+.3).toFixed(1)}q${(r*.5).toFixed(1)} ${(-r*.9).toFixed(1)} ${(r*1.1).toFixed(1)} ${(-r*.55).toFixed(1)}" stroke="#3f8f4a" stroke-width="1.3" fill="none"/>`;
+ else if(p>0){const y0=y+r-2*r*p,w=Math.sqrt(Math.max(0,r*r-(y0-y)**2));fill=`<path d="M${(x-w).toFixed(2)} ${y0.toFixed(2)}A${r} ${r} 0 ${p>.5?1:0} 0 ${(x+w).toFixed(2)} ${y0.toFixed(2)}Z" fill="#e23b4e"/>`}
+ return `<g class="ap ${cls}" data-i="${i}">${base}${fill}</g>`}
+function treeHTML(){const P=applePos(),r=P.r,t=dn(today()),s0=dn(S.start);let full=0,half=0,out='';
+ P.forEach(([x,y],i)=>{const d=s0+i;let p=0,cls='';if(d<=t){p=pctOf(addDays(S.start,i));if(p>=.999)full++;else if(p>0)half++}else cls='fut';if(d===t)cls='tdy';out+=appleSVG(x,y,r,d<=t?p:0,cls,i)});
+ const day=Math.min(365,Math.max(1,t-s0+1));
+ const canopy=CAN.map(([cx,cy,rr],k)=>`<circle cx="${cx}" cy="${cy}" r="${rr}" fill="${['#8fd18c','#7cc67e','#7cc67e','#9fd99a','#9fd99a','#a9de9f','#6fbf74','#6fbf74','#84cb84'][k]}"/>`).join('');
+ return `<div class="tree fx"><div class="row" style="justify-content:space-between;padding:2px 6px"><b class="serif" style="font-size:18px;color:var(--plum)">🌳 Миний 365 өдрийн мод</b><span class="pill">${day}/365-р өдөр</span></div>
+ <svg viewBox="0 0 360 400" role="img" aria-label="365 алимтай мод"><ellipse cx="180" cy="388" rx="130" ry="10" fill="rgba(150,230,170,.18)"/><path d="M162 392C166 340 168 300 160 262L148 236 160 232 172 256C174 240 176 228 172 212L184 210C188 232 186 248 188 258L204 228 214 236 196 270C192 300 196 345 200 392Z" fill="#9a6a47"/>${canopy}<g opacity=".25">${CAN.map(([cx,cy,rr])=>`<circle cx="${cx-rr*.25}" cy="${cy-rr*.3}" r="${rr*.45}" fill="#fff"/>`).join('')}</g>${out}</svg>
+ <div class="tlg"><span><i style="background:#e23b4e;border-color:#e23b4e"></i>Бүрэн ${full}</span><span><i style="background:linear-gradient(0deg,#e23b4e 50%,#fffafa 50%)"></i>Хагас ${half}</span><span><i style="background:#fffafa"></i>Хүлээж буй ${365-full-half}</span></div></div>`}
+function bindTree(){const t=$('.tree svg');if(!t)return;t.onclick=e=>{const g=e.target.closest('.ap');if(!g)return;const i=+g.dataset.i,d=addDays(S.start,i);if(dn(d)>dn(today())){toast(`🍏 ${i+1}-р өдөр (${d}) — ирээдүйд чамайг хүлээж байна`);return}const p=Math.round(pctOf(d)*100);toast(`🍎 ${i+1}-р өдөр · ${d} · ${p}%`)}}
+/* ---------- Урлагийн аялал: танхимууд (өөрийн зурсан энгийн SVG) ---------- */
+const ROOMS=[
+{n:'Балетын тайз',bg:['#3e1420','#6b2433'],note:'«Хунт нуур» балет анх 1877 онд Москвад тавигдсан. Балетчид нэг бүжгээ төгс болгохын тулд өдөр бүр олон цаг давтдаг — сахилга бат л тайзан дээрх хөнгөн, гоё хөдөлгөөний нууц.',svg:`<path d="M0 0h360v200H0z" fill="url(#gstage)"/><path d="M0 0c40 40 50 120 30 200H0z" fill="#7a1f2f"/><path d="M360 0c-40 40-50 120-30 200h30z" fill="#7a1f2f"/><path d="M0 0h360v18c-60 14-120 10-180 0S60 4 0 18z" fill="#8f2a3c"/><ellipse cx="180" cy="186" rx="90" ry="10" fill="#f6e3b0" opacity=".35"/><path d="M120 0l60 186 60-186z" fill="#fff6d8" opacity=".12"/>
+<g transform="translate(180 120)" fill="#fbe9ee" stroke="#fbe9ee" stroke-linecap="round" stroke-linejoin="round"><circle cx="0" cy="-48" r="7"/><circle cx="4" cy="-55" r="3.5"/><path d="M0-41l2 24" stroke-width="5" fill="none"/><path d="M1-36C-14-46-24-58-30-70M1-36c16-8 28-20 36-34" stroke-width="2.6" fill="none"/><path d="M-18-16c10-10 30-10 40 0-10 6-30 6-40 0z" opacity=".9"/><path d="M-2-14l-4 50M6-14c14 4 34-4 48-14" stroke-width="3.2" fill="none"/></g>`},
+{n:'Импрессионистуудын цэцэрлэг',bg:['#2f4a3a','#5f7f5a'],note:'Клод Моне насныхаа сүүлийн 30 орчим жилд өөрийн цэцэрлэгийн цөөрмийг дахин дахин зурсан. Нэг сэдвийг өдөр бүр шинэ өнцгөөс харах нь жинхэнэ ур чадварыг бий болгодог.',svg:`<rect width="360" height="200" fill="#9fc3c9"/><rect y="70" width="360" height="130" fill="#6f9fa8"/>${Array.from({length:60},(_,i)=>`<ellipse cx="${(i*53)%360}" cy="${80+(i*37)%115}" rx="${6+(i%4)*3}" ry="${2+(i%3)}" fill="${['#8fbf8a','#b7d6a6','#6f9f6a'][i%3]}" opacity=".85"/>`).join('')}${Array.from({length:14},(_,i)=>`<circle cx="${(i*71+20)%360}" cy="${95+(i*29)%95}" r="3" fill="${['#f4c6d6','#fff2f5','#f7a9c0'][i%3]}"/>`).join('')}<path d="M40 70c60-60 220-60 280 0" stroke="#4f7a52" stroke-width="8" fill="none"/><path d="M60 64v14M110 40v38M180 30v48M250 40v38M300 64v14" stroke="#4f7a52" stroke-width="3"/>`},
+{n:'Одот шөнийн танхим',bg:['#13233f','#2b4a7a'],note:'Винсент ван Гог 10 орчим жилийн уран бүтээлийн хугацаандаа 2000 гаруй бүтээл туурвисан. Өдөр бүр бага ч гэсэн бүтээх нь гайхалтай үр дүн өгдөг.',svg:`<rect width="360" height="200" fill="#1d3461"/>${Array.from({length:9},(_,i)=>`<path d="M${i*45-10} ${40+(i%3)*20}c20-20 40 10 60-6s30-20 50 0" stroke="${['#5b85c9','#8fb0e6','#3f67ad'][i%3]}" stroke-width="5" fill="none" stroke-linecap="round"/>`).join('')}${[[60,40],[150,28],[230,50],[300,30],[110,80]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="${9-i%3*2}" fill="#f6e27a"/><circle cx="${x}" cy="${y}" r="${16-i%3*2}" fill="none" stroke="#f6e27a" stroke-width="2" opacity=".6"/>`).join('')}<circle cx="315" cy="62" r="16" fill="#f6d84a"/><path d="M0 200V150c40-10 80 0 120-12s80-20 120-8 80 4 120-6v76z" fill="#14233f"/><path d="M40 200c4-60 10-110 22-150 8 40 12 100 14 150z" fill="#0d1a2e"/>`},
+{n:'Сэргэн мандалтын ордон',bg:['#5b4630','#8a6d46'],note:'Микеланджело Сикстийн сүмийн таазыг 1508–1512 онд, бараг 4 жил зурсан. Том бүтээл бүр өдөр бүрийн тууштай хөдөлмөрөөс бүтдэг.',svg:`<rect width="360" height="200" fill="#e8d9b8"/><path d="M120 200V90a60 60 0 0 1 120 0v110z" fill="#c9b58b"/><path d="M140 200V96a40 40 0 0 1 80 0v104z" fill="#7da0c4"/><circle cx="180" cy="92" r="10" fill="#f6efd8"/>${[30,80,280,330].map(x=>`<rect x="${x-9}" y="60" width="18" height="140" fill="#f3ead2"/><rect x="${x-14}" y="52" width="28" height="10" fill="#d8c7a0"/><path d="M${x-4} 64v134M${x+4} 64v134" stroke="#d8c7a0"/>`).join('')}<path d="M0 52h360v-8H0z" fill="#d8c7a0"/><path d="M60 44l120-40 120 40z" fill="#cdb98f"/>`},
+{n:'Монгол зургийн өргөө',bg:['#1f4d5a','#3f7f7a'],note:'Өндөр гэгээн Занабазар 17-р зуунд дэлхийд алдартай алтан бурхдыг бүтээсэн. Монгол эмэгтэйн ухаан, хүч, гоо сайхан мөн л эрт дээр үеэс урлагт мөнхөрсөн.',svg:`<rect width="360" height="200" fill="#bfe0e6"/><circle cx="290" cy="45" r="20" fill="#f6d27a"/><path d="M0 120l60-50 40 30 60-60 70 60 40-30 90 60v70H0z" fill="#7aa9a0"/><path d="M0 150c60-20 120-20 180-6s120 10 180-8v64H0z" fill="#9cc48a"/><g transform="translate(70 128)"><path d="M0 22V8C0 0 14-6 22-6s22 6 22 14v14z" fill="#fffaf0" stroke="#8a6a4a" stroke-width="1.5"/><path d="M-2 8h48" stroke="#c8502f" stroke-width="3"/><rect x="18" y="10" width="8" height="12" fill="#c8502f"/><path d="M22-6v-6" stroke="#8a6a4a" stroke-width="2"/></g>${[[210,150],[250,158],[290,148]].map(([x,y])=>`<g transform="translate(${x} ${y})" fill="#6b4a32"><ellipse cx="0" cy="0" rx="11" ry="6"/><path d="M8-3l8-9 3 2-6 10z"/><path d="M-8 4v9M-4 5v9M4 5v9M8 4v9" stroke="#6b4a32" stroke-width="2"/><path d="M-11-2c-5 0-7 6-6 10" stroke="#6b4a32" stroke-width="2" fill="none"/></g>`).join('')}`},
+{n:'Хөгжмийн танхим',bg:['#2b1d3d','#5a3a6e'],note:'Чайковскийн «Шөлхий» балет 1892 онд Санкт-Петербургт анх тавигдсан. Аялгуу бүр олон мянган удаагийн давтлагаас төрдөг.',svg:`<rect width="360" height="200" fill="#3a2650"/>${Array.from({length:5},(_,i)=>`<path d="M0 ${60+i*12}C90 ${40+i*12} 270 ${80+i*12} 360 ${60+i*12}" stroke="#d9c08a" stroke-width="1" fill="none" opacity=".7"/>`).join('')}${[[60,58],[110,70],[160,62],[210,76],[260,66],[310,72]].map(([x,y],i)=>`<ellipse cx="${x}" cy="${y+i%2*6}" rx="6" ry="4.5" fill="#f3e2b0" transform="rotate(-20 ${x} ${y})"/><path d="M${x+5} ${y+i%2*6}v-26" stroke="#f3e2b0" stroke-width="1.6"/>`).join('')}<g transform="translate(262 128) rotate(28)"><ellipse cx="0" cy="-12" rx="15" ry="17" fill="#b5652f"/><ellipse cx="0" cy="18" rx="19" ry="21" fill="#b5652f"/><path d="M-9 4c4 3 14 3 18 0" stroke="#7a3d17" stroke-width="3" fill="none"/><path d="M-6 6c-3-2-3-6 0-8M6 6c3-2 3-6 0-8" stroke="#3a1d0a" stroke-width="1.6" fill="none"/><rect x="-3" y="-72" width="6" height="58" rx="2" fill="#3a2010"/><circle cx="0" cy="-76" r="5" fill="#3a2010"/><path d="M-1.5-70v96M1.5-70v96" stroke="#f3e2b0" stroke-width=".6"/><rect x="-7" y="26" width="14" height="4" fill="#3a2010"/></g><path d="M200 178L330 70" stroke="#d9c08a" stroke-width="2.2" stroke-linecap="round"/>`}];
+const roomOfDay=()=>ROOMS[dn(today())%ROOMS.length];
+function roomHTML(){const r=roomOfDay();const i=ROOMS.indexOf(r);return `<div class="frame fx"><div class="frin"><svg viewBox="0 0 360 200" class="scene" role="img" aria-label="${esc(r.n)}"><defs><radialGradient id="gstage" cx=".5" cy=".9" r=".9"><stop offset="0" stop-color="#8a3446"/><stop offset="1" stop-color="#2a0c14"/></radialGradient></defs>${r.svg}</svg></div>
+ <div class="plaque"><span class="tiny">ӨНӨӨДРИЙН ТАНХИМ · ${i+1}/${ROOMS.length}</span><b>${esc(r.n)}</b><p>${esc(r.note)}</p></div></div>`}
+/* ---------- Сонгодог аялгуу (Web Audio, нотоор) ---------- */
+const N=n=>{const m=n.match(/^([A-G])(#|b)?(\d)$/);const b={C:0,D:2,E:4,F:5,G:7,A:9,B:11}[m[1]]+(m[2]==='#'?1:m[2]==='b'?-1:0);return 440*Math.pow(2,(b+12*(+m[3]+1)-69)/12)};
+const MEL={
+swan:['Чайковский — «Хунт нуур»',90,'F#5:4 B4:1 C#5:1 D5:1 E5:1 F#5:3 D5:1 F#5:3 D5:1 F#5:3 B4:1 D5:1 B4:1 G4:1 D5:1 B4:4'],
+elise:['Бетховен — «Элизад»',140,'E5:1 D#5:1 E5:1 D#5:1 E5:1 B4:1 D5:1 C5:1 A4:2 C4:1 E4:1 A4:1 B4:2 E4:1 G#4:1 B4:1 C5:2 E4:1 E5:1 D#5:1 E5:1 D#5:1 E5:1 B4:1 D5:1 C5:1 A4:3'],
+mozart:['Моцарт — «Бяцхан шөнийн серенад»',150,'G4:2 D4:1 G4:2 D4:1 G4:1 D4:1 G4:1 B4:1 D5:3 C5:2 A4:1 C5:2 A4:1 C5:1 A4:1 F#4:1 A4:1 D4:3'],
+minuet:['Петцольд (Бах) — «Соль мажор менуэт»',130,'D5:2 G4:1 A4:1 B4:1 C5:1 D5:2 G4:2 G4:2 E5:2 C5:1 D5:1 E5:1 F#5:1 G5:2 G4:2 G4:2 C5:2 D5:1 C5:1 B4:1 A4:1 B4:2 C5:1 B4:1 A4:1 G4:1 F#4:2 G4:1 A4:1 B4:1 G4:1 A4:4'],
+spring:['Вивальди — «Хавар»',140,'E5:1 G#5:1 G#5:1 G#5:1 F#5:1 E5:1 B5:3 B5:1 A5:1 G#5:1 G#5:1 G#5:1 F#5:1 E5:1 B5:3'],
+canon:['Пахельбель — «Канон»',80,'F#5:2 E5:2 D5:2 C#5:2 B4:2 A4:2 B4:2 C#5:2 D5:4'],
+joy:['Бетховен — «Баяр баясгалангийн магтуу»',130,'E4:1 E4:1 F4:1 G4:1 G4:1 F4:1 E4:1 D4:1 C4:1 C4:1 D4:1 E4:1 E4:1.5 D4:.5 D4:2'],
+lull:['Брамс — «Бүүвэйн дуу»',100,'E4:1 E4:1 G4:2 E4:1 E4:1 G4:2 E4:1 G4:1 C5:2 B4:2 A4:2 A4:1 G4:3']};
+let AC=null,playing=null;
+function ac(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state==='suspended')AC.resume();return AC}
+addEventListener('pointerdown',()=>ac(),{once:true});
+function stopMel(){if(playing){playing.forEach(o=>{try{o.stop()}catch(e){}});playing=null}}
+function playMel(key,times){const c=ac();if(!c)return 0;stopMel();const m=MEL[key]||MEL.swan,bpm=m[1],beat=60/bpm;playing=[];let t=c.currentTime+.08,start=t;
+ for(let rep=0;rep<(times||1);rep++){m[2].split(' ').forEach(x=>{const [n,d]=x.split(':');const dur=parseFloat(d)*beat,f=N(n);
+  [[1,.32],[2,.12],[3,.05]].forEach(([h,v])=>{const o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=f*h;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.012);g.gain.exponentialRampToValueAtTime(.0008,t+Math.max(.5,dur*1.6));o.connect(g).connect(c.destination);o.start(t);o.stop(t+Math.max(.55,dur*1.7));playing.push(o)});t+=dur});t+=beat*1.5}
+ return (t-start)*1000}
+
+/* ---------- Ус уух хэмжүүр ---------- */
+function waterHTML(){const d=today(),w=(S.water||{})[d]||0;return `<div class="card water"><div class="row" style="justify-content:space-between"><h3>💧 Ус уух</h3><span class="pill">${w}/8 аяга</span></div><div class="cups">${Array.from({length:8},(_,i)=>`<button class="cup ${i<w?'on':''}" data-cup="${i+1}" aria-label="${i+1} аяга"><svg viewBox="0 0 24 30"><path d="M3 3h18l-2.2 23a2 2 0 0 1-2 1.8H7.2a2 2 0 0 1-2-1.8z" fill="#fff" stroke="#8fb3c9" stroke-width="1.4"/><path d="M4.4 12h15.2l-1.6 14a1.6 1.6 0 0 1-1.6 1.4H7.6A1.6 1.6 0 0 1 6 26z" class="wf"/></svg></button>`).join('')}</div><p class="tiny mut" style="margin:6px 0 0">Аяга бүр ~250 мл. 8 аяга = 2 литр. Дүүрэхэд «2 литр ус уух» дадал автоматаар биелнэ.</p></div>`}
+function bindWater(){$$('[data-cup]').forEach(b=>b.onclick=()=>{const d=today();S.water=S.water||{};const n=+b.dataset.cup,cur=S.water[d]||0;S.water[d]=n===cur?n-1:n;
+ const h=S.habits.find(x=>/ус уух/i.test(x.t));if(h){const on=!!doneOf(d)[h.id];if(S.water[d]>=8&&!on)toggle(h.id);else if(S.water[d]<8&&on)toggle(h.id)}
+ if(S.water[d]===8)cheer('💧 2 литр ус уулаа!','Арьс, тархи, бие чинь баярлаж байна.','🌊');save();render()})}
+/* ---------- Сэрүүлэг ---------- */
+const AL=(ic,t,times,mel,days)=>({id:uid(),ic,t,times,mel,days:days||null,on:true});
+const DEF_AL=()=>[AL('💧','Ус уух цаг боллоо',['09:00','11:00','13:00','15:00','17:00','19:00'],'canon'),AL('☀️','Нарны тос түрхэх',['08:00'],'spring'),AL('🧘‍♀️','Сунгалт, амьсгал',['12:30'],'lull'),AL('📖','Ном унших цаг',['21:00'],'minuet'),AL('🧴','Арьсаа арчлах',['21:45'],'swan'),AL('🌙','Унтахаа бэлд — утсаа тавь',['22:30'],'lull')];
+function vAlarms(){if(!S.alarms)S.alarms=DEF_AL();const mo=Object.entries(MEL);
+ return `<h1 class="fx">🎻 Сэрүүлэг</h1><p class="mut small">Сонгодог аялгуутай сануулга. Сануулга бүрт өөрийн дуртай аялгууг сонго.</p>
+ <div class="note-box"><b>📱 Анхаар:</b> iPhone дээр энэ апп <b>нээлттэй, дэлгэц асаалттай</b> үед л аялгуугаар дуугарна. Апп хаалттай үед ч сануулах бол доорх <b>«📅 iPhone Календарьт нэмэх»</b>-ийг дар. Тэгвэл утас тань өөрийн дохиогоор сануулна.</div>
+ <div class="row" style="margin:12px 0"><button class="rose" id="ics">📅 iPhone Календарьт нэмэх</button><button class="ghost" id="aladd">➕ Шинэ сануулга</button></div>
+ ${S.alarms.map(a=>`<div class="card al ${a.on?'':'off'}"><div class="row" style="flex-wrap:nowrap"><span class="ali">${esc(a.ic)}</span><div style="flex:1"><b>${esc(a.t)}</b><div class="tiny mut">${a.times.map(esc).join(' · ')} · ${a.days&&a.days.length?a.days.map(x=>WD[x]).join(', '):'Өдөр бүр'}</div><div class="tiny" style="color:var(--gold);font-weight:800">♪ ${esc((MEL[a.mel]||MEL.swan)[0])}</div></div><label class="sw"><input type="checkbox" data-alt="${a.id}" ${a.on?'checked':''}><span></span></label></div><div class="row" style="margin-top:8px"><button class="ghost sm" data-alp="${a.mel}">▶ Сонсох</button><button class="ghost sm" data-ale="${a.id}">✏️ Засах</button></div></div>`).join('')}
+ <h2>🎼 Аялгууны цомог <span class="tiny mut">${Object.keys(MEL).length} бүтээл</span></h2><div class="card">${albumHTML()}<p class="tiny mut" style="margin:8px 0 0">Аялгуунуудыг хөгжмийн хайрцаг шиг сонсогдохоор нотоор нь тоглуулдаг. Бүх бүтээл зохиогчийн эрхийн хугацаа нь дууссан сонгодог бүтээлүүд.</p><button class="ghost sm" id="alstop" style="margin-top:8px">■ Зогсоох</button></div>`}
+vAlarms.bind=()=>{$$('[data-alp]').forEach(b=>b.onclick=()=>{ac();playMel(b.dataset.alp)});$('#alstop').onclick=stopMel;
+ $$('[data-alt]').forEach(i=>i.onchange=()=>{const a=S.alarms.find(x=>x.id===i.dataset.alt);a.on=i.checked;save();render()});
+ $('#aladd').onclick=()=>alForm();$$('[data-ale]').forEach(b=>b.onclick=()=>alForm(b.dataset.ale));
+ $('#ics').onclick=exportICS};
+function alForm(id){const a=id?S.alarms.find(x=>x.id===id):{ic:'🔔',t:'',times:['09:00'],mel:'swan',days:null};
+ modal(`<h2 style="margin:0 0 6px">${id?'Сануулга засах':'Шинэ сануулга'}</h2>
+ <div class="row" style="flex-wrap:nowrap"><div style="width:84px"><label>Дүрс</label><input id="aic" value="${esc(a.ic)}" maxlength="4" style="text-align:center;font-size:22px"></div><div style="flex:1"><label>Сануулах үг</label><input id="at" value="${esc(a.t)}" placeholder="Жишээ: Витаминаа уух"></div></div>
+ <label>Цагууд (таслалаар: 09:00, 14:00)</label><input id="atm" value="${esc(a.times.join(', '))}">
+ <label>Аялгуу</label><select id="amel">${melOptions(a.mel)}</select>
+ <label>Аль өдрүүдэд (сонгохгүй бол өдөр бүр)</label><div class="days">${[1,2,3,4,5,6,0].map(x=>`<label><input type="checkbox" value="${x}" ${a.days&&a.days.includes(x)?'checked':''}>${WD[x]}</label>`).join('')}</div>
+ <div class="row" style="margin-top:16px"><button class="rose" id="as">Хадгалах</button><button class="ghost" id="ap">▶ Аялгуу</button><button class="ghost" id="ax">Болих</button>${id?'<button class="ghost" id="ad" style="margin-left:auto;color:#a33">Устгах</button>':''}</div>`);
+ $('#ax').onclick=()=>{stopMel();closeM()};$('#ap').onclick=()=>{ac();playMel($('#amel').value)};
+ $('#as').onclick=()=>{const t=$('#at').value.trim();const times=$('#atm').value.split(/[,\s]+/).map(x=>x.trim()).filter(x=>/^\d{1,2}:\d\d$/.test(x)).map(x=>x.padStart(5,'0'));if(!t||!times.length){toast('Сануулах үг, зөв цаг (09:00) бичнэ үү');return}
+  const days=$$('.days input:checked').map(i=>+i.value);const v={ic:$('#aic').value.trim()||'🔔',t,times,mel:$('#amel').value,days:days.length?days:null};if(id)Object.assign(a,v);else S.alarms.push(Object.assign({id:uid(),on:true},v));stopMel();save();closeM();render()};
+ const ad=$('#ad');if(ad)ad.onclick=()=>{if(!ad.dataset.s){ad.dataset.s=1;ad.textContent='Итгэлтэй юу?';return}S.alarms=S.alarms.filter(x=>x.id!==id);save();closeM();render()}}
+function exportICS(){const al=(S.alarms||[]).filter(a=>a.on);if(!al.length){toast('Асаалттай сануулга алга');return}
+ const d=today().replace(/-/g,''),now=new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z';const BD=['SU','MO','TU','WE','TH','FR','SA'];
+ let L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//ShineBi//MN','CALSCALE:GREGORIAN'];
+ al.forEach(a=>a.times.forEach((tm,k)=>{const t=tm.replace(':','')+'00';L.push('BEGIN:VEVENT','UID:'+a.id+'-'+k+'@shinebi','DTSTAMP:'+now,'DTSTART:'+d+'T'+t,'DURATION:PT5M','SUMMARY:'+a.ic+' '+a.t.replace(/[,;\\]/g,' '),'RRULE:FREQ='+(a.days&&a.days.length?'WEEKLY;BYDAY='+a.days.map(x=>BD[x]).join(','):'DAILY'),'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+a.t.replace(/[,;\\]/g,' '),'TRIGGER:PT0M','END:VALARM','END:VEVENT')}));
+ L.push('END:VCALENDAR');const txt=L.join('\r\n');
+ (async()=>{try{const C=window.claude;const dl=C&&C.use?await C.use('downloads'):null;if(dl){await dl.save({filename:'shine-bi-sanuulga.ics',data:txt});toast('📅 Файлаа нээгээд «Add All / Бүгдийг нэмэх» дарна уу');return}}catch(e){toast('Хадгалж чадсангүй — дахин оролдоно уу');return}
+ const blob=new Blob([txt],{type:'text/calendar'});const u=URL.createObjectURL(blob);const x=document.createElement('a');x.href=u;x.download='shine-bi-sanuulga.ics';document.body.appendChild(x);x.click();setTimeout(()=>{URL.revokeObjectURL(u);x.remove()},1500);
+ toast('📅 Файл нээгдвэл «Add All / Бүгдийг нэмэх» дарна уу')})()}
+/* апп нээлттэй үед сануулга шалгах */
+function alarmTick(){if(!S.alarms)return;const n=new Date(),hm=pad(n.getHours())+':'+pad(n.getMinutes()),d=today(),wd=n.getDay();S.alFired=S.alFired||{};
+ S.alarms.forEach(a=>{if(!a.on)return;if(a.days&&a.days.length&&!a.days.includes(wd))return;if(!a.times.includes(hm))return;const k=d+'|'+a.id+'|'+hm;if(S.alFired[k])return;S.alFired[k]=1;
+  Object.keys(S.alFired).forEach(x=>{if(!x.startsWith(d))delete S.alFired[x]});save();ringAlarm(a)})}
+function ringAlarm(a){playMel(a.mel,3);try{navigator.vibrate&&navigator.vibrate([300,150,300])}catch(e){}
+ modal(`<div class="ring-al"><div class="ali big">${esc(a.ic)}</div><div class="tiny" style="letter-spacing:2px;color:var(--gold);font-weight:800">${pad(new Date().getHours())}:${pad(new Date().getMinutes())} · САНУУЛГА</div><h2 style="margin:6px 0">${esc(a.t)}</h2><div class="tiny mut">♪ ${esc((MEL[a.mel]||MEL.swan)[0])}</div>
+ <div class="row" style="justify-content:center;margin-top:16px"><button class="rose" id="alok">✓ Хийлээ</button><button class="ghost" id="alsn">10 мин дараа</button></div></div>`);
+ $('#alok').onclick=()=>{stopMel();closeM();if(a.pid){const d=today(),v=calDay(d),x=v.plans.find(p=>p.id===a.pid);if(x&&!x.done){x.done=true;addPts(5);setDay(d,v);save();render();toast('✓ Төлөвлөгөө биеллээ · +5 💎')}return}if(/ус/i.test(a.t)){S.water=S.water||{};const d=today();S.water[d]=Math.min(8,(S.water[d]||0)+1);save();if(route==='today')render();toast('💧 +1 аяга')}};
+ $('#alsn').onclick=()=>{stopMel();closeM();setTimeout(()=>ringAlarm(a),10*60*1000);toast('⏰ 10 минутын дараа дахин сануулна')}}
+setInterval(alarmTick,15000);
+
+/* ---------- Хуанли, төлөвлөгч ---------- */
+const MN_MON=['1-р сар','2-р сар','3-р сар','4-р сар','5-р сар','6-р сар','7-р сар','8-р сар','9-р сар','10-р сар','11-р сар','12-р сар'];
+const WDL=['Ням','Даваа','Мягмар','Лхагва','Пүрэв','Баасан','Бямба'];
+let calM=null,calSel=null;
+const calDay=d=>{S.cal=S.cal||{};return S.cal[d]||{note:'',plans:[]}};
+const setDay=(d,v)=>{S.cal=S.cal||{};if(!v.note&&!(v.plans||[]).length)delete S.cal[d];else S.cal[d]=v};
+function vCal(){const t=today();if(!calM)calM=t.slice(0,7);if(!calSel)calSel=t;const [Y,Mo]=calM.split('-').map(Number);
+ const first=new Date(Y,Mo-1,1),dim=new Date(Y,Mo,0).getDate(),lead=(first.getDay()+6)%7;
+ let cells='';for(let i=0;i<lead;i++)cells+='<span class="cd emp"></span>';
+ let nNote=0,nPlan=0,nDone=0,sumP=0,cntP=0;
+ for(let k=1;k<=dim;k++){const d=Y+'-'+pad(Mo)+'-'+pad(k),c=calDay(d),p=dn(d)<=dn(t)&&dn(d)>=dn(S.start)?pctOf(d):-1;if(c.note)nNote++;nPlan+=c.plans.length;nDone+=c.plans.filter(x=>x.done).length;if(p>=0){sumP+=p;cntP++}
+  cells+=`<button class="cd ${d===t?'tdy':''} ${d===calSel?'sel':''}" data-cd="${d}"><span class="dnum">${k}</span><span class="dots">${c.note?'<i class="dn"></i>':''}${c.plans.length?`<i class="dp">${c.plans.length}</i>`:''}</span>${p>=0?`<span class="hb2"><i style="width:${Math.round(p*100)}%"></i></span>`:''}</button>`}
+ const sel=calDay(calSel),sp=dn(calSel)<=dn(t)&&dn(calSel)>=dn(S.start)?Math.round(pctOf(calSel)*100):null,j=S.journal[calSel],sd=new Date(calSel+'T12:00:00');
+ const plans=sel.plans.slice().sort((a,b)=>(a.time||'99').localeCompare(b.time||'99'));
+ return `<h1 class="fx">📅 Хуанли, төлөвлөгч</h1>
+ <div class="card calc"><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><button class="ghost sm" id="cprev" aria-label="Өмнөх сар">‹</button><div style="text-align:center"><b class="serif" style="font-size:24px">${Y} он · ${MN_MON[Mo-1]}</b><div class="tiny mut">📝 ${nNote} тэмдэглэл · ✓ ${nDone}/${nPlan} төлөвлөгөө${cntP?` · дадал ${Math.round(sumP/cntP*100)}%`:''}</div></div><button class="ghost sm" id="cnext" aria-label="Дараах сар">›</button></div>
+ <div class="cgrid head">${['Да','Мя','Лх','Пү','Ба','Бя','Ня'].map(x=>`<span>${x}</span>`).join('')}</div><div class="cgrid">${cells}</div>
+ <div class="row tiny mut" style="justify-content:center;gap:14px;margin-top:8px"><span><i class="dn lg"></i> тэмдэглэл</span><span><i class="dp lg">2</i> төлөвлөгөө</span><span><i class="hbl"></i> дадлын биелэлт</span></div>
+ ${calM!==t.slice(0,7)||calSel!==t?'<div class="row" style="justify-content:center;margin-top:8px"><button class="ghost sm" id="ctoday">Өнөөдөр рүү</button></div>':''}</div>
+ <div class="card"><div class="row" style="justify-content:space-between"><h3>${sd.getMonth()+1}-р сарын ${sd.getDate()}, ${WDL[sd.getDay()]}</h3>${sp!=null?`<span class="pill">🍎 дадал ${sp}%</span>`:''}</div>
+ <label>🗓️ Төлөвлөгөө</label>${plans.length?plans.map(x=>`<div class="pl ${x.done?'on':''}"><button class="pck" data-pt="${x.id}" aria-label="Тэмдэглэх">${x.done?'✓':''}</button><span class="ptm">${x.time?esc(x.time):'—'}</span><span class="ptx">${esc(x.t)}${x.rem&&x.time?' <span class="tiny">🔔</span>':''}</span><button class="ghost sm" data-px="${x.id}" aria-label="Устгах">✕</button></div>`).join(''):'<div class="tiny mut" style="padding:6px 0">Төлөвлөгөө алга.</div>'}
+ <div class="row" style="flex-wrap:nowrap;margin-top:8px"><input id="ptime" type="time" style="width:112px"><input id="ptext" placeholder="Юу хийх вэ?"></div>
+ <div class="row" style="margin-top:8px;justify-content:space-between"><label class="row" style="margin:0;gap:6px;font-size:14px"><input type="checkbox" id="prem" checked style="width:auto"> 🔔 Цагт нь аялгуугаар сануулах</label><button class="rose sm" id="padd">➕ Нэмэх</button></div>
+ <label style="margin-top:16px">📝 Өдрийн тэмдэглэл</label><textarea id="cnote" rows="6" placeholder="Өнөөдөр юу болов, юу бодов, юу сурав…">${esc(sel.note)}</textarea>
+ <div class="row" style="margin-top:8px"><button class="rose" id="csave">Хадгалах</button><span class="tiny mut" id="csv"></span></div>
+ ${j&&(j.g.some(Boolean)||j.win)?`<div class="quote" style="margin-top:14px"><span class="qe">${['','😞','😕','🙂','😊','🤩'][j.mood]||'🌙'}</span><div>${j.g.filter(Boolean).length?`<b>🙏 ${j.g.filter(Boolean).map(esc).join(' · ')}</b>`:''}${j.win?`<span>🏆 ${esc(j.win)}</span>`:''}</div></div>`:''}</div>
+ <div class="card"><h3>🔎 Тэмдэглэл хайх</h3><input id="csq" placeholder="Үг бичээд хай…" style="margin-top:8px"><div id="csr"></div></div>`}
+vCal.bind=()=>{$$('[data-cd]').forEach(b=>b.onclick=()=>{calSel=b.dataset.cd;render()});
+ const mv=k=>{const [Y,M]=calM.split('-').map(Number);const d=new Date(Y,M-1+k,1);calM=d.getFullYear()+'-'+pad(d.getMonth()+1);render()};
+ $('#cprev').onclick=()=>mv(-1);$('#cnext').onclick=()=>mv(1);const ct=$('#ctoday');if(ct)ct.onclick=()=>{calM=today().slice(0,7);calSel=today();render()};
+ $('#padd').onclick=()=>{const tx=$('#ptext').value.trim();if(!tx){toast('Юу хийхээ бичнэ үү');return}const v=calDay(calSel);v.plans=v.plans||[];v.plans.push({id:uid(),t:tx,time:$('#ptime').value||'',rem:$('#prem').checked,done:false});setDay(calSel,v);save();render();toast('🗓️ Төлөвлөгөө нэмэгдлээ')};
+ $$('[data-pt]').forEach(b=>b.onclick=()=>{const v=calDay(calSel),x=v.plans.find(p=>p.id===b.dataset.pt);x.done=!x.done;addPts(x.done?5:-5);setDay(calSel,v);save();render();if(x.done)toast('✓ Биеллээ · +5 💎')});
+ $$('[data-px]').forEach(b=>b.onclick=()=>{if(!b.dataset.s){b.dataset.s=1;b.textContent='?';return}const v=calDay(calSel);const x=v.plans.find(p=>p.id===b.dataset.px);if(x&&x.done)addPts(-5);v.plans=v.plans.filter(p=>p.id!==b.dataset.px);setDay(calSel,v);save();render()});
+ $('#csave').onclick=()=>{const v=calDay(calSel);v.note=$('#cnote').value.trim();setDay(calSel,v);save();$('#csv').textContent='✓ Хадгалагдлаа';setTimeout(render,500)};
+ $('#csq').oninput=e=>{const q=e.target.value.trim().toLowerCase(),r=$('#csr');if(q.length<2){r.innerHTML='';return}const L=Object.entries(S.cal||{}).filter(([d,v])=>(v.note||'').toLowerCase().includes(q)||(v.plans||[]).some(p=>p.t.toLowerCase().includes(q))).sort((a,b)=>b[0].localeCompare(a[0])).slice(0,20);
+  r.innerHTML=L.length?L.map(([d,v])=>`<div class="li" data-go="${d}" style="cursor:pointer"><span>📄</span><span><b>${d}</b><br><span class="tiny mut">${esc((v.note||v.plans.map(p=>p.t).join(', ')).slice(0,80))}</span></span></div>`).join(''):'<div class="tiny mut" style="padding:8px 0">Олдсонгүй</div>';
+  r.querySelectorAll('[data-go]').forEach(x=>x.onclick=()=>{calSel=x.dataset.go;calM=calSel.slice(0,7);render();scrollTo(0,0)})}};
+/* Өнөөдөр хуудсанд: өнөөдрийн төлөвлөгөө */
+/* төлөвлөгөөний сануулга (апп нээлттэй үед) */
+
+/* ---------- хуудаснууд ---------- */
+const TABS=[['today','🩰','Өнөөдөр'],['cal','📅','Хуанли'],['habits','📈','Ахиц'],['alarms','🎻','Сэрүүлэг'],['rewards','🎁','Шагнал'],['money','💰','Мөнгө'],['path','👑','Зам']];
+let route='today';
+function vToday(){const d=today(),L=todays(d),o=doneOf(d),p=pctOf(d),{r,nx}=lvlOf(S.earned),st=streak();
+ const y=addDays(d,-1),y2=addDays(d,-2);const missY=S.log[y]!==undefined||dn(d)-dn(S.start)>=1?pctOf(y)<.5:false;const miss2=missY&&pctOf(y2)<.5&&dn(d)-dn(S.start)>=2;
+ const q=qOfDay();const hr=new Date().getHours();const hi=hr<11?'Өглөөний мэнд':hr<17?'Өдрийн мэнд':'Оройн мэнд';
+ const cats=Object.keys(CATS).filter(k=>L.some(h=>h.cat===k));
+ const j=S.journal[d]||{g:['','',''],mood:0,win:''};
+ return roomHTML()+treeHTML()+`<div class="hero fx"><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><div><div class="mut small">${new Date().getMonth()+1}-р сарын ${new Date().getDate()}, ${['Ням','Даваа','Мягмар','Лхагва','Пүрэв','Баасан','Бямба'][new Date().getDay()]}</div><h1 style="color:#fff;margin:2px 0 8px">${hi}${S.name?', '+esc(S.name):''}</h1><span class="lvl">${r[1]} ${r[2]}</span></div>${ringSVG(p,Math.round(p*100)+'%')}</div>
+ <div class="row small" style="margin-top:12px;gap:16px;font-weight:800"><span>🔥 ${st} өдөр дараалан</span><span>💎 ${fmt(S.pts)} алмаз</span></div>
+ ${nx?`<div class="small mut" style="margin-top:8px">«${nx[2]}» цол хүртэл ${fmt(nx[0]-S.earned)} алмаз</div><div class="bar" style="margin-top:4px"><i style="width:${Math.min(100,Math.round((S.earned-r[0])/(nx[0]-r[0])*100))}%"></i></div>`:'<div class="small" style="margin-top:8px">Чи хамгийн дээд цолонд хүрсэн! 👑</div>'}</div>
+ ${weekMiniHTML()}
+ ${waterHTML()}
+ ${todayPlansHTML()}
+ ${miss2?`<div class="warn">⚠️ Хоёр өдөр дараалан дадлаа бүрэн хийж чадсангүй. Өнөөдөр ядаж хамгийн чухал 3-аа хий — гинжээ бүү тасал!</div>`:missY?`<div class="warn">💡 Өчигдөр жаахан алгассан. Зүгээр, гол нь хоёр дахь удаагаа бүү алгас. Өнөөдөр эргээд замдаа ор!</div>`:''}
+ ${motivHTML()}
+ ${L.length?cats.map(k=>`<div class="cat" style="--c:${CATS[k][2]}">${CATS[k][0]} ${CATS[k][1]} <span class="cb">${L.filter(h=>h.cat===k&&o[h.id]).length}/${L.filter(h=>h.cat===k).length}</span></div>${L.filter(h=>h.cat===k).map(h=>`<div class="hab ${o[h.id]?'on':''}" data-h="${h.id}" style="--c:${CATS[h.cat][2]}" role="button" tabindex="0"><span class="hi">${esc(h.ic)}</span><span><b>${esc(h.t)}</b><span class="pp">+${h.pts} алмаз${hStreak(h)>1?` · 🔥 ${hStreak(h)}`:''}</span></span><span class="ck">${o[h.id]?'✓':''}</span></div>`).join('')}`).join(''):'<div class="card empty">Өнөөдөр хийх дадал алга. «Дадал» хэсгээс нэмээрэй.</div>'}
+ <div class="card"><h3>🌙 Өдрийн дүгнэлт</h3><p class="small mut" style="margin:4px 0 0">Оройдоо 2 минут. Бичсэн өдөр +10 алмаз.</p>
+ <label>Өнөөдөр талархаж буй 3 зүйл</label>${[0,1,2].map(i=>`<input data-g="${i}" value="${esc(j.g[i]||'')}" placeholder="${i+1}." style="margin-bottom:6px">`).join('')}
+ <label>Өнөөдрийн миний ялалт</label><input id="jwin" value="${esc(j.win||'')}" placeholder="Жишээ: Тортоо идээгүй, 20 минут гүйсэн">
+ <label>Сэтгэл санаа</label><div class="mood">${['😞','😕','🙂','😊','🤩'].map((m,i)=>`<button data-m="${i+1}" class="${j.mood===i+1?'on':''}">${m}</button>`).join('')}</div>
+ <div class="row" style="margin-top:12px"><button class="rose" id="jsave">Хадгалах</button></div></div>
+ <div class="row" style="justify-content:center;margin:14px 0"><button class="gold" id="inspire">✨ Урам авах</button></div>`}
+vToday.bind=()=>{bindTree();bindWater();bindTodayPlans();$$('.hab').forEach(e=>e.onclick=()=>{toggle(e.dataset.h);render()});
+ $$('.mood button').forEach(b=>b.onclick=()=>{$$('.mood button').forEach(x=>x.classList.remove('on'));b.classList.add('on')});
+ $('#jsave').onclick=()=>{const d=today();const j={g:$$('[data-g]').map(i=>i.value.trim()),win:$('#jwin').value.trim(),mood:+($('.mood button.on')?.dataset.m||0)};const had=S.journal[d]&&S.journal[d].pt;const filled=j.g.filter(Boolean).length>=1||j.win;j.pt=had||filled?1:0;S.journal[d]=j;if(filled&&!had){addPts(10);toast('🌙 Дүгнэлт хадгалагдлаа · +10 алмаз')}else toast('Хадгалагдлаа');save();render()};
+ $('#inspire').onclick=()=>wisdom()};
+function wisdom(tab){tab=tab||'q';const T={q:['Ишлэл',QUOTES],p:['Зүйр цэцэн үг',PROV],t:['Сахилга бат',TIPS],m:['Урмын үг',MINE.map(m=>[m[0],m[1]])],c:['Миний цуглуулга',seenQuotes()]};
+ modal(`<div class="row" style="justify-content:space-between"><h2 style="margin:0">✨ Урам авах</h2><button class="ghost sm" id="mx">Хаах</button></div><div class="seg" style="margin:12px 0">${Object.entries(T).map(([k,v])=>`<button data-w="${k}" class="${k===tab?'on':''}">${v[0]}</button>`).join('')}</div>
+ ${tab==='t'?TIPS.map((x,i)=>`<div class="card" style="margin:8px 0"><b>${i+1}. ${esc(x[0])}</b><div class="small" style="margin-top:4px">${esc(x[1])}</div></div>`).join(''):T[tab][1].map(x=>`<div class="quote" style="margin:8px 0"><span class="qe">${tab==='p'?'🐎':tab==='m'?esc(x[1]):tab==='c'?(x[1].startsWith('🌙')?'🌙':'☀️'):'✨'}</span><div><b>${esc(x[0])}</b>${tab==='m'?'':`<span>${tab==='c'?esc(x[1].slice(2)):'— '+esc(x[1])}</span>`}</div></div>`).join('')}`);
+ $('#mx').onclick=closeM;$$('[data-w]').forEach(b=>b.onclick=()=>wisdom(b.dataset.w))}
+function vHabits(){const k30=[];for(let i=34;i>=0;i--)k30.push(addDays(today(),-i));
+ return `${progHTML()}<h2>🌿 Миний дадлууд</h2><p class="mut small">Дадал бүр алмаз авчирна. Өдрийн бүх дадлаа хийвэл +20, 7 хоног дараалан 80%-иас дээш хийвэл +50.</p>
+ <div class="card"><h3>Сүүлийн 5 долоо хоног</h3><div class="heat" style="margin-top:10px">${k30.map(d=>{const p=pctOf(d);return `<i title="${d}" style="background:${p===0?'rgba(255,255,255,.07)':`color-mix(in srgb,#ecc56f ${Math.round(25+p*75)}%,rgba(155,134,255,.25))`}"></i>`}).join('')}</div><div class="row tiny mut" style="margin-top:6px;justify-content:space-between"><span>${k30[0].slice(5)}</span><span>Өнөөдөр</span></div></div>
+ <button class="rose" id="hadd" style="width:100%;margin:6px 0">➕ Шинэ дадал нэмэх</button>
+ ${Object.keys(CATS).map(k=>{const L=S.habits.filter(h=>h.cat===k);if(!L.length)return '';return `<div class="cat" style="--c:${CATS[k][2]}">${CATS[k][0]} ${CATS[k][1]}</div>${L.map(h=>`<div class="hab" style="--c:${CATS[k][2]};cursor:default"><span class="hi">${esc(h.ic)}</span><span><b>${esc(h.t)}</b><span class="pp">+${h.pts} · ${h.days&&h.days.length?h.days.map(x=>WD[x]).join(', '):'Өдөр бүр'} · 30 хоногт ${h30(h)}% · 🔥 ${hStreak(h)}</span></span><button class="ghost sm" data-e="${h.id}" style="margin-left:auto">✏️</button></div>`).join('')}`}).join('')}`}
+vHabits.bind=()=>{bindCharts();$$('[data-pr]').forEach(b=>b.onclick=()=>{progR=+b.dataset.pr;render()});$('#hadd').onclick=()=>hForm();$$('[data-e]').forEach(b=>b.onclick=()=>hForm(b.dataset.e))};
+function hForm(id){const h=id?S.habits.find(x=>x.id===id):{ic:'✨',t:'',cat:'nw',pts:10,days:null};
+ modal(`<h2 style="margin:0 0 6px">${id?'Дадал засах':'Шинэ дадал'}</h2>
+ <div class="row" style="flex-wrap:nowrap"><div style="width:84px"><label>Дүрс</label><input id="fic" value="${esc(h.ic)}" maxlength="4" style="text-align:center;font-size:22px"></div><div style="flex:1"><label>Нэр</label><input id="ft" value="${esc(h.t)}" placeholder="Жишээ: 10 минут англиар ярих"></div></div>
+ <label>Ангилал</label><select id="fc">${Object.entries(CATS).map(([k,v])=>`<option value="${k}" ${h.cat===k?'selected':''}>${v[0]} ${v[1]}</option>`).join('')}</select>
+ <label>Алмаз (хэцүү байх тусам их)</label><div class="seg" id="fp">${[5,10,15,20,30].map(n=>`<button data-p="${n}" class="${h.pts===n?'on':''}">+${n}</button>`).join('')}</div>
+ <label>Аль өдрүүдэд (сонгохгүй бол өдөр бүр)</label><div class="days">${[1,2,3,4,5,6,0].map(x=>`<label><input type="checkbox" value="${x}" ${h.days&&h.days.includes(x)?'checked':''}>${WD[x]}</label>`).join('')}</div>
+ <div class="row" style="margin-top:16px"><button class="rose" id="fs">Хадгалах</button><button class="ghost" id="fx">Болих</button>${id?'<button class="ghost" id="fd" style="margin-left:auto;color:#c43a3a">Устгах</button>':''}</div>`);
+ let pts=h.pts;$$('#fp button').forEach(b=>b.onclick=()=>{pts=+b.dataset.p;$$('#fp button').forEach(x=>x.classList.toggle('on',x===b))});
+ $('#fx').onclick=closeM;
+ $('#fs').onclick=()=>{const t=$('#ft').value.trim();if(!t){toast('Нэрээ бичнэ үү');return}const days=$$('.days input:checked').map(i=>+i.value);const v={ic:$('#fic').value.trim()||'✨',t,cat:$('#fc').value,pts,days:days.length?days:null};
+  if(id)Object.assign(h,v);else S.habits.push(Object.assign({id:uid()},v));save();closeM();render();if(!id)cheer('Шинэ дадал нэмэгдлээ!','Эхний 2 долоо хоногт жижгээр эхэлж, хоёр дахь удаагаа бүү алгас.','🌱')};
+ const fd=$('#fd');if(fd)fd.onclick=()=>{if(!fd.dataset.s){fd.dataset.s=1;fd.textContent='Итгэлтэй юу? Дахин дар';return}S.habits=S.habits.filter(x=>x.id!==id);save();closeM();render()}}
+function vRewards(){return `<h1 class="fx">🎁 Шагнал</h1><p class="mut small">Хөдөлмөрлөсөн эмэгтэй шагнал хүртэх ёстой. Алмазаа цуглуулаад өөрийгөө шагнаарай.</p>
+ <div class="hero" style="padding:16px 18px"><div class="row" style="justify-content:space-between"><div><div class="mut small">Миний алмаз</div><div style="font-size:38px;font-weight:900">💎 ${fmt(S.pts)}</div></div><div class="small" style="text-align:right">Нийт цуглуулсан<br><b>${fmt(S.earned)}</b></div></div></div>
+ <div class="grid2" style="margin-top:12px">${S.rewards.map(r=>{const p=Math.min(1,S.pts/r.cost);return `<div class="rw"><span class="re">${esc(r.ic)}</span><b>${esc(r.t)}</b><span class="cost">💎 ${fmt(r.cost)}</span><div class="bar lt"><i style="width:${Math.round(p*100)}%"></i></div><div class="row" style="margin-top:4px"><button class="sm ${S.pts>=r.cost?'gold':''}" data-buy="${r.id}" ${S.pts>=r.cost?'':'disabled'}>${S.pts>=r.cost?'Авах':`${fmt(r.cost-S.pts)} дутуу`}</button><button class="ghost sm" data-rd="${r.id}" aria-label="Устгах">✕</button></div></div>`}).join('')}</div>
+ <div class="card"><h3>➕ Шинэ шагнал</h3><div class="row" style="flex-wrap:nowrap;margin-top:8px"><input id="ric" value="🎀" maxlength="4" style="width:70px;text-align:center;font-size:20px"><input id="rt" placeholder="Жишээ: Хумсаа будуулах"></div><div class="row" style="margin-top:8px;flex-wrap:nowrap"><input id="rc" type="number" inputmode="numeric" placeholder="Хэдэн алмаз (жишээ 900)"><button class="rose" id="radd">Нэмэх</button></div></div>
+ <div class="card"><h3>📜 Хүртсэн шагналууд</h3>${S.redeemed.length?S.redeemed.slice().reverse().slice(0,30).map(x=>`<div class="li"><span>${esc(x.ic||'🎁')}</span><span><b>${esc(x.t)}</b><br><span class="tiny mut">${x.d}</span></span><span class="x pill">−${fmt(x.cost)}</span></div>`).join(''):'<div class="empty small">Анхны шагналаа хүртэх хүртэл бага үлдлээ!</div>'}</div>`}
+vRewards.bind=()=>{$$('[data-buy]').forEach(b=>b.onclick=()=>{const r=S.rewards.find(x=>x.id===b.dataset.buy);if(!r||S.pts<r.cost)return;if(!b.dataset.s){b.dataset.s=1;b.textContent='Баталгаажуулах';return}S.pts-=r.cost;S.redeemed.push({ic:r.ic,t:r.t,cost:r.cost,d:today()});save();render();cheer(`${r.ic} ${r.t} — чинийх!`,'Чи үүнийг хөдөлмөрөөрөө хүртлээ. Таашаал аваарай!','🎁')});
+ $$('[data-rd]').forEach(b=>b.onclick=()=>{if(!b.dataset.s){b.dataset.s=1;b.textContent='Устгах уу?';return}S.rewards=S.rewards.filter(x=>x.id!==b.dataset.rd);save();render()});
+ $('#radd').onclick=()=>{const t=$('#rt').value.trim(),c=+$('#rc').value;if(!t||!(c>0)){toast('Нэр, алмазаа бичнэ үү');return}S.rewards.push({id:uid(),ic:$('#ric').value.trim()||'🎁',t,cost:Math.round(c)});S.rewards.sort((a,b)=>a.cost-b.cost);save();render()}};
+const SCAT=['🍔 Хоол','🚌 Тээвэр','💄 Гоо сайхан','👗 Хувцас','📚 Сургалт','🏠 Гэр','🎁 Бэлэг','📱 Онлайн','➕ Бусад'];
+function vMoney(){const m=today().slice(0,7),L=S.spend.filter(x=>x.d.startsWith(m)),tot=L.reduce((a,x)=>a+x.amt,0),un=L.filter(x=>!x.plan).reduce((a,x)=>a+x.amt,0);const bp=S.budget?Math.min(1,tot/S.budget):0;
+ const byC={};L.forEach(x=>byC[x.cat]=(byC[x.cat]||0)+x.amt);const mx=Math.max(1,...Object.values(byC));
+ const now=Date.now();
+ return `<h1 class="fx">💰 Мөнгө, худалдан авалт</h1><p class="mut small">Мөнгөө хянаж буй эмэгтэй ирээдүйгээ хянаж байна.</p>
+ <div class="stat"><div><b>${fmt(tot)}₮</b><span>${MONTHS[+m.slice(5)-1]} зарлага</span></div><div><b style="color:#e85d8a">${fmt(un)}₮</b><span>төлөвлөөгүй</span></div><div><b style="color:#3fb68b">${fmt(S.saved)}₮</b><span>24ц дүрмээр хэмнэсэн</span></div></div>
+ <div class="card"><div class="row" style="justify-content:space-between"><h3>Сарын төсөв</h3><span class="small mut">${S.budget?fmt(Math.max(0,S.budget-tot))+'₮ үлдсэн':'тогтоогоогүй'}</span></div><div class="bar lt" style="margin:10px 0"><i style="width:${Math.round(bp*100)}%;${bp>=1?'background:#c43a3a':''}"></i></div><div class="row" style="flex-wrap:nowrap"><input id="bud" type="number" inputmode="numeric" placeholder="Сарын төсөв ₮" value="${S.budget||''}"><button class="ghost sm" id="bsave">Тогтоох</button></div></div>
+ <div class="card"><h3>➕ Зарлага бичих</h3><div class="row" style="flex-wrap:nowrap;margin-top:8px"><input id="sa" type="number" inputmode="numeric" placeholder="Дүн ₮"><select id="sc">${SCAT.map(c=>`<option>${c}</option>`).join('')}</select></div><input id="st" placeholder="Юунд? (заавал биш)" style="margin-top:8px"><div class="seg" style="margin-top:8px" id="splan"><button data-v="1" class="on">✅ Төлөвлөсөн</button><button data-v="0">⚡ Төлөвлөөгүй</button></div><button class="rose" id="sadd" style="width:100%;margin-top:10px">Бичих</button></div>
+ <div class="card"><h3>⏳ 24 цагийн дүрэм</h3><p class="small mut" style="margin:4px 0 8px">Авмаар санагдсан зүйлээ энд бич. 24 цагийн дараа одоо ч хэрэгтэй юу гэж өөрөөсөө асуу. Татгалзвал хэмнэсэн мөнгө чинь бүртгэгдэж, +15 алмаз авна.</p>
+ <div class="row" style="flex-wrap:nowrap"><input id="wt" placeholder="Юу?"><input id="wa" type="number" inputmode="numeric" placeholder="Үнэ ₮" style="width:120px"></div><button class="gold" id="wadd" style="width:100%;margin-top:8px">Жагсаалтад нэмэх</button>
+ ${S.wish.map(w=>{const left=w.added+864e5-now;return `<div class="li"><span>🛍️</span><span><b>${esc(w.t)}</b><br><span class="tiny mut">${fmt(w.amt)}₮ · ${left>0?`${Math.ceil(left/36e5)} цагийн дараа шийднэ`:'Шийдэх цаг боллоо'}</span></span><span class="x row" style="gap:6px;flex-wrap:nowrap">${left>0?'':`<button class="sm ghost" data-wb="${w.id}">Авсан</button>`}<button class="sm" data-wn="${w.id}">Татгалзсан</button></span></div>`}).join('')}</div>
+ ${Object.keys(byC).length?`<div class="card"><h3>Ангиллаар</h3>${Object.entries(byC).sort((a,b)=>b[1]-a[1]).map(([c,v])=>`<div style="margin:8px 0"><div class="row small" style="justify-content:space-between"><b>${esc(c)}</b><span>${fmt(v)}₮</span></div><div class="bar lt"><i style="width:${Math.round(v/mx*100)}%"></i></div></div>`).join('')}</div>`:''}
+ <div class="card"><h3>Энэ сарын бүртгэл</h3>${L.length?L.slice().reverse().map(x=>`<div class="li"><span>${x.plan?'✅':'⚡'}</span><span><b>${fmt(x.amt)}₮</b> · ${esc(x.cat)}<br><span class="tiny mut">${x.d.slice(5)} ${esc(x.t||'')}</span></span><button class="ghost sm x" data-sd="${x.id}">✕</button></div>`).join(''):'<div class="empty small">Одоохондоо бүртгэл алга.</div>'}</div>`}
+vMoney.bind=()=>{let plan=1;$$('#splan button').forEach(b=>b.onclick=()=>{plan=+b.dataset.v;$$('#splan button').forEach(x=>x.classList.toggle('on',x===b))});
+ $('#bsave').onclick=()=>{S.budget=Math.max(0,+$('#bud').value||0);save();render();toast('Төсөв тогтоогдлоо')};
+ $('#sadd').onclick=()=>{const a=+$('#sa').value;if(!(a>0)){toast('Дүнгээ бичнэ үү');return}S.spend.push({id:uid(),d:today(),amt:Math.round(a),cat:$('#sc').value,t:$('#st').value.trim(),plan:!!plan});
+  const d=today();const h=S.habits.find(x=>x.t.includes('зарлагаа бичих'));if(h&&!(doneOf(d)[h.id]))toggle(h.id);
+  save();render();toast(plan?'Бичигдлээ':'⚡ Төлөвлөөгүй зарлага — дараа нь 24 цагийн дүрмийг хэрэглээрэй')};
+ $('#wadd').onclick=()=>{const t=$('#wt').value.trim(),a=+$('#wa').value||0;if(!t){toast('Юу авах гэж байгаагаа бичнэ үү');return}S.wish.push({id:uid(),t,amt:Math.round(a),added:Date.now()});save();render();toast('⏳ 24 цагийн дараа уулзъя')};
+ $$('[data-wn]').forEach(b=>b.onclick=()=>{const w=S.wish.find(x=>x.id===b.dataset.wn);if(!w)return;S.wish=S.wish.filter(x=>x!==w);S.saved+=w.amt;addPts(15);save();render();cheer(`💸 ${fmt(w.amt)}₮ хэмнэлээ! +15 алмаз`,'Ухаалаг шийдвэр. Энэ мөнгө чиний ирээдүйд ажиллана.','💰')});
+ $$('[data-wb]').forEach(b=>b.onclick=()=>{const w=S.wish.find(x=>x.id===b.dataset.wb);if(!w)return;S.wish=S.wish.filter(x=>x!==w);S.spend.push({id:uid(),d:today(),amt:w.amt,cat:'➕ Бусад',t:w.t,plan:true});save();render();toast('24 цаг бодсон тул төлөвлөсөн худалдан авалт ✅')});
+ $$('[data-sd]').forEach(b=>b.onclick=()=>{if(!b.dataset.s){b.dataset.s=1;b.textContent='?';return}S.spend=S.spend.filter(x=>x.id!==b.dataset.sd);save();render()})};
+function vPath(){const st=S.start,d6=addDays(st,182),d12=addDays(st,365),t=today();const left=x=>Math.max(0,dn(x)-dn(t));const pr=(a,b)=>Math.min(1,Math.max(0,(dn(t)-dn(a))/(dn(b)-dn(a))));
+ const gl=(k,title,dt)=>`<div class="card"><div class="row" style="justify-content:space-between"><h3>${title}</h3><span class="pill">${left(dt)} өдөр үлдсэн</span></div><div class="bar lt" style="margin:10px 0 4px"><i style="width:${Math.round(pr(st,dt)*100)}%"></i></div><div class="tiny mut">${st} → ${dt} · Биелсэн ${S.goals[k].filter(g=>g.done).length}/${S.goals[k].length}</div>
+  ${S.goals[k].map((g,i)=>`<div class="goal ${g.done?'on':''}" data-gk="${k}" data-gi="${i}"><span class="gc">${g.done?'✓':''}</span><span style="flex:1">${esc(g.t)}</span><button class="ghost sm" data-gx="${k}|${i}" aria-label="Устгах">✕</button></div>`).join('')}
+  <div class="row" style="flex-wrap:nowrap;margin-top:10px"><input data-gin="${k}" placeholder="Шинэ зорилго нэмэх"><button class="sm" data-gadd="${k}">➕</button></div></div>`;
+ const PIL=[['#3fb68b','#22a8a3','💪 Бие махбодь','Өдөр бүр хөдөл, ус ууж, эрт унт','7 хоногт 3 удаа хүчний дасгал','Хоолоо хэмжээтэй, ногоо ихтэй'],['#5b7cfa','#8e6bf0','🧠 Оюун ухаан','Өдөр бүр 20 хуудас ном','Англи хэл — БАБИ апп','Сард нэг шинэ ур чадвар туршиж үз'],['#b36be0','#e85d8a','🌸 Сэтгэл, төрх','Талархал, бясалгал, тайван ярих','Арьс, үс, биеэ тогтмол арчлах','Цэвэрхэн, өөртөө таарсан хувцаслалт, шулуун байрлал'],['#d4a24c','#f08a4b','💰 Санхүү, эрх чөлөө','Орлогын 10%-ийг эхэлж хуримтлуул','Зарлагаа өдөр бүр бич','24 цагийн дүрмээр сэтгэлийн худалдан авалтаас сэргийл']];
+ return `<h1 class="fx">👑 Миний зам</h1>
+ <div class="hero"><div class="mut small">Миний алсын хараа</div><div class="serif" style="font-size:19px;line-height:1.4;margin-top:6px">${esc(S.vision)}</div><button class="ghost sm" id="vedit" style="margin-top:12px">✏️ Засах</button></div>
+ ${gl('m6','🌷 6 сарын дараа',d6)}${gl('y1','👑 1 жилийн дараа',d12)}
+ <h2>Хүчирхэг эмэгтэйн 4 тулгуур</h2><div class="grid2">${PIL.map(p=>`<div class="pillar" style="--a:${p[0]};--b:${p[1]}"><b>${p[2]}</b><ul>${p.slice(3).map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')}</div>
+ <div class="card"><h3>⚙️ Тохиргоо</h3><label>Миний нэр (мэндчилгээнд)</label><input id="nm" value="${esc(S.name)}" placeholder="Нэрээ бичнэ үү"><label>Шинэ амьдралын эхлэлийн өдөр</label><input id="sd" type="date" value="${S.start}">
+ <div class="row" style="margin-top:12px"><button class="ghost sm" id="sset">Хадгалах</button><button class="ghost sm" id="bk">💾 Нөөц хуулах</button><button class="ghost sm" id="rs">📥 Нөөцөөс сэргээх</button></div><textarea id="bkt" rows="3" hidden style="margin-top:8px;font-size:12px" placeholder="Нөөцийн кодыг энд буулгана"></textarea>
+ <div class="row" style="margin-top:12px"><button class="ghost sm" id="reset" style="color:#c43a3a">Бүгдийг эхнээс нь</button></div></div>`}
+vPath.bind=()=>{$$('.goal').forEach(e=>e.onclick=ev=>{if(ev.target.closest('button'))return;const g=S.goals[e.dataset.gk][+e.dataset.gi];g.done=!g.done;if(g.done){addPts(100);cheer('🎯 Зорилго биеллээ! +100 алмаз',g.t,'🏆')}else addPts(-100);save();render()});
+ $$('[data-gx]').forEach(b=>b.onclick=()=>{const [k,i]=b.dataset.gx.split('|');if(!b.dataset.s){b.dataset.s=1;b.textContent='?';return}S.goals[k].splice(+i,1);save();render()});
+ $$('[data-gadd]').forEach(b=>b.onclick=()=>{const k=b.dataset.gadd,i=$(`[data-gin="${k}"]`),t=i.value.trim();if(!t)return;S.goals[k].push({t,done:false});save();render()});
+ $('#vedit').onclick=()=>{modal(`<h2 style="margin:0 0 8px">Миний алсын хараа</h2><p class="small mut">Одоо цагаар, аль хэдийн болсон мэтээр бич: «Би … болсон байна».</p><textarea id="vt" rows="5">${esc(S.vision)}</textarea><div class="row" style="margin-top:12px"><button class="rose" id="vs">Хадгалах</button><button class="ghost" id="vx">Болих</button></div>`);$('#vx').onclick=closeM;$('#vs').onclick=()=>{S.vision=$('#vt').value.trim()||S.vision;save();closeM();render()}};
+ $('#sset').onclick=()=>{S.name=$('#nm').value.trim();const v=$('#sd').value;if(/^\d{4}-\d\d-\d\d$/.test(v))S.start=v;save();render();toast('Хадгалагдлаа')};
+ const bt=$('#bkt');$('#bk').onclick=async()=>{bt.hidden=false;bt.value=btoa(unescape(encodeURIComponent(JSON.stringify(S))));bt.select();try{await navigator.clipboard.writeText(bt.value);toast('Хуулагдлаа — Notes-доо хадгалаарай')}catch(e){toast('Кодыг сонгоод хуулна уу')}};
+ $('#rs').onclick=()=>{if(bt.hidden){bt.hidden=false;bt.value='';bt.focus();return}try{const v=JSON.parse(decodeURIComponent(escape(atob(bt.value.trim()))));if(v&&v.v){S=Object.assign(fresh(),v);migrate();save();render();toast('Сэргээгдлээ')}}catch(e){toast('Код буруу байна')}};
+ $('#reset').onclick=e=>{const b=e.currentTarget;if(!b.dataset.s){b.dataset.s=1;b.textContent='Итгэлтэй юу? Дахин дар';return}S=Object.assign(fresh(),{m3:1});save();render()}};
+const MQ_M=[["Өглөөний мэнд! Өнөөдөр бол чиний шинэ хуудас — гоё бичээрэй.", ""], ["Сэрсэн даруйдаа нэг аяга ус уу. Бие чинь баярлалаа гэж хэлнэ.", ""], ["Өнөөдрийн хамгийн чухал нэг ажлаа нэрлэ. Түүнийгээ эхэлж хий.", ""], ["Мянган бээрийн аян нэг алхмаас эхэлдэг.", "Лао Цзы"], ["Нар мандсан шиг чи ч бас өнөөдөр гэрэлтэнэ.", ""], ["Утсаа биш, өөрийгөө эхэлж угтаарай.", ""], ["Эрт боссон эмэгтэй өдрийн эзэн болдог.", ""], ["Өнөөдөр төгс байх албагүй. Зөвхөн эхлэхэд л хангалттай.", ""], ["Чиний мөрөөдөл өнөө өглөө ч чамайг хүлээж байна.", ""], ["Нэг жижиг алхам ч гэсэн урагшлах алхам.", ""], ["Өнөөдөр өөртөө өгсөн амлалтаа биелүүлэх өдөр.", ""], ["Сунгалтаа хий, амьсгаагаа гүнзгий ав — өдөр чинийх.", ""], ["Хүчтэй эмэгтэй гэдэг нь айдаггүй хүн биш, айсан ч урагшилдаг хүн.", ""], ["Өнөөдрийн зорилгоо цаасан дээр бич. Бичсэн зорилго биелдэг.", ""], ["Өглөөний 10 минут өдрийн 10 цагийг өөрчилнө.", ""], ["Залхуурал хаалга тогшвол «Өнөөдөр би завгүй» гэж хэл.", ""], ["Чамайг өөрийн тань сахилга бат л дээш өргөнө.", ""], ["Өнөөдөр нэг шинэ англи үг сур. Нэг жилд 365 болно.", ""], ["Толинд хараад инээмсэглэ. Чи үүнийг хүртэх ёстой.", ""], ["Өнөөдрийн хөдөлмөр чинь маргаашийн бахархал.", ""], ["Балетчин өглөө бүр бэлтгэлээ хийдэг. Чи ч бас өөрийн бэлтгэлээ хий.", ""], ["Эхлэл хамгийн хэцүү. Харин чи аль хэдийн сэрсэн байна!", ""], ["Өнөөдөр хэн нэгэнд сайхан үг хэл. Өөртөө ч бас.", ""], ["Мэргэн эмэгтэй өдрөө төлөвлөж, төлөвлөгөөгөө дагадаг.", ""], ["Өнөөдөр чиний дүр төрх биш, чиний зан чанар гэрэлтэг.", ""], ["Ус, хөдөлгөөн, ном — өнөөдрийн гурван найз.", ""], ["Бусдын хурдаар биш, өөрийн хэмнэлээр урагш.", ""], ["Өнөөдөр мөнгөө ухаалаг зарцуул. Ирээдүйн чи талархана.", ""], ["Хийх ёстой зүйлээ хийх нь эрх чөлөөний эхлэл.", ""], ["Ганц өглөө ч гэсэн өөрчлөлт эхлүүлэхэд хангалттай.", ""], ["Өнөөдөр нэг хуудас ч болов ном унш.", ""], ["Эрч хүчтэй өдөр эрт босохоос эхэлдэг.", ""], ["Чи өчигдрөөсөө нэг өдрөөр туршлагатай боллоо.", ""], ["Өөрийгөө хайрлах нь өглөөний цайнаас эхэлдэг.", ""], ["Өнөөдөр хүч, тэвчээр, инээмсэглэлээ хамт авч яв.", ""], ["Өнөөдөр «Би чадна» гэж гурван удаа хэл.", ""], ["Сахилга бат бол өөртөө өгч буй хамгийн сайхан бэлэг.", ""], ["Өнөөдөр алгасах шалтаг биш, хийх шалтгаан хай.", ""], ["Өглөө бүр шинэ боломж. Түүнийг бүү алд.", ""], ["Чиний хөл чамайг зорилго руу чинь авч явна. Алхаарай!", ""], ["Өнөөдөр арьсаа арчлахаа бүү март — чамин эмэгтэйн жижиг зан үйл.", ""], ["Хамгийн сайн цаг одоо. Хоёр дахь сайн цаг гэж байдаггүй.", ""], ["Сахилга бат бол зорилго ба амжилт хоёрын хоорондох гүүр.", "Жим Рон"], ["Өнөөдөр хүнд ажлаа эхэлж хий. Үлдсэн өдөр хөнгөн өнгөрнө.", ""], ["Өөртөө итгэ. Чамд итгэх хамгийн чухал хүн бол чи.", ""], ["Өглөө эрт гарсан наран шиг тууштай бай.", ""], ["Өнөөдрийн ялалт жижиг байж болно. Гол нь ялалт байх.", ""], ["Чиний хичээл зүтгэл хэзээ ч дэмий хаягдахгүй.", ""], ["Өнөөдөр шинэ зүйлд «Тийм» гэж хэл.", ""], ["Нэг аяга цай, нэг зорилго, нэг инээмсэглэл — сайхан өглөө.", ""], ["Ухаалаг эмэгтэй асуулт асуухаас айдаггүй.", ""], ["Өнөөдөр бага ярьж, их сонс.", ""], ["Шинэ өдөр — шинэ боломж — шинэ чи.", ""], ["Өнөөдрийн хамгийн том дайсан бол «дараа нь» гэдэг үг.", ""], ["Өглөөгөө чимээгүй 5 минутаар эхэлж үз.", ""], ["Чамайг хүрээлэх хүмүүс чиний ирээдүйг бүтээдэг. Сайн хүмүүсээ сонго.", ""], ["Өнөөдөр нуруугаа тэгшлээд, толгойгоо өндөр барь.", ""], ["Ном бол хамгийн хямд аялал. Өнөөдөр хаашаа аялах вэ?", ""], ["Өнөөдөр нэг дадлаа ч алдахгүй гэж өөртөө амла.", ""], ["Чиний хүч бусдын үгнээс биш, өөрийн үйлдлээс төрдөг.", ""], ["Өнөөдөр 30 минут хөдөл. Бие чинь бол чиний сүм.", ""], ["Хэцүү ажил бүрийн цаана бахархал хүлээж байна.", ""], ["Өглөө бүр нэг удаа өөртөө «Баярлалаа» гэж хэл.", ""], ["Өнөөдөр хоолоо удаан, амтархан, ухамсартай ид.", ""], ["Чамайг зогсоож чадах ганц хүн бол чи өөрөө.", ""], ["Өнөөдөр нэг жижиг айдсаа даваарай.", ""], ["Сайхан эмэгтэй гэдэг нь өөрийгөө хүндэлдэг эмэгтэй.", ""], ["Төлөвлөгөөгүй өдөр бусдын төлөвлөгөөнд зарцуулагддаг.", ""], ["Өнөөдөр гоё хувцасла — өөрийнхөө төлөө.", ""], ["Чи цэцэрлэгч, дадал бол үр. Өнөөдөр услаарай.", ""], ["Өнөөдөр гомдоллохын оронд шийдэл хай.", ""], ["Өглөөний нар хэнийг ч ялгадаггүй. Боломж ч мөн адил.", ""], ["Өнөөдөр нэг хүнд туслаарай. Сайн үйл эргэж ирдэг.", ""], ["Өнөөдөр нэг дэлгэцгүй цаг гаргаарай.", ""], ["Ирээдүйн чи өнөөдрийн чамаар бахархах болно.", ""], ["Өнөөдөр санаа зовнилоо бичээд, хийх зүйлдээ анхаар.", ""], ["Өглөө бүр дасгал хийх нь насан туршийн хөрөнгө оруулалт.", ""], ["Ухаалаг эмэгтэй мэдлэгээ өдөр бүр нэмдэг.", ""], ["Өнөөдөр алдаа гаргахаас бүү ай. Алдаа бол багш.", ""], ["Чиний цаг бол чиний амьдрал. Хаана зарцуулахаа сонго.", ""], ["Өнөөдөр нэг шинэ дадлыг 2 минутаар эхлүүл.", ""], ["Амьдралд айх зүйл гэж үгүй, зөвхөн ойлгох зүйл бий.", "Мари Кюри"], ["Хүч чадал булчинд биш, шийдэмгий байдалд байдаг.", ""], ["Өнөөдөр ажлаа дуусгаж байж амар.", ""], ["Өглөөний зорилго: ус, хөдөлгөөн, төлөвлөгөө.", ""], ["Чи өөрийн түүхийн гол дүр. Өнөөдөр гоё бүлэг бич.", ""], ["Өнөөдөр зарлагаа бичээрэй. Мөнгө анхаарал хайрладаг.", ""], ["Өнөөдөр хэн нэгнийг биш, өөрийгөө гайхшруул.", ""], ["Тууштай байдал авьяасаас ч илүү хол авч явдаг.", ""], ["Өнөөдөр «Үгүй» гэж хэлэх эрхээ бүү мартаарай.", ""], ["Өнөөдөр сэтгэлээ цэвэрлэ — гомдлоо орхи.", ""], ["Өглөө бүрийн жижиг ялалт том амжилтын тоосго.", ""], ["Өнөөдөр алхаж яваад тэнгэр өөд харж инээмсэглэ.", ""], ["Хичээл зүтгэлтэй эмэгтэйд боломж өөрөө ирдэг.", ""], ["Өнөөдөр нэг хуучин зуршлаа шинэ сайн дадлаар соль.", ""], ["Өнөөдөр өөртөө зориулж 15 минут гарга.", ""], ["Эрдэм ном — хэн ч булааж авч чадахгүй баялаг.", ""], ["Өнөөдрийн ажил өнөөдрөө. Маргааш шинэ ажил ирнэ.", ""], ["Өнөөдөр бүхнийг биш, хамгийн чухлыг нь хий.", ""], ["Өглөө бүр бие, сэтгэл, оюундаа ямар нэг юм өг.", ""], ["Өнөөдөр гоо сайхан дотроос гэрэлтэг.", ""], ["Чиний тэвчээр бол чиний супер хүч.", ""], ["Өнөөдөр нэг дуртай аялгуугаа сонсоод ажлаа эхэл.", ""], ["Ямар ч уул алхам алхмаар авирагддаг.", ""], ["Өнөөдөр эерэг бод. Бодол үйлдлийг бүтээдэг.", ""], ["Өнөөдөр нэг зорилгоо нэг алхмаар ойртуул.", ""], ["Эмэгтэй хүний хүч түүний тайван зөөлөн байдалд оршдог.", ""], ["Өнөөдөр бусдыг биш өөрийгөө өчигдрийнхтэй харьцуул.", ""], ["Шинэ өглөө, шинэ эрч хүч, шинэ эхлэл.", ""], ["Өнөөдөр хоолондоо ногоо, жимс нэмээрэй.", ""], ["Өөртөө өгсөн үгэндээ хүрэх нь өөрийгөө хүндлэх явдал.", ""], ["Өнөөдөр шулуун суу, гүнзгий амьсгал, итгэлтэй ярь.", ""], ["Өнөөдрийн бяцхан хүчин чармайлт жилийн дараа гайхамшиг болно.", ""], ["Өглөө утас биш, ном нээ.", ""], ["Өнөөдөр нэг юм дуусга. Дуусгах нь эхлэхээс илүү хүч өгдөг.", ""], ["Чиний бие чамд үйлчилдэг шиг чи ч биедээ үйлч.", ""], ["Өнөөдөр шинэ найз, шинэ санаа, шинэ мэдлэгт нээлттэй бай.", ""], ["Өнөөдөр алмаз цуглуулах өдөр. Эхний дадлаа тэмдэглэ!", ""], ["Өглөө бүр «Би яагаад эхэлсэн бэ?» гэдгээ сана.", ""], ["Өнөөдөр ч гэсэн чи өөрийн мөрөөдлийн хойноос явж байна.", ""], ["Мөнгөө хэмнэх нь мөрөөдлөө хамгаалах.", ""], ["Хийгдэж дуусах хүртэл бүх зүйл боломжгүй мэт санагддаг.", "Нельсон Мандела"], ["Өнөөдөр ажлынхаа ширээг цэвэрлэ. Цэвэр орчин — тунгалаг бодол.", ""], ["Хүчирхэг эмэгтэй бусдыг унагадаггүй, өргөдөг.", ""], ["Өнөөдөр нэг шинэ зүйл туршиж үз.", ""], ["Өглөө бүр зорилгоо харагдах газар байрлуул.", ""], ["Өнөөдөр сэтгэл тайван, алхам шийдэмгий.", ""], ["Өнөөдрийн 1% сайжрал жилийн дараа 37 дахин том болдог.", ""], ["Чиний ирээдүй өнөөдрийн дадлаас бүрдэнэ.", ""], ["Өнөөдөр эхлээд бод, дараа нь яр.", ""], ["Өглөөний алхалт сэтгэлийг сэргээдэг.", ""], ["Өнөөдөр чамаас хэн ч илүү чамайг мэдэхгүй. Дотоод дуу хоолойгоо сонс.", ""], ["Өнөөдөр бусдын санал бодлоос айхгүйгээр өөрөөрөө бай.", ""], ["Энэ өглөө чиний амьдралын хамгийн залуу өглөө — үнэ цэнийг нь мэдэр.", ""], ["Өнөөдөр хоосон яриаг биш, утга учиртай ажлыг сонго.", ""], ["Шантрах хүсэл төрвөл нэг аяга ус уугаад дахин эхэл.", ""], ["Өнөөдөр сахилга бат чамайг урамшуулалгүйгээр ч авч явна.", ""], ["Өглөөний хамгийн гоё хувцас бол инээмсэглэл.", ""], ["Өнөөдөр 20 хуудас ном — ухаалаг эмэгтэйн хоол.", ""], ["Чиний хөдөлмөр хэн нэгэнд урам өгч магадгүй.", ""], ["Өнөөдөр нэг удаа ч гэсэн «Би бахархаж байна» гэж өөртөө хэл.", ""], ["Өнөөдөр ажилдаа бүрэн анхаар. Олон ажил зэрэг биш, нэгийг сайн.", ""], ["Өглөө бүр шинэ эхлэл, гэхдээ замаа бүү орхи.", ""], ["Өнөөдрийн ялалтыг оройдоо тэмдэглэхийг бүү март.", ""], ["Хүсэл бол хөдөлгүүр, дадал бол зам.", ""], ["Өнөөдөр бусдын юу хэлэхээс илүү өөрийн юу хийхэд анхаар.", ""], ["Өнөөдөр шинэ англи өгүүлбэр чангаар хэл.", ""], ["Өглөө бүр эрүүл мэнддээ хөрөнгө оруул.", ""], ["Өнөөдөр гоё бодол, гоё үг, гоё үйлс.", ""], ["Чи бол урлагийн бүтээл — өдөр бүр сайжирч буй.", ""], ["Өнөөдөр нэг жижиг баяр баясгаланг анзаар.", ""], ["Өнөөдөр ажлаа эрт эхэлж, эрт дуусга.", ""], ["Мэргэн эмэгтэй тэвчиж чаддаг, тэвчээр нь шагналаа авдаг.", ""], ["Өнөөдөр гэр бүлдээ нэг дулаан үг хэл.", ""], ["Өглөөний чимээгүй цаг бол алт.", ""], ["Өнөөдөр зорилгоосоо хазайлгах бүхнийг эелдгээр татгалз.", ""], ["Өнөөдөр хэн нэгний гэрэл болоорой.", ""], ["Таны хүч дадал тань дотор нуугдаж байна.", ""], ["Өнөөдөр сайн уншаад, сайн бодоод, сайн шийд.", ""], ["Өглөө бүр өөрийнхөө төлөө жаахан цаг хулгайл.", ""], ["Амьдрал унадаг дугуйтай адил: тэнцвэрээ хадгалахын тулд хөдөлсөөр байх хэрэгтэй.", "Альберт Эйнштейн"], ["Өнөөдөр алхам бүрээ ухамсартай хий.", ""], ["Тайван далай чадварлаг далайчин төрүүлдэггүй.", ""], ["Өнөөдөр сорилт ирвэл «Сайн байна, би сурна» гэж хэл.", ""], ["Өнөөдөр мөнгө биш, цагаа хэмнэ.", ""], ["Өглөө бүр шинэ эрч хүч, шинэ итгэл.", ""], ["Өнөөдөр бүтээлч бай — зураг зур, бич, дуул.", ""], ["Өнөөдөр чи хэн байхаа өөрөө сонгоно.", ""], ["Өнөөдөр тэвчээртэй бай — мод нэг өдөрт ургадаггүй.", ""], ["Өглөөний нарны гэрэл шиг дулаахан бай.", ""], ["Өнөөдрийн хамгийн чухал хүн — чи.", ""], ["Өнөөдөр тасралтгүй бай. Тасралтгүй дусал чулуу цоолдог.", ""], ["Өнөөдөр зорилгодоо хүрэхийн тулд нэг саадыг ав.", ""], ["Өглөө бүр сэтгэлээ цэвэр, зорилгоо тодорхой байлга.", ""], ["Өнөөдөр сайхан хоол бэлтгээд өөрийгөө дайл.", ""], ["Өнөөдөр шалтаг биш, шийдэл.", ""], ["Өнөөдөр бага зэрэг ч гэсэн хэмнэлт хий.", ""], ["Өглөө бүр эрч хүчээ цэнэглэ — ус, нар, хөдөлгөөн.", ""], ["Өнөөдөр нэг айдсыг үйлдлээр ялна.", ""], ["Өнөөдөр чи өөртөө хамгийн сайн найз бай.", ""], ["Сайн дадал бол ирээдүйн өөрт өгөх бэлэг.", ""], ["Өнөөдөр ажлаа хийгээд, дараа нь өөрийгөө шагна.", ""], ["Өглөө бүрийн шийдвэр өдрийн өнгийг тодорхойлно.", ""], ["Өнөөдөр бага гомдол, их талархал.", ""], ["Өнөөдөр зогсолтгүй, гэхдээ яаралгүй.", ""], ["Өнөөдөр урам зориг хүлээлгүй ажилдаа ор. Урам араас ирнэ.", ""], ["Өглөө бүр шинэ, ариун цагаан цаас.", ""], ["Өнөөдөр нэг жижиг зүйлийг төгс хий.", ""], ["Өнөөдөр хүч чадлаа цэгцэл, анхаарлаа төвлөрүүл.", ""], ["Ялалт тэвчээртэй хүнийх.", ""], ["Өнөөдөр толгойдоо биш, дэвтэртээ төлөвлө.", ""], ["Өглөө бүр өөрийн мөрөөдлийн нэг хэсгийг амилуул.", ""], ["Өнөөдөр бусдад сайхан харагдах гэж биш, өөртөө сайн байх гэж хичээ.", ""], ["Өнөөдрийн хүсэл маргаашийн хүч.", ""], ["Өнөөдөр эрүүл унд сонго — ус, цай.", ""], ["Өнөөдөр «Би хангалттай» гэдгээ мэдэр.", ""], ["Өглөөний цагаа хамгийн чухал ажилдаа зориул.", ""], ["Өнөөдөр ч гэсэн нэг ном, нэг алхам, нэг инээмсэглэл.", ""], ["Өнөөдөр хэлсэн үгэндээ хүр.", ""], ["Ганцаараа бид бага зүйл хийж чадна, хамтдаа маш ихийг хийж чадна.", "Хелен Келлер"], ["Өнөөдөр бяцхан шагналаа хөдөлмөрөөрөө хүрт.", ""], ["Өглөө бүр зорилгынхоо зургийг санаандаа зур.", ""], ["Өнөөдөр сэтгэлдээ гэрэл асаа.", ""], ["Өнөөдөр нэг хүнд талархал илэрхийл.", ""], ["Өнөөдөр урлагийн бүтээл үзэх мэт өдрөө анхааралтай амьдар.", ""], ["Өглөө бүр өөрийгөө шинэчил.", ""], ["Өнөөдөр аажуухан, гэхдээ итгэлтэй.", ""], ["Өнөөдөр бусдаас биш, өчигдрийн өөрөөсөө түрүүл.", ""], ["Өнөөдөр сайхан мэдрэмжтэй эхэл — дуртай хөгжмөө тавь.", ""], ["Өглөөний хамгийн сайхан шийдвэр — орноосоо босох.", ""], ["Өнөөдөр жаахан зориг гарга.", ""], ["Өнөөдөр мөрөөдлөө жижиг ажлуудад хуваа.", ""], ["Өнөөдөр ухаалаг сонголт хий — хоол, үг, цаг.", ""], ["Өглөө бүр өөртөө урам өгөх үгсээр эхэл.", ""], ["Өнөөдөр алдаагаа засах эр зоригтой бай.", ""], ["Өнөөдөр чамд хамгийн хэрэгтэй зүйл — эхлэх.", ""], ["Өнөөдөр хүнд бэрхшээлийг шинэ туршлага гэж хар.", ""], ["Өглөө бүр хувцасаа сонгохдоо өөрийгөө хүндэл.", ""], ["Өнөөдөр нэг нэгээр нь, яаралгүй, тайван.", ""], ["Өнөөдөр гоо сайхнаа дотроосоо арчил — бодол, үг.", ""], ["Өнөөдөр хуримтлалдаа жаахан ч болов мөнгө хий.", ""], ["Өглөө бүр нэг зорилгыг цээжээр давт.", ""], ["Өнөөдөр дэлгэцийн оронд хүнтэй ярилц.", ""], ["Өнөөдөр чи бусдад жишээ болж байна.", ""], ["Өнөөдөр эрт унтахаар өглөөнөөс төлөвлө.", ""], ["Өглөө бүр хувь заяагаа өөрөө бичдэг.", ""], ["Өнөөдөр бүхнийг хянаж чадахгүй ч өөрийгөө хянаж чадна.", ""], ["Өнөөдөр дадлаа хийснээр өөртөө итгэлээ нэмнэ.", ""], ["Өнөөдөр нэг жижиг баярыг тэмдэглэ.", ""], ["Өглөө бүр эхлээд хамгийн хэцүүгээ.", ""], ["Өнөөдөр чиний эрч хүч бусдад ч халдварлана.", ""], ["Өнөөдөр өөртөө тэвчээртэй, бусдад эелдэг бай.", ""], ["Өнөөдөр шинэ замыг алхаж үз.", ""], ["Өглөө бүр өнөөдрийг ялах гурван шалтгаанаа бод.", ""], ["Өнөөдөр гоё бүтээлийн ард өдөр бүрийн хөдөлмөр байдгийг сана.", ""], ["Өнөөдөр «Би бол сахилгатай эмэгтэй» гэж өөрийгөө тодорхойл.", ""], ["Өнөөдөр алхам бүр чинь итгэл дүүрэн байг.", ""], ["Өглөөний ажил өдрийн ажлыг хөнгөвчилдөг.", ""], ["Өнөөдөр сэтгэл санаагаа хамгаал — сөрөг мэдээнээс хол бай.", ""], ["Чи олон ялагдал амсаж болно, гэхдээ ялагдсан хүн болох ёсгүй.", "Майя Анжелоу"], ["Өнөөдөр эхлүүлсэн ажлаа дуусга.", ""], ["Өнөөдөр нэг дуртай аялгуугаар өөрийгөө шагна.", ""], ["Өглөө бүр шинэ өнгөөр будна.", ""], ["Өнөөдөр бяцхан ч гэсэн хийсэн нь огт хийгээгүйгээс дээр.", ""], ["Өнөөдөр өөрийгөө бусадтай бүү харьцуул — чи өвөрмөц.", ""], ["Өнөөдөр эрүүл мэнд нэгд, бусад нь араас.", ""], ["Өглөө бүр алсын хараагаа сана.", ""], ["Өнөөдөр хэцүү мөчид амьсгаа аваад дахин оролд.", ""], ["Өнөөдөр дадал бүр чинь алим болж модонд чинь гэрэлтэнэ.", ""], ["Өнөөдөр өөртөө бүү хатуу бай, бүү зөөлөн ч бай — шударга бай.", ""], ["Өглөө бүр өөрийнхөө хамгийн сайн хувилбарыг сонго.", ""], ["Өнөөдөр сурсан зүйлээ хэн нэгэнд хуваалц.", ""], ["Өнөөдөр тэнцвэртэй бай — ажил, амралт, хайр.", ""], ["Өнөөдөр нэг зүйлд гүнзгий анхаар.", ""], ["Өглөө бүр шинэ одны гэрэл асдаг.", ""], ["Өнөөдөр сайхан сэтгэл, хүчтэй хүсэл зориг.", ""], ["Өнөөдөр бусдын шүүмжлэлээс сурч, магтаалд бүү хөөр.", ""], ["Өнөөдөр нүүрээ угааж, сэтгэлээ сэргээ.", ""], ["Өглөө бүр өөрийнхөө төлөө нэг сайн юм хий.", ""], ["Өнөөдөр бага зарцуул, их бүтээ.", ""], ["Өнөөдөр бодол санаагаа тунгалаг ус шиг цэвэр байлга.", ""], ["Өнөөдөр хувцас биш, итгэл чамайг гоёно.", ""], ["Өглөө бүр мөрөөдөл рүүгээ нэг алхам ойртоно.", ""], ["Өнөөдөр дасгалаа алгасах гэж байвал ердөө 5 минут хий.", ""], ["Өнөөдөр сонгодог аялгуу сонсож тархиа амраа.", ""], ["Өнөөдөр эхлээд хий, дараа нь мэдэр.", ""], ["Өглөө бүр шинэ бүжгийн хөдөлгөөн шиг — хөнгөн, итгэлтэй.", ""], ["Өнөөдөр зорилгодоо хүрэх замдаа бүү эргэлз.", ""], ["Өнөөдөр өөрийгөө хайрлаж, дадлаа хүндэл.", ""], ["Өнөөдөр чиний хамгийн сайн өдөр байж болно.", ""], ["Өглөө бүр бие махбодоо талархлаар угт.", ""], ["Өнөөдөр чамин эмэгтэйн нэг дүрмийг сахь: тайван, цэвэрхэн, итгэлтэй.", ""], ["Өнөөдөр хуучин айдсаа шинэ зоригоор соль.", ""], ["Өнөөдөр нэг цаг ч гэсэн бүрэн төвлөрч ажилла.", ""], ["Өглөө бүр шинэ эхлэлийн нууцлаг үнэр.", ""], ["Өнөөдөр хэн ч харахгүй байхад ч зөв зүйл хий.", ""], ["Өнөөдөр төсөвтөө багтаж амьдар.", ""], ["Өнөөдөр гоо сайхны дадлаа хий — арьс, үс, инээмсэглэл.", ""], ["Агуу зүйлс олон жижиг зүйлсийн нийлбэрээр бүтдэг.", "Винсент ван Гог"], ["Өглөө бүр зориг зоригоороо нэмэгддэг.", ""], ["Өнөөдөр бусадтай уралдах биш, өөрийнхөө замаар алх.", ""], ["Өнөөдөр хүч чадалтай, нигүүлсэнгүй, ухаалаг бай.", ""], ["Өнөөдөр чамд бүх зүйл боломжтой.", ""], ["Өглөө бүр төгс бус ч урагшилж буй өөрийгөө хүлээн зөвшөөр.", ""], ["Өнөөдөр ажлын дараа өөртөө амралт өг.", ""], ["Өнөөдөр хэн нэгэнд урам өгөх үг хэл.", ""], ["Өнөөдөр бодлоо биш, үйлдлээ өөрчил.", ""], ["Өглөө бүр өөрийнхөө хамгийн том шүтэн бишрэгч бай.", ""], ["Өнөөдөр хоолоо гэртээ бэлтгэж, мөнгөө хэмнэ.", ""], ["Өнөөдөр урт хугацааны зорилгоо богино хугацааны таашаалд бүү соль.", ""], ["Өнөөдөр алмазаа цуглуул, мөрөөдлөө ойртуул.", ""], ["Өглөө бүр мод шиг тэвчээртэй ургана.", ""], ["Өнөөдөр нэг шинэ зүйл асууж, нэг шинэ зүйл сур.", ""], ["Өнөөдөр гоо сайхан, ухаан, хүчээ нэгэн зэрэг хөгжүүл.", ""], ["Өнөөдөр нэг цэцэг ч болов анзаар.", ""], ["Өглөө бүр өөртөө итгэх нэг шалтгаан ол.", ""], ["Өнөөдөр хоцорсон ажлаа нөхөж, сэтгэлээ хөнгөл.", ""], ["Өнөөдөр дадлуудаа хийж дуусгаад одод шиг гэрэлт.", ""], ["Өнөөдөр чиний түүх үргэлжилж байна — гоё үргэлжлүүл.", ""], ["Өглөө бүр тэнгэр шинэ өнгөтэй — чи ч мөн адил.", ""], ["Өнөөдөр өөрийн үнэ цэнийг мэд.", ""], ["Өнөөдөр эхний алхмаа хий. Шат бүхэлдээ харагдах албагүй.", ""], ["Өнөөдөр хүсэл зоригоо дасгалжуул — жижиг сорилтыг сонго.", ""], ["Өглөө бүр эрүүл, эрч хүчтэй, итгэлтэй.", ""], ["Өнөөдөр өөрийгөө урамшуулах үгээ бич.", ""], ["Өнөөдөр бусдыг биш, өөрийгөө өөрчил.", ""], ["Өнөөдөр хоёр дахь удаагаа бүү алгас.", ""], ["Өглөө бүр мөрөөдөгч, орой бүр хийгч бай.", ""], ["Өнөөдөр гэрэлтэй бод, хүчтэй алх.", ""], ["Өнөөдөр бяцхан алхмууд том аялал болно.", ""], ["Өнөөдөр чамд хэрэгтэй бүх хүч чиний дотор бий.", ""], ["Өглөө бүр шинээр төрж буй мэт амьдар.", ""], ["Өнөөдөр нэг хэрэггүй зүйлээ хаяж, орон зайгаа чөлөөл.", ""], ["Өнөөдөр аз биш, ажил чамайг авч явна.", ""], ["Өнөөдөр тасралтгүй байх нь хамгийн том авьяас.", ""], ["Өглөө бүр өөрийгөө «Сайн уу, хүчирхэг эмэгтэй» гэж мэндэл.", ""], ["Өнөөдөр гоё зүүд биш, гоё бодит байдал бүтээ.", ""], ["Би одоо ч суралцсаар байна.", "Микеланджелод хамааруулдаг"], ["Өнөөдөр сэтгэлийн хөөрлөөр биш, шийдвэрээр ажилла.", ""], ["Өнөөдөр алхам бүрээ таашаа.", ""], ["Өглөө бүр нар шиг тууштай мандаарай.", ""], ["Өнөөдөр урт амьсгаа, богино шалтаг.", ""], ["Өнөөдөр мод чинь нэг алимаар баяжина.", ""], ["Өнөөдөр бол бэлэг — тиймээс «present» гэж нэрлэдэг.", ""], ["Өглөө бүр өнөөдөр хэн болохоо шийд.", ""], ["Өнөөдөр гоо сайхан, ухаан, сахилга — гурвуулаа хамт.", ""], ["Өнөөдөр бүтэлгүйтвэл дахин босоход бэлэн бай.", ""], ["Өнөөдөр өөрийн гэрэлт одоо дага.", ""], ["Өнөөдөр бүжигчин шиг хөнгөн, гэхдээ хүчтэй алх.", ""], ["Өглөө бүр нэг шинэ бодлыг өөртөө бэлэглэ.", ""], ["Өнөөдөр сонгодог аялгуугаар өдрөө эхлүүл — тархи чинь баярлана.", ""], ["Өнөөдөр хоолоо зурсан мэт өнгөлөг болго — ногоо, жимс.", ""], ["Өглөөний нар чамд «Чи чадна» гэж хэлж байна.", ""], ["Өнөөдөр нуруугаа шулуун, мөрөө чөлөөтэй — тайзан дээрх балетчин шиг.", ""], ["Өнөөдөр бүтээлч санаагаа нэг мөрөөр бич.", ""], ["Өнөөдөр нэг жижиг зориг — том өөрчлөлтийн эхлэл.", ""], ["Өглөө бүр өөрийн уран зургийн нэг зураасыг нэм.", ""], ["Өнөөдөр сэтгэлээр биш, төлөвлөгөөгөөр ажилла.", ""], ["Өнөөдөр «дараа» биш, «одоо».", ""], ["Өнөөдөр эрүүл бие, тунгалаг ухаан, дулаан сэтгэл.", ""], ["Өглөө бүр шинэ одны гэрлээр алхаж эхэл.", ""], ["Өнөөдөр жаахан ч гэсэн англиар ярь — дуу хоолой чинь дасна.", ""], ["Өнөөдөр хийх ажлуудаа хамгийн чухлаас нь эрэмбэл.", ""], ["Өнөөдөр өөрийн дотоод хатан хаандаа хүндэтгэл үзүүл.", ""], ["Өглөө бүр эрч хүч сонгох эрх чамд бий.", ""], ["Өнөөдөр нэг хүний нэрийг санаж, түүнтэй дулаахан мэндэл.", ""], ["Өнөөдөр шаргуу хөдөлмөрлө, гэхдээ инээмсэглэхээ бүү март.", ""], ["Өнөөдөр алдаагаа биш, ахицаа тоол.", ""], ["Өглөө бүрийн шийдвэр: би өөрийгөө орхихгүй.", ""], ["Өнөөдөр жаахан ч гэсэн хуримтлалдаа хандив өг — өөртөө.", ""], ["Өнөөдөр гоо сайхан, оюун ухаан хоёроо адил арчил.", ""], ["Өнөөдөр нэг зүйлийг анх удаа хий.", ""], ["Өглөө бүр мод чинь нэг алим хүлээж байна.", ""], ["Өнөөдөр алхам бүр бүжгийн хөдөлгөөн — гоёмсог, итгэлтэй.", ""]];
+const MQ_E=[["Оройн мэнд. Өнөөдөр чи хангалттай хичээлээ — одоо амар.", ""], ["Өнөөдөр сайн болсон гурван зүйлээ санаад инээмсэглэ.", ""], ["Унтахын өмнө утсаа холдуул. Нойр бол гоо сайхны нууц.", ""], ["Дусал дусал хуримтлагдаж далай болно.", "Монгол зүйр үг"], ["Өнөөдөр бүх зүйл болоогүй ч зүгээр. Маргааш дахиад оролдоно.", ""], ["Өнөөдрийн алимаа модон дээрээ хараарай — чи үүнийг ургуулсан.", ""], ["Ядарсан бие амрах эрхтэй. Өөртөө зөөлөн бай.", ""], ["Өнөөдөр сурсан нэг зүйлээ бичээд хадгал.", ""], ["Шөнийн одод шиг чи ч бас харанхуйд гэрэлтдэг.", ""], ["Оройн дүгнэлтээ бичих 2 минут чиний ирээдүйг өөрчилнө.", ""], ["Өнөөдөр чи хэн нэгний амьдралд гэрэл байсан байж магадгүй.", ""], ["Өнөөдөр хийж чадаагүй зүйлээ маргаашийн жагсаалтад шилжүүл, гэм буруугүйгээр.", ""], ["Хүн болох багаасаа, хүлэг болох унаганаасаа.", "Монгол зүйр үг"], ["Талархал бол сэтгэлийн хамгийн гоё хувцас.", ""], ["Тайван унтахын тулд санаа зовнилоо цаасан дээр буулга.", ""], ["Өнөөдөр чи өөрийнхөө төлөө нэг алхам хийлээ. Бахархаарай.", ""], ["Оройн цай, чимээгүй хөгжим, сайхан ном — өдрийн шагнал.", ""], ["Маргааш эрт босохын тулд өнөө орой эрт унт.", ""], ["Өнөөдөр алдсан зүйлээс илүү олсон зүйлээ тоол.", ""], ["Өдрийн төгсгөлд өөртөө «Баярлалаа» гэж хэл.", ""], ["Өнөөдөр хэцүү байсан бол чи түүнийг давлаа гэсэн үг.", ""], ["Хамгийн гоё бүтээл бол өөрийгөө аажмаар бүтээх.", ""], ["Сурсан эрдэм суурин тэвш.", "Монгол зүйр үг"], ["Оройдоо арьсаа арчлаарай — чамин эмэгтэйн зан үйл.", ""], ["Өнөөдөр хийсэн хамгийн сайн шийдвэрээ санаарай.", ""], ["Сарны гэрэл шиг зөөлөн, тайван бай.", ""], ["Өнөөдөр алгассан дадлаа маргааш заавал хий — хоёр дахь удаагаа бүү алгас.", ""], ["Унтахын өмнө маргаашийн гол ажлаа нэг мөрөөр бич.", ""], ["Чиний хөдөлмөр харагдахгүй ч өсөж байна, үндэс шиг.", ""], ["Өнөөдөр хэн нэгэнд гомдсон бол уучилж, сэтгэлээ хөнгөл.", ""], ["Оройн чимээгүй цаг өөртэйгөө ярилцах цаг.", ""], ["Өнөөдрийн ялалтаа тэмдэглэ, хэчнээн жижиг ч бай.", ""], ["Ажил хийвэл дуустал, давс хийвэл уустал.", "Монгол зүйр үг"], ["Нойр бол маргаашийн хүч чадлын цэнэглэгч.", ""], ["Өнөөдөр чи бага ч гэсэн өссөн. Энэ л чухал.", ""], ["Оройдоо бусдыг биш, өөрийнхөө явцыг хар.", ""], ["Өнөөдөр өөрийгөө хайрласан уу? Маргааш бүр илүү хайрла.", ""], ["Шөнө бол бодол санаа цэгцлэх, мөрөөдлөө шинэчлэх цаг.", ""], ["Өнөөдрийн зарлагаа хар. Мөнгөө хянасан эмэгтэй ирээдүйгээ хянадаг.", ""], ["Өдөр бүр төгсдөг, гэхдээ чиний зорилго үргэлжилдэг.", ""], ["Өнөөдөр сайхан үг сонссон уу? Түүнийгээ санаж унт.", ""], ["Хичээвэл бүтэхгүй юм гэж үгүй.", "Монгол зүйр үг"], ["Амрах нь залхуурал биш, ухаалаг сонголт.", ""], ["Өнөөдөр хийсэн бүхэнд чинь баярлалаа, бие минь.", ""], ["Оройн алхалт сэтгэлийг тайвшруулдаг.", ""], ["Өнөөдөр сэтгэл санаагаа тэмдэглээрэй — өөрийгөө ойлгох эхлэл.", ""], ["Маргаашийн хувцсаа өнөө орой бэлд — өглөө хөнгөн болно.", ""], ["Өнөөдөр бүтэлгүйтсэн бол сургамжаа ав, бурууг бүү хий.", ""], ["Одод харанхуйд л харагддаг. Хүнд үе чиний гэрлийг тодруулна.", ""], ["Өнөөдөр хэн чамайг инээлгэв? Түүнд маргааш баярлалаа гэж хэл.", ""], ["Оройн зорилго: дэлгэцгүй 30 минут.", ""], ["Нүд айдаг, гар бүтээдэг.", "Монгол зүйр үг"], ["Өнөөдрийн ялалт өчигдрийн хүсэл байсан.", ""], ["Чиний алмаз биш, чиний дадал жинхэнэ баялаг.", ""], ["Өнөөдөр бүрэн бус байсан ч хагас алим ч алим.", ""], ["Унтахаасаа өмнө гурван гүнзгий амьсгаа ав.", ""], ["Өнөөдөр чи өөрийн түүхэнд нэг хуудас нэмлээ.", ""], ["Тайван шөнө, хүчтэй өглөө.", ""], ["Өнөөдөр сурсан шинэ англи үгээ дахин нэг хэлээд унт.", ""], ["Өөртөө хатуу шүүмжлэгч биш, дулаахан дасгалжуулагч бай.", ""], ["Өнөөдрийн хөдөлмөр маргаашийн итгэл болно.", ""], ["Ганц мод гал болдоггүй, ганц хүн айл болдоггүй.", "Монгол зүйр үг"], ["Оройн хоолоо хөнгөн, нойроо гүн.", ""], ["Чи өнөөдөр хангалттай. Чи үргэлж хангалттай.", ""], ["Өнөөдөр бусдад тусалсан бол чи баян эмэгтэй.", ""], ["Сарны гэрэлд мөрөөдлөө шивнээрэй.", ""], ["Өнөөдрийн бүх ядаргаа чиний өсөлтийн тэмдэг.", ""], ["Оройдоо гэр орноо цэгцэл — сэтгэл ч цэгцэрнэ.", ""], ["Өнөөдөр чи хэлсэн үгэндээ хүрсэн үү? Хүрсэн бол өөрийгөө шагна.", ""], ["Нойргүй шөнийн бодол үнэн биш. Өглөө бүх юм илүү гэгээн.", ""], ["Өнөөдөр гоо сайхнаа арчилсан уу? Өнөө орой цаг гарга.", ""], ["Эрт боссон хүн нэгийг үзнэ, орой унтсан хүн нэгийг сонсоно.", "Монгол зүйр үг"], ["Өдөр бүрийн төгсгөл шинэ эхлэлийн босго.", ""], ["Өнөөдөр ажлаа сайн хийлээ. Одоо өөрийгөө сайн амраа.", ""], ["Оройн тэмдэглэл бол ирээдүйн өөртөө бичсэн захидал.", ""], ["Өнөөдөр нэг ч гэсэн дадлаа хийсэн бол гинж тасраагүй.", ""], ["Хүчирхэг эмэгтэй ч амардаг. Амралт хүчийг сэргээдэг.", ""], ["Өнөөдөр чамайг баярлуулсан нэг мөчийг санаарай.", ""], ["Шөнө чамайг тэвэрч, өглөө шинэ хүч өгнө.", ""], ["Өнөөдрийн алдаанаас нэг сургамж ав, бусдыг нь орхи.", ""], ["Хэлсэн үгэндээ эзэн, хийсэн хэрэгтээ хариуцлагатай.", "Монгол зүйр үг"], ["Оройдоо тайван хөгжим сонсож, тархиа амраа.", ""], ["Өнөөдөр чи өчигдрийн өөрөөсөө нэг алхам урагш.", ""], ["Сэтгэлээ хөнгөл — өнөөдөр болсон зүйлийг өнөөдөрт нь үлдээ.", ""], ["Өнөөдөр хийсэн сайн үйлс чинь чимээгүй ч үнэтэй.", ""], ["Нойр бол хамгийн хямд, хамгийн үр дүнтэй гоо сайхны эмчилгээ.", ""], ["Өнөөдөр хүссэнээ хийж чадаагүй бол маргааш 5 минутаар эхэл.", ""], ["Оройн одод чиний хичээл зүтгэлийг харж байгаа.", ""], ["Өнөөдрийн талархлын жагсаалтдаа өөрийгөө ч бас нэм.", ""], ["Өнөөдөр чи зоригтой байсан уу? Тэр зориг маргааш ч хэрэг болно.", ""], ["Эрдэм сурахад эцэс байхгүй.", "Монгол зүйр үг"], ["Сэтгэлийн амар амгалан бол хамгийн том баялаг.", ""], ["Өнөөдөр бүтээсэн зүйлээ хараад «Сайн байна» гэж хэл.", ""], ["Оройдоо ус уугаарай, гэхдээ унтахын өмнө биш.", ""], ["Өдрийн уралдаан дууслаа. Одоо өөртэйгөө эвтэй бай.", ""], ["Өнөөдөр санаа зовсон зүйлийн ихэнх нь болоогүй, тийм үү?", ""], ["Маргаашийн төлөвлөгөөтэй унтвал өглөө чинь төөрөхгүй.", ""], ["Өнөөдөр урам хугарсан бол энэ түр зуурын үүл гэдгийг сана.", ""], ["Өнөө орой номоо аваад 10 хуудас унш.", ""], ["Өнөөдрийн хамгийн гоё мөч юу байсан бэ? Тэр л амьдрал.", ""], ["Сайн хүнтэй нөхөрлөвөл сарны гэрэл, муу хүнтэй нөхөрлөвөл могойн хор.", "Монгол зүйр үг"], ["Чи бусдад өгсөн шигээ өөртөө ч анхаарал өг.", ""], ["Оройн тэнгэр шиг тунгалаг, тайван бай.", ""], ["Өнөөдөр чамд сорилт өгсөн хүмүүс чамайг хүчирхэгжүүлсэн.", ""], ["Нүдээ аниад өнөөдрийн бүх сайн зүйлсийг дахин үз.", ""], ["Өнөөдөр бүх зүйлд тэнцвэр барьсан уу? Маргааш дахиад хичээ.", ""], ["Оройдоо утсаа бус, өөрийгөө цэнэглэ.", ""], ["Өнөөдөр хэн нэгэнтэй сэтгэл дулаацах яриа өрнүүлсэн үү?", ""], ["Ямар ч өдөр шинээр эхлэх боломжтой. Ялангуяа маргааш.", ""], ["Аавын бийд хүнтэй танилц, агтны бийд газар үз.", "Монгол зүйр үг"], ["Өнөөдөр алгассан зүйлдээ бус, хийсэн зүйлдээ анхаар.", ""], ["Шөнийн нам гүм бол сэтгэлийн бясалгал.", ""], ["Өнөөдөр мөнгө хэмнэсэн бол ирээдүйн чи талархаж байна.", ""], ["Өдрийн хөдөлмөр, шөнийн амралт — амьдралын хэмнэл.", ""], ["Өнөөдөр өөрийгөө өршөөж, маргаашийг найдвартай угт.", ""], ["Оройн дүгнэлт: юу сайн, юуг сайжруулах, юунд талархах.", ""], ["Өнөөдрийн бүх зүйл маргаашийн суурь.", ""], ["Чиний мод өдөр бүр жаахан томорч байна.", ""], ["Өнөөдөр инээсэн үү? Үгүй бол одоо инээмсэглэ.", ""], ["Эрдэмгүй хүн эзэнгүй морьтой адил.", "Монгол зүйр үг"], ["Оройдоо уурлах биш, ойлгохыг сонго.", ""], ["Нойр бол тархины номын сан — өнөөдрийн сурсныг цэгцэлдэг.", ""], ["Өнөөдөр чи бусдын дэмжлэг байсан. Чамайг ч бас дэмжих хүн бий.", ""], ["Оройдоо хувцасаа эвхэж, сэтгэлээ эвх.", ""], ["Өнөөдрийн хамгийн хэцүү мөчийг давсандаа бахархаарай.", ""], ["Шөнө мөрөөдлөө хар, өдөр мөрөөдлөө бүтээ.", ""], ["Өнөөдөр хоолоо ухаалаг сонгосон уу? Бие чинь баярлаж байна.", ""], ["Өдрийн төгсгөлд бие сэтгэлдээ талархаарай.", ""], ["Өнөөдөр хоосон өнгөрсөн мэт санагдсан ч чи амьсгалж, хичээж байсан.", ""], ["Эрдэм номтой хүн далай мэт, эрдэмгүй хүн балай мэт.", "Монгол зүйр үг"], ["Оройн цагаа дуртай урлагтайгаа өнгөрөө — зураг, бүжиг, хөгжим.", ""], ["Өнөөдрийн алмазаа тоолоод маргаашийн шагналаа мөрөөд.", ""], ["Өөрийнхөө төлөө гаргасан цаг хэзээ ч дэмий биш.", ""], ["Өнөөдөр гоё зүйл үзэв үү? Тэр гоо сайхан чиний дотор ч бий.", ""], ["Оройдоо гомдлоо орхиж, хайраа авч үлд.", ""], ["Өнөөдөр алдсан бол маргааш засна. Энэ бол зүгээр л нэг өдөр.", ""], ["Одод тоо томшгүй — чиний боломж ч мөн адил.", ""], ["Өнөөдрийн сахилга бат маргаашийн эрх чөлөө.", ""], ["Оройн 10 минутын бясалгал сэтгэлийг тунгааж өгдөг.", ""], ["Хоосон тэрэг их шажигнана.", "Монгол зүйр үг"], ["Өнөөдөр шинэ зүйл сурсан бол чи өнөөдрийг ялсан.", ""], ["Унтахын өмнө өөртөө сайн үг хэл — тархи чинь сонсож байна.", ""], ["Өнөөдрийн ажлыг сайн хийсэн бол маргааш хөнгөн.", ""], ["Оройдоо эргэн тойрныхоо хүмүүст дулаахан бай.", ""], ["Өнөөдөр бүрэн гүйцэд биш, гэхдээ шударга хичээсэн.", ""], ["Шөнийн гэрэлт одод — чиний дадлууд шиг жижиг ч гэрэлтэй.", ""], ["Өнөөдөр бусдыг шүүхээс илүү ойлгохыг хичээсэн үү?", ""], ["Оройдоо хөлөө амраа, сэтгэлээ тайвшруул.", ""], ["Агт алдвал барьж болно, ам алдвал барьж болохгүй.", "Монгол зүйр үг"], ["Өнөөдрийн туршлагаас маргааш ухаалаг болно.", ""], ["Чиний дотор мянган одтой тэнгэр бий.", ""], ["Өнөөдөр өөрийн хил хязгаараа хамгаалж чадсан уу?", ""], ["Оройн дүгнэлтэд сэтгэл санаагаа шударгаар тэмдэглэ.", ""], ["Өнөөдөр ядарсан бол маргааш шинэ хүч ирнэ.", ""], ["Нойрны өмнөх талархал гүн нойр авчирдаг.", ""], ["Өнөөдөр хүссэн хэмжээндээ хүрээгүй ч чиглэл чинь зөв.", ""], ["Оройдоо өрөөгөө харанхуйлж, биеэ нойронд бэлд.", ""], ["Өнөөдөр нэгэн жижиг баяр — ус уусан, алхсан, уншсан.", ""], ["Долоо хэмжиж нэг огтол.", "Монгол зүйр үг"], ["Өдрийн ачааг цүнхтэйгээ хамт хаалганы хажууд үлдээ.", ""], ["Өнөөдөр алдаа гаргасан бол маргааш илүү ухаалаг.", ""], ["Шөнө бүр мөрөөдлийн галерей руу аялах цаг.", ""], ["Өнөөдөр санхүүгээ хянасан уу? Нэг минут л хэрэгтэй.", ""], ["Оройдоо дүүрэн биш, хангалттай гэж бод.", ""], ["Өнөөдрийн өөрийгөө тэврээрэй.", ""], ["Чи бол жижиг гэрэлтэй ч тогтвортой од.", ""], ["Өнөөдөр зорилгоосоо холдсон бол маргааш эргээд ойрт.", ""], ["Оройдоо өөрийнхөө хамгийн сайн найз бай.", ""], ["Эхийн сэтгэл үрд, үрийн сэтгэл ууланд.", "Монгол зүйр үг"], ["Өнөөдрийн дуусаагүй ажил маргаашийн эхний ажил.", ""], ["Нойр бол чиний гоо сайхан, ухаан, сэтгэлийн сэргээгч.", ""], ["Өнөөдөр зориг гаргасан мөчөө санаарай.", ""], ["Оройдоо өдрөө урлагийн бүтээл мэт хар — өнгө бүр нь үнэ цэнэтэй.", ""], ["Өнөөдөр хүч чадлаа хуваарилж чадсан уу? Маргааш бүр ухаалаг.", ""], ["Шөнийн тэнгэр шиг уужим сэтгэлтэй бай.", ""], ["Өнөөдөр бусдын гэрэлд атаархсан бол өөрийн гэрлээ сана.", ""], ["Оройдоо бага ярьж, их бод.", ""], ["Өнөөдрийн дадлууд чинь чиний ирээдүйн хөрөг.", ""], ["Сайхан үг сэтгэлийн эм.", "Монгол зүйр үг"], ["Өнөөдөр сайхан унтах эрхтэй — чи хичээсэн.", ""], ["Оройдоо ирээдүйн өөртөө нэг өгүүлбэр бич.", ""], ["Өнөөдрийн бяцхан ялалтууд нийлж том ялалт болно.", ""], ["Шөнө бүр өөрийгөө шинэчлэх нууц цех.", ""], ["Өнөөдөр хэцүү хүнтэй тэвчээртэй харьцсан бол чи ялсан.", ""], ["Оройдоо халуун ус, тайван хөгжим, сайхан бодол.", ""], ["Өнөөдөр чамд бэлэг болсон зүйл юу байв?", ""], ["Өдрийн гүйлгээ дууслаа — одоо амар.", ""], ["Хүний сайныг хамт явж мэд, морины сайныг унаж мэд.", "Монгол зүйр үг"], ["Өнөөдөр хүний сэтгэлийг шархлуулсан бол маргааш уучлалт гуй.", ""], ["Оройдоо маргаашийн гурван зорилгоо бич.", ""], ["Өнөөдрийн хичээл чинь маргааш итгэл болно.", ""], ["Шөнө — сэтгэлийн цэвэрлэгээ, өглөө — шинэ эхлэл.", ""], ["Өнөөдөр тасалсан бол гинжээ маргааш дахин холбо.", ""], ["Оройдоо ойр дотныхондоо хайраа илэрхийл.", ""], ["Өнөөдрийн амжилтыг хүлээн зөвшөөр — даруу ч гэсэн.", ""], ["Чиний бүх хүчин чармайлт модонд чинь алим болж байна.", ""], ["Өнөөдөр сэтгэлээр унасан бол энэ бас өнгөрнө.", ""], ["Зөвхөн авьяасаар хэн ч оргилд хүрдэггүй. Хөдөлмөр л авьяасыг суут ухаан болгодог.", "Анна Павлова"], ["Оройдоо шинэ англи үгээ давт, тархи чинь унтахдаа цээжилнэ.", ""], ["Өнөөдрийн хамгийн их баярласан мөчөө тэмдэглэ.", ""], ["Шөнө бол бодлын далай — тайван усанд сэлээрэй.", ""], ["Өнөөдөр бусдыг хүндэлсэн шигээ өөрийгөө ч хүндэл.", ""], ["Оройдоо утасны гэрлийг бус, лааны гэрлийг сонго.", ""], ["Өнөөдрийн хичээл зүтгэлдээ «Баярлалаа» гэж хэл.", ""], ["Нойр бол маргаашийн чиний хамгийн сайн бэлтгэл.", ""], ["Өнөөдөр бүтээгдсэн ч, бүтэлгүйтсэн ч — суралцсан.", ""], ["Оройдоо уучлалт, талархал, хайр.", ""], ["Бэрхшээл оюуныг хүчирхэгжүүлдэг, хөдөлмөр биеийг хүчирхэгжүүлдэг шиг.", "Сенека"], ["Өнөөдрийн бүх зүйлд баярласан уу? Ядаж нэгд нь баярла.", ""], ["Шөнийн одод чамд «Маргааш ч бас гэрэлт» гэж шивнэнэ.", ""], ["Өнөөдөр өөрийн хэмнэлээрээ явсан уу? Энэ бол зөв.", ""], ["Оройдоо биеэ сунга — өдрийн ачааг тайл.", ""], ["Өнөөдрийн үг, үйлсээ дүгнэ — ухаалаг эмэгтэйн зуршил.", ""], ["Маргааш чамайг шинэ одтой тэнгэр хүлээж байна.", ""], ["Өнөөдөр нэг ч гэсэн алим будагдсан бол сайн өдөр.", ""], ["Оройдоо мөрөөдлөө нэг удаа уншаад унт.", ""], ["Амьдралын аз жаргал бодлын чанараас хамаарна.", "Марк Аврелий"], ["Өнөөдрийн бүх гоо сайхныг зүрхэндээ хадгал.", ""], ["Шөнө бүр жаахан ч болов ухаарал авчирдаг.", ""], ["Өнөөдөр гаргасан шийдвэр чинь чамайг тодорхойлно.", ""], ["Оройдоо өөрийгөө шүүмжлэх биш, ойлгох.", ""], ["Өнөөдрийн хамгийн сайн хувилбар чинь хангалттай.", ""], ["Нойронд өгсөн цаг бол амьдралд өгсөн цаг.", ""], ["Өнөөдөр гэрэлтсэн чамдаа баяр хүргэе.", ""], ["Оройдоо үзсэн уран зураг, сонссон аялгуугаа санаарай.", ""], ["Өнөөдрийн бяцхан хэмнэлт маргаашийн том бэлэг.", ""], ["Эхлээд хэн болохоо өөртөө хэл, дараа нь хийх ёстойгоо хий.", "Эпиктет"], ["Шөнийн чимээгүйд өөрийн дотоод дуу хоолойг сонс.", ""], ["Өнөөдөр ч гэсэн чи мөрөөдлөө орхисонгүй.", ""], ["Оройдоо зохистой унтах цагаа баримтал.", ""], ["Өнөөдрийн хүч чадал маргаашийн итгэл.", ""], ["Чи балетчин шиг — бэлтгэлийн хөлс тайзны гэрэл болно.", ""], ["Өнөөдөр санаа зовсон зүйлээ цаасан дээр бичээд орхи.", ""], ["Оройдоо дулаан нөмрөг, дулаан бодол.", ""], ["Өнөөдрийн өдөр чинь чамайг илүү ухаалаг болгосон.", ""], ["Шөнийн тэнгэр мөнхийн, чиний мөрөөдөл ч мөнхийн.", ""], ["Байгаа зүйлээрээ, байгаа газраа, чадах зүйлээ хий.", "Теодор Рузвельт"], ["Өнөөдөр хийсэн хамгийн зөв зүйлээ сана.", ""], ["Оройдоо дэлгэцээс хол, өөрөөсөө ойр бай.", ""], ["Өнөөдрийн жижиг алхмууд чиний аялалд үнэ цэнэтэй.", ""], ["Нойр гүн, бодол тайван, сэтгэл хөнгөн байг.", ""], ["Өнөөдөр хэн нэгний мөрөөдлийг дэмжсэн үү?", ""], ["Оройдоо маргаашийн ялалтаа төсөөл.", ""], ["Өнөөдрийн ядаргаа маргаашийн хүч.", ""], ["Шөнө бүр өөртөө амар амгаланг бэлэглэ.", ""], ["Өнөөдөр бусдыг баярлуулсан бол чи ч баярлах эрхтэй.", ""], ["Хэр удаан явах нь хамаагүй, зогсохгүй л бол.", "Күнзэд хамааруулдаг"], ["Оройдоо бага хоол, их амралт.", ""], ["Өнөөдрийн бүтээлүүд чинь мод шиг ургаж байна.", ""], ["Чиний сахилга бат одод шиг гялалзаж эхэлж байна.", ""], ["Өнөөдөр бүрэн ялалт биш ч, бууж өгөөгүй.", ""], ["Оройдоо сэтгэлээ дуулж, биеэ амраа.", ""], ["Өнөөдрийн хамгийн гоё бодлоо хадгал.", ""], ["Шөнө бол маргаашийн хуудсыг цэвэрлэх цаг.", ""], ["Өнөөдөр өөрийгөө өөрчлөх замд байсан. Энэ л хангалттай.", ""], ["Амжилт бол хэр их мөнгө олохоос биш, бусдын амьдралд ямар өөрчлөлт авчрахаас хамаарна.", "Мишель Обама"], ["Оройдоо талархах гурван хүнээ нэрлэ.", ""], ["Өнөөдрийн тэвчээр маргаашийн жимс.", ""], ["Нойрны өмнө инээмсэглэ — мөрөөдөл чинь гэгээлэг болно.", ""], ["Өнөөдөр урам хугарсан ч чи үргэлжлүүлсэн. Энэ бол хүч.", ""], ["Оройдоо сэтгэлээ цэвэр устай мэт тунгаа.", ""], ["Өнөөдрийн хөдөлмөр чинь харагдахгүй байж болно, гэхдээ тоологдсон.", ""], ["Шөнийн одод шиг тууштай гэрэлт.", ""], ["Өнөөдөр гоё харагдах биш, гоё байхыг хичээсэн.", ""], ["Оройдоо ирээдүйн хүчирхэг өөрийгөө төсөөлөөд унт.", ""], ["Нэг хүүхэд, нэг багш, нэг ном, нэг үзэг дэлхийг өөрчилж чадна.", "Малала Юсафзай"], ["Өнөөдрийн бүх зүйл маргааш илүү гоё болох шалтгаан.", ""], ["Нойр бол хайр — биедээ өгөх хайр.", ""], ["Өнөөдөр чамайг хайрладаг хүмүүсээ санаарай.", ""], ["Оройдоо шинэ дадлын жагсаалтаа харж, урамшаарай.", ""], ["Өнөөдрийн одтой тэнгэрийг харах нэг минут гарга.", ""], ["Шөнө бол бүтээлч бодлын цаг — нэг санаа бич.", ""], ["Өнөөдөр өөрийн гэсэн хэмнэлээ олсон уу?", ""], ["Оройдоо өдрөө өршөөж, маргаашийг угт.", ""], ["Өнөөдрийн гоо сайхан чиний дотор үлдэнэ.", ""], ["Нисэх далавчтай байхад надад хөл юунд хэрэгтэй вэ?", "Фрида Кало"], ["Нойр гүн байх тусам өглөө гэгээлэг.", ""], ["Өнөөдөр бүтэлгүйтсэн дадлаа шийтгэл биш, сургамж гэж хар.", ""], ["Оройдоо сэтгэлийн хүнд ачааг буулга.", ""], ["Өнөөдрийн ялалтын тэмдэглэл — ирээдүйн урам.", ""], ["Шөнө бүр одод чамд «Үргэлжлүүл» гэж хэлдэг.", ""], ["Өнөөдөр бага ч гэсэн хуримтлуулсан уу? Дусал далай болно.", ""], ["Оройдоо өөрийн мөрөөдлийн галерейгаар аял.", ""], ["Өнөөдрийн туршлагад баярлалаа гэж хэл.", ""], ["Бид юуг давтан хийдэг, тэр нь л бид юм.", "Уилл Дюрант"], ["Нойрны өмнө амьсгалаа тоол — 4 амьсгал, 4 барих, 4 гаргах.", ""], ["Өнөөдөр хүч чадлаа зөв зүйлд зарцуулсан уу?", ""], ["Оройдоо уйтгар биш, амар амгаланг сонго.", ""], ["Өнөөдрийн чи маргаашийн чамд урам өгнө.", ""], ["Шөнийн нам гүм чиний сэтгэлийг эмчилнэ.", ""], ["Өнөөдөр нэг алхам ухарсан бол маргааш хоёр алхам урагшил.", ""], ["Оройдоо хайртай хүмүүстээ «Сайхан амраарай» гэж хэл.", ""], ["Өнөөдрийн хүсэл зоригоо хадгал.", ""], ["Нойр бол мөрөөдөлд аялах тасалбар.", ""], ["Амжилт бол өдөр бүр давтдаг жижиг хүчин чармайлтын нийлбэр.", "Роберт Колльер"], ["Өнөөдөр чи хангалттай сайн байсан.", ""], ["Оройдоо өдрийнхөө зургийг сэтгэлдээ будаж үз.", ""], ["Өнөөдрийн хичээл зүтгэл одны гэрэл шиг хожим хүрнэ.", ""], ["Шөнө бүр шинэ мөрөөдлийн үр тарь.", ""], ["Өнөөдөр урт хугацааны зорилгоо мартаагүй. Сайн байна.", ""], ["Оройдоо тайван бай — бүх зүйл цагаа олно.", ""], ["Өнөөдрийн хамгийн их суралцсан зүйлээ хэлж өг.", ""], ["Нойронд бэлдэх зан үйл нь өөрийгөө хүндлэх зан үйл.", ""], ["Өнөөдөр хүчтэй, зөөлөн, ухаалаг байлаа.", ""], ["Урагшлахын нууц бол эхлэх явдал.", "Марк Твенд хамааруулдаг"], ["Оройдоо өдрийн бүх шуугианыг орхи.", ""], ["Өнөөдрийн бүх зүйл сургамж, бэлэг, эсвэл хоёулаа.", ""], ["Шөнийн одод тоологдохгүй ч бүгд гэрэлтэй — чиний сайн үйлс ч мөн адил.", ""], ["Өнөөдөр өөрийгөө бусадтай харьцуулаагүй бол чи эрх чөлөөтэй.", ""], ["Оройдоо мод чинь нэг алимаар баяжсаныг хараарай.", ""], ["Өнөөдрийн ажил дууслаа. Маргаашийн ажил маргаашийнх.", ""], ["Нойрны цаг бол өөртөө өгсөн амлалт.", ""], ["Өнөөдөр тэвчээрээ алдсан бол маргааш дахин олно.", ""], ["Оройдоо гараа тэврээд өөрийгөө магт.", ""], ["Эмэгтэй хүн цайны уут шиг: халуун усанд орох хүртлээ хэр хүчтэйгээ мэддэггүй.", "Элеонор Рузвельтэд хамааруулдаг"], ["Өнөөдрийн бяцхан гэрэл маргааш том гэрэл болно.", ""], ["Шөнө бүр ертөнц амарч, чи ч амар.", ""], ["Өнөөдөр ч гэсэн чи өөрийнхөө төлөө байлаа.", ""], ["Оройдоо сэтгэлийн хамгийн гоё аялгууг сонс.", ""], ["Өнөөдрийн хөдөлмөрийн үр — тайван нойр.", ""], ["Сайхан амраарай, хүчирхэг, чамин, ухаалаг эмэгтэй.", ""], ["Оройн тэнгэрт хамгийн гэрэлт одыг олоод мөрөөдлөө шивнэ.", ""], ["Өнөөдөр чамайг урамшуулсан хүнийг санаарай.", ""], ["Ирээдүйг таамаглах хамгийн сайн арга бол түүнийг бүтээх.", "Питер Друкерт хамааруулдаг"], ["Оройдоо өдрийнхөө хамгийн гоё өнгийг нэрлэ.", ""], ["Өнөөдөр алгассан зүйлээ шийтгэлгүйгээр, амлалтаар соль.", ""], ["Шөнийн нам гүмд сонгодог аялгуу сонсож сэтгэлээ тайвшруул.", ""], ["Өнөөдөр чи бүжигчин шиг унаад дахин боссон.", ""], ["Оройдоо дэвтэртээ нэг зураг зураад үз — сэтгэл чинь баярлана.", ""], ["Өнөөдрийн хамгийн сайн хоол, хамгийн сайн үг, хамгийн сайн үйлс юу байв?", ""], ["Шөнө бол уран бүтээлчийн цаг — нэг санаа тэмдэглэ.", ""], ["Өнөөдөр бусдыг биш, өөрийгөө гайхшруулсан уу?", ""], ["Оройдоо халуун цай ууж, өдрийнхөө түүхийг өөртөө ярь.", ""], ["Эхлэх арга бол ярихаа больж, хийж эхлэх.", "Уолт Диснейд хамааруулдаг"], ["Өнөөдөр ч гэсэн чи мөрөөдлийнхөө эмэгтэй рүү ойртлоо.", ""], ["Шөнийн тэнгэр шиг гүн, тайван, хязгааргүй бай.", ""], ["Өнөөдрийн хөдөлмөрийн шагнал — сайхан нойр.", ""], ["Оройдоо өөрийнхөө нэг гоо сайхныг анзаар.", ""], ["Өнөөдөр сурсан зүйлээ маргааш нэг хүнд зааж өг.", ""], ["Шөнө бүр өөртөө итгэлийн нэг үр тарь.", ""], ["Өнөөдөр уурласан бол амьсгаа аваад өршөө.", ""], ["Оройдоо маргаашийн хувцас, цүнх, зорилгоо бэлд.", ""], ["Өнөөдрийн бүх оролдлого чинь одод шиг тоологдсон.", ""], ["Эмэгтэй хүн хоёр зүйл байх ёстой: дэгжин бөгөөд гайхамшигтай.", "Коко Шанельд хамааруулдаг"], ["Шөнө бүр чамайг ирээдүйн хүчирхэг эмэгтэй хүлээж байна.", ""], ["Өнөөдөр хийсэн сайн зүйлээ хэн ч мэдэхгүй байсан ч чи мэднэ.", ""], ["Оройдоо хөлөө дулаацуулж, сэтгэлээ тайвшруул.", ""], ["Өнөөдөр өөрийн үнэ цэнийг бусдын үгээр хэмжээгүй бол сайн.", ""], ["Шөнийн одод харанхуй байх тусам тод — хэцүү өдөр ч чамайг тодруулна.", ""], ["Өнөөдрийн ялалтад зориулж өөртөө аялгуу сонсго.", ""]];
+/* ===================== v5: Шөнийн тэнгэр · болор · ахиц · хуанли+ · 700 урмын үг ===================== */
+/* ---------- одот тэнгэр ---------- */
+function sky(){if(document.getElementById('sky'))return;const s=document.createElement('div');s.id='sky';s.setAttribute('aria-hidden','true');
+ let seed=11;const R=()=>(seed=(seed*16807)%2147483647)/2147483647;
+ const lay=(n,sz,a)=>Array.from({length:n},()=>`${(R()*100).toFixed(2)}vw ${(R()*100).toFixed(2)}vh 0 ${sz}px rgba(${R()<.18?'255,226,160':R()<.3?'190,210,255':'255,255,255'},${(a+R()*(1-a)).toFixed(2)})`).join(',');
+ s.innerHTML=`<i class="s1" style="box-shadow:${lay(170,0,.25)}"></i><i class="s2" style="box-shadow:${lay(70,.6,.4)}"></i><i class="s3" style="box-shadow:${lay(24,1.1,.6)}"></i><span class="moon"></span><b class="shoot"></b>`;
+ document.body.prepend(s);const sh=s.querySelector('.shoot');
+ const fire=()=>{sh.style.top=(5+Math.random()*35)+'vh';sh.style.left=(30+Math.random()*65)+'vw';sh.classList.remove('go');void sh.offsetWidth;sh.classList.add('go')};
+ setTimeout(fire,2500);setInterval(fire,11000+Math.random()*6000)}
+sky();
+
+/* ---------- 700 урмын үг: өглөө, орой ---------- */
+const MQI=()=>Math.max(0,dn(today())-dn(S.start));
+const motivOf=k=>{const L=k==='m'?MQ_M:MQ_E;return L[MQI()%L.length]};
+function motivHTML(){const hr=new Date().getHours(),m=motivOf('m'),e=motivOf('e'),eo=hr>=17,n=MQI();
+ return `<div class="mtv fx"><div class="mq"><div class="mh"><span>☀️ Өглөөний үг</span><span class="mn">№ ${n%MQ_M.length+1}</span></div><b>${esc(m[0])}</b>${m[1]?`<span class="au">— ${esc(m[1])}</span>`:''}</div>
+ <div class="mq ev ${eo?'':'lock'}"><div class="mh"><span>🌙 Оройн үг</span><span class="mn">№ ${n%MQ_E.length+1}</span></div>${eo?`<b>${esc(e[0])}</b>${e[1]?`<span class="au">— ${esc(e[1])}</span>`:''}`:`<b class="lk">✨ 17:00 цагаас нээгдэнэ</b><span class="au">Өдрөө сайхан өнгөрүүлээд оройдоо эргэж ирээрэй</span>`}</div></div>`}
+function motivPop(){const d=today(),hr=new Date().getHours();S.qShown=S.qShown||{};
+ if(hr>=17&&!S.qShown[d+'e']){S.qShown[d+'e']=1;S.qShown[d+'m']=1;save();const e=motivOf('e');cheer(e[0],e[1]?'— '+e[1]:'Оройн үг · Сайхан амраарай','🌙');return true}
+ if(hr>=5&&hr<17&&!S.qShown[d+'m']){S.qShown[d+'m']=1;save();const m=motivOf('m');cheer(m[0],m[1]?'— '+m[1]:'Өглөөний үг · Өнөөдөр чинийх','☀️');return true}return false}
+setInterval(()=>{if(document.visibilityState!=='hidden'&&!$('.modal'))motivPop()},60000);
+function seenQuotes(){const n=MQI(),o=[];for(let i=n;i>=0&&o.length<800;i--){const dd=addDays(S.start,i);
+  if(i<n||new Date().getHours()>=17)o.push([MQ_E[i%MQ_E.length][0],`🌙 ${dd} · орой${MQ_E[i%MQ_E.length][1]?' · '+MQ_E[i%MQ_E.length][1]:''}`]);
+  o.push([MQ_M[i%MQ_M.length][0],`☀️ ${dd} · өглөө${MQ_M[i%MQ_M.length][1]?' · '+MQ_M[i%MQ_M.length][1]:''}`])}return o}
+
+/* ---------- ахицын тооцоо ---------- */
+const startOK=d=>dn(d)>=dn(S.start)&&dn(d)<=dn(today());
+function dayGems(d){const o=doneOf(d);let s=0;S.habits.forEach(h=>{if(o[h.id])s+=h.pts});const B=S.bonus[d]||{};if(B.all)s+=20;if(B.w)s+=50;if(S.journal[d]&&S.journal[d].pt)s+=10;return s}
+function bestStreak(){let b=0,c=0;for(let d=S.start;dn(d)<=dn(today());d=addDays(d,1)){if(goodDay(d)){c++;b=Math.max(b,c)}else c=0}return b}
+function rangeDays(n){const o=[];for(let i=n-1;i>=0;i--)o.push(addDays(today(),-i));return o}
+function avgP(L){const v=L.filter(startOK);return v.length?v.reduce((a,d)=>a+pctOf(d),0)/v.length:0}
+function monthAvg(ym){const [Y,M]=ym.split('-').map(Number),dim=new Date(Y,M,0).getDate();const L=[];for(let k=1;k<=dim;k++)L.push(Y+'-'+pad(M)+'-'+pad(k));return avgP(L)}
+const prevYM=ym=>{const [Y,M]=ym.split('-').map(Number);const d=new Date(Y,M-2,1);return d.getFullYear()+'-'+pad(d.getMonth()+1)};
+
+/* ---------- SVG графикууд ---------- */
+function lineChart(days,valFn,{h=150,max=1,min=0,unit='%',col='#f3d48a',col2='#b9a2ff'}={}){const W=340,H=h,pl=30,pr=16,pt=12,pb=22,iw=W-pl-pr,ih=H-pt-pb,n=days.length;
+ const xs=i=>pl+(n<2?iw/2:i*iw/(n-1)),ys=v=>pt+ih-((v-min)/(max-min))*ih;const pts=days.map((d,i)=>{const v=startOK(d)?valFn(d):null;return v==null?null:[xs(i),ys(v),d,v]});
+ const seg=[];let cur=[];pts.forEach(p=>{if(p)cur.push(p);else if(cur.length){seg.push(cur);cur=[]}});if(cur.length)seg.push(cur);
+ const path=s=>s.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join('');
+ const grid=[0,.5,1].map(f=>{const v=min+(max-min)*f;return `<path d="M${pl} ${ys(v)}H${W-pr}" stroke="rgba(255,255,255,.12)" stroke-dasharray="3 4"/><text x="${pl-6}" y="${ys(v)+4}" text-anchor="end" font-size="9.5" fill="rgba(230,225,255,.6)">${Math.round(v*(unit==='%'?100:1))}${unit==='%'?'%':''}</text>`}).join('');
+ const step=Math.max(1,Math.ceil(n/6));const lab=days.map((d,i)=>i%step===0||i===n-1?`<text x="${xs(i)}" y="${H-6}" text-anchor="${i===n-1&&n>1?'end':i===0&&n>1?'start':'middle'}" font-size="9.5" fill="rgba(230,225,255,.6)">${+d.slice(8)}/${+d.slice(5,7)}</text>`:'').join('');
+ const id='g'+Math.random().toString(36).slice(2,7);
+ return `<svg viewBox="0 0 ${W} ${H}" class="chart"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${col}" stop-opacity=".45"/><stop offset="1" stop-color="${col2}" stop-opacity="0"/></linearGradient><linearGradient id="${id}l" x1="0" x2="1"><stop offset="0" stop-color="${col2}"/><stop offset="1" stop-color="${col}"/></linearGradient></defs>${grid}${lab}
+ ${seg.map(s=>s.length>1?`<path d="${path(s)}L${s[s.length-1][0].toFixed(1)} ${pt+ih}L${s[0][0].toFixed(1)} ${pt+ih}Z" fill="url(#${id})"/><path d="${path(s)}" fill="none" stroke="url(#${id}l)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>`:'').join('')}
+ ${pts.filter(Boolean).map(p=>`<g class="cpt" data-tip="${p[2]} · ${unit==='%'?Math.round(p[3]*100)+'%':p[3]+unit}"><circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${n>40?1.6:3}" fill="#fff" stroke="${col}" stroke-width="1.2"/><circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="9" fill="transparent"/></g>`).join('')}</svg>`}
+function barChart(items,{h=140,max=null,fmtV=v=>Math.round(v*100)+'%',col=['#f3d48a','#b9a2ff']}={}){const W=340,H=h,pl=8,pr=8,pt=18,pb=22,iw=W-pl-pr,ih=H-pt-pb,n=items.length,bw=iw/n*.62;
+ const mx=max||Math.max(1,...items.map(x=>x[1]));const id='b'+Math.random().toString(36).slice(2,7);
+ return `<svg viewBox="0 0 ${W} ${H}" class="chart"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${col[0]}"/><stop offset="1" stop-color="${col[1]}" stop-opacity=".55"/></linearGradient></defs><path d="M${pl} ${pt+ih}H${W-pr}" stroke="rgba(255,255,255,.18)"/>
+ ${items.map(([l,v,hl],i)=>{const x=pl+i*iw/n+(iw/n-bw)/2,bh=Math.max(v>0?3:0,v/mx*ih);return `<g class="cpt" data-tip="${esc(l)} · ${fmtV(v)}"><rect x="${x.toFixed(1)}" y="${(pt+ih-bh).toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" rx="${Math.min(6,bw/2).toFixed(1)}" fill="url(#${id})" ${hl?'stroke="#fff" stroke-width="1.4"':''}/><rect x="${x.toFixed(1)}" y="${(pt+ih-bh).toFixed(1)}" width="${(bw*.35).toFixed(1)}" height="${bh.toFixed(1)}" rx="3" fill="#fff" opacity=".14"/>${v>0&&n<=14?`<text x="${(x+bw/2).toFixed(1)}" y="${(pt+ih-bh-5).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="800" fill="#f6ecd0">${fmtV(v)}</text>`:''}<text x="${(x+bw/2).toFixed(1)}" y="${H-7}" text-anchor="middle" font-size="9.5" fill="rgba(230,225,255,.65)">${esc(l)}</text></g>`}).join('')}</svg>`}
+function bindCharts(){$$('.cpt').forEach(g=>g.onclick=()=>toast(g.dataset.tip))}
+
+/* ---------- Өнөөдөр: 7 хоногийн жижиг ахиц ---------- */
+function weekMiniHTML(){const L=rangeDays(7),a=avgP(L);
+ return `<div class="card wk fx"><div class="row" style="justify-content:space-between"><h3>📈 Сүүлийн 7 хоног</h3><a href="#habits" class="pill" style="text-decoration:none">Ахиц ›</a></div>
+ <div class="wkb">${L.map(d=>{const p=startOK(d)?pctOf(d):0;return `<div class="${d===today()?'td':''}"><span class="wv"><i style="height:${Math.round(p*100)}%"></i></span><b>${Math.round(p*100)}</b><small>${WD[new Date(d+'T12:00:00').getDay()]}</small></div>`}).join('')}</div>
+ <div class="tiny mut" style="text-align:center;margin-top:6px">Дундаж ${Math.round(a*100)}% · ${a>=.8?'Гайхалтай! Од шиг гэрэлтэж байна ✨':a>=.5?'Сайн явж байна — бага зэрэг нэмээд 80%-д хүрье 💪':'Жижиг алхмаар эхэлье — өнөөдөр 3 дадал 🌱'}</div></div>`}
+
+/* ---------- Ахиц хуудас ---------- */
+let progR=30;
+function progHTML(){const L=rangeDays(progR),a=avgP(L),st=streak(),bs=bestStreak(),tm=today().slice(0,7),pm=prevYM(tm),ma=monthAvg(tm),pa=monthAvg(pm);
+ let good=0,tot=0;for(let d=S.start;dn(d)<=dn(today());d=addDays(d,1)){if(goodDay(d))good++;tot+=Object.keys(doneOf(d)).length}
+ const W=[];for(let w=7;w>=0;w--){const end=addDays(today(),-w*7),days=[];for(let i=6;i>=0;i--)days.push(addDays(end,-i));W.push([`${+days[0].slice(8)}/${+days[0].slice(5,7)}`,avgP(days),w===0])}
+ const cats=Object.keys(CATS).map(k=>{let x=0,y=0;rangeDays(30).filter(startOK).forEach(d=>{const o=doneOf(d);S.habits.filter(h=>h.cat===k&&dueOn(h,d)).forEach(h=>{y++;if(o[h.id])x++})});return [k,y?x/y:null]}).filter(c=>c[1]!==null);
+ const G=rangeDays(14).map(d=>[String(+d.slice(8)),startOK(d)?dayGems(d):0,d===today()]);
+ const moodDays=rangeDays(30).filter(d=>S.journal[d]&&S.journal[d].mood);
+ const diff=Math.round((ma-pa)*100);
+ const msg=a>=.85?['👑','Хатан хааны түвшин!','Чи өөртөө өгсөн амлалтаа бараг өдөр бүр биелүүлж байна.']:a>=.65?['🌟','Од шиг гэрэлтэж байна','Тогтвортой ахиж байна. 80%-ийн босгыг давж гарахад ойрхон.']:a>=.4?['🌙','Сар шиг өсөж байна','Сайн эхлэл. Хамгийн чухал 3 дадлаа өдөр бүр хийвэл огцом ахина.']:['🌱','Эхлэл бол хамгийн чухал','Өнөөдөр ердөө нэг дадлаар эхэл — хоёр дахь удаагаа бүү алгас.'];
+ return `<h1 class="fx">📈 Миний ахиц</h1><p class="mut small">Тоо худал хэлдэггүй. Өдөр бүрийн жижиг алхам чинь энд од болж гэрэлтэнэ.</p>
+ <div class="hero pg"><div class="row" style="flex-wrap:nowrap;gap:14px">${ringSVG(a,Math.round(a*100)+'%')}<div><div class="mut small">Сүүлийн ${progR} хоногийн дундаж</div><div class="serif" style="font-size:24px;line-height:1.2">${msg[0]} ${msg[1]}</div><div class="small" style="opacity:.9;margin-top:4px">${msg[2]}</div></div></div></div>
+ <div class="kpi"><div><b>🔥 ${st}</b><span>одоогийн цуврал</span></div><div><b>🏆 ${bs}</b><span>хамгийн урт цуврал</span></div><div><b>⭐ ${good}</b><span>80%+ өдөр</span></div><div><b>✓ ${fmt(tot)}</b><span>биелүүлсэн дадал</span></div><div><b>💎 ${fmt(S.earned)}</b><span>нийт алмаз</span></div><div><b class="${diff>=0?'up':'dn2'}">${diff>=0?'▲':'▼'} ${Math.abs(diff)}%</b><span>өмнөх сараас</span></div></div>
+ <div class="card"><div class="row" style="justify-content:space-between"><h3>✨ Өдөр бүрийн биелэлт</h3><div class="seg sm2">${[7,30,90].map(n=>`<button data-pr="${n}" class="${progR===n?'on':''}">${n} хоног</button>`).join('')}</div></div>${lineChart(L,pctOf)}<div class="tiny mut" style="text-align:center">Цэг дээр дарж тухайн өдрийг харна</div></div>
+ <div class="card"><h3>🌌 7 хоног бүрийн дундаж</h3>${barChart(W,{max:1})}</div>
+ <div class="card"><h3>🎨 Ангиллаар (30 хоног)</h3>${cats.length?cats.sort((x,y)=>y[1]-x[1]).map(([k,v])=>`<div class="cbar" style="--c:${CATS[k][2]}"><div class="row small" style="justify-content:space-between"><b>${CATS[k][0]} ${CATS[k][1]}</b><span>${Math.round(v*100)}%</span></div><div class="cb2"><i style="width:${Math.round(v*100)}%"></i></div></div>`).join(''):'<div class="tiny mut">Өгөгдөл хуримтлагдаж байна</div>'}
+ ${cats.length>1?`<div class="tiny mut" style="margin-top:8px">💡 Хамгийн сул тал: <b style="color:var(--ink)">${CATS[cats[cats.length-1][0]][1]}</b> — энэ 7 хоногт түүнд анхаарлаа хандуул.</div>`:''}</div>
+ <div class="card"><h3>💎 Өдөр бүр цуглуулсан алмаз (14 хоног)</h3>${barChart(G,{fmtV:v=>String(v),col:['#9fe3ff','#8f7bff']})}</div>
+ <div class="card"><h3>💖 Сэтгэл санааны урсгал</h3>${moodDays.length>=2?lineChart(rangeDays(30),d=>S.journal[d]&&S.journal[d].mood?S.journal[d].mood:null,{max:5,min:1,unit:'',col:'#ffb3cf',col2:'#8f7bff'}).replace(/>1<\/text>/,'>😞</text>').replace(/>5<\/text>/,'>🤩</text>'):'<div class="tiny mut" style="padding:8px 0">Өнөөдөр хуудасны «Өдрийн дүгнэлт»-д сэтгэл санаагаа 2-оос дээш өдөр тэмдэглэвэл энд график гарна.</div>'}</div>
+ <div class="card"><h3>🗓️ Сар бүрийн дундаж</h3>${barChart(Array.from({length:6},(_,i)=>{let ym=tm;for(let k=0;k<5-i;k++)ym=prevYM(ym);return [MN_MON[+ym.slice(5)-1].replace('-р сар',''),monthAvg(ym),i===5]}),{max:1})}<div class="tiny mut" style="text-align:center">сар (дугаараар)</div></div>`}
+
+/* ---------- Хуанли+ ---------- */
+const TAGS={me:['🌸','Хувийн','#f29ac0'],wk:['💼','Ажил','#8fb4ff'],hl:['💪','Эрүүл мэнд','#6fe0aa'],st:['📚','Сургалт','#f0cf7a']};
+const REP={'':'Нэг удаа',d:'Өдөр бүр',wd:'Ажлын өдөр',w:'7 хоног бүр'};
+function repOn(r,d){if(dn(d)<dn(r.start))return false;if(r.end&&dn(d)>dn(r.end))return false;const w=new Date(d+'T12:00:00').getDay();
+ return r.rep==='d'||(r.rep==='wd'&&w>=1&&w<=5)||(r.rep==='w'&&w===new Date(r.start+'T12:00:00').getDay())}
+function plansOf(d){const v=calDay(d);const A=(v.plans||[]).map(p=>Object.assign({},p));(S.rplans||[]).forEach(r=>{if(repOn(r,d))A.push({id:'r'+r.id,t:r.t,time:r.time,rem:r.rem,tag:r.tag,done:!!(r.dd&&r.dd[d]),rep:r.rep})});
+ return A.sort((a,b)=>(a.time||'99').localeCompare(b.time||'99'))}
+function togPlan(d,id){let done;if(id[0]==='r'){const r=(S.rplans||[]).find(x=>'r'+x.id===id);if(!r)return;r.dd=r.dd||{};if(r.dd[d])delete r.dd[d];else r.dd[d]=1;done=!!r.dd[d]}
+ else{const v=calDay(d),x=v.plans.find(p=>p.id===id);if(!x)return;x.done=!x.done;done=x.done;setDay(d,v)}addPts(done?5:-5);save();render();if(done)toast('✓ Биеллээ · +5 💎')}
+function delPlan(d,id){if(id[0]==='r'){const r=(S.rplans||[]).find(x=>'r'+x.id===id);if(r){r.end=addDays(d,-1);if(dn(r.end)<dn(r.start))S.rplans=S.rplans.filter(x=>x!==r)}}
+ else{const v=calDay(d),x=v.plans.find(p=>p.id===id);if(x&&x.done)addPts(-5);v.plans=v.plans.filter(p=>p.id!==id);setDay(d,v)}save();render()}
+const planRow=(x,pre)=>`<div class="pl ${x.done?'on':''}" style="--tg:${(TAGS[x.tag]||TAGS.me)[2]}"><button class="pck" data-${pre}t="${x.id}" aria-label="Тэмдэглэх">${x.done?'✓':''}</button><span class="ptm">${x.time?esc(x.time):'—'}</span><span class="ptx">${esc(x.t)} <span class="tgc">${(TAGS[x.tag]||TAGS.me)[0]} ${(TAGS[x.tag]||TAGS.me)[1]}</span>${x.rep?` <span class="tgc rp">🔁 ${REP[x.rep]}</span>`:''}${x.rem&&x.time?' <span class="tiny">🔔</span>':''}</span>${pre==='p'?`<button class="ghost sm" data-px="${x.id}" aria-label="Устгах">✕</button>`:''}</div>`;
+function todayPlansHTML(){const d=today(),v=calDay(d),L=plansOf(d);
+ return `<div class="card"><div class="row" style="justify-content:space-between"><h3>🗓️ Өнөөдрийн төлөвлөгөө</h3><a href="#cal" class="pill" style="text-decoration:none">Хуанли ›</a></div>${L.length?L.map(x=>planRow(x,'tp')).join(''):`<div class="tiny mut" style="padding:6px 0">Өнөөдөр төлөвлөгөө алга. <a href="#cal">Хуанли</a>-д нэмээрэй.</div>`}${v.note?`<div class="tiny mut" style="margin-top:8px">📝 ${esc(v.note.slice(0,90))}${v.note.length>90?'…':''}</div>`:''}</div>`}
+function bindTodayPlans(){$$('[data-tpt]').forEach(b=>b.onclick=()=>togPlan(today(),b.dataset.tpt))}
+function planTick2(){const n=new Date(),hm=pad(n.getHours())+':'+pad(n.getMinutes()),d=today();S.alFired=S.alFired||{};
+ plansOf(d).forEach(p=>{if(!p.rem||p.done||p.time!==hm)return;const k=d+'|p'+p.id;if(S.alFired[k])return;S.alFired[k]=1;save();ringAlarm({ic:(TAGS[p.tag]||['🗓️'])[0],t:p.t,mel:S.planMel||'swan',pid:p.id})})}
+setInterval(planTick2,15000);
+let calTag='me',calRep='';
+function vCal2(){const t=today();if(!calM)calM=t.slice(0,7);if(!calSel)calSel=t;const [Y,Mo]=calM.split('-').map(Number);
+ const first=new Date(Y,Mo-1,1),dim=new Date(Y,Mo,0).getDate(),lead=(first.getDay()+6)%7;
+ let cells='';for(let i=0;i<lead;i++)cells+='<span class="cd emp"></span>';
+ let nNote=0,nPlan=0,nDone=0,best=null;
+ for(let k=1;k<=dim;k++){const d=Y+'-'+pad(Mo)+'-'+pad(k),c=calDay(d),P=plansOf(d),p=startOK(d)?pctOf(d):-1,j=S.journal[d];
+  if(c.note)nNote++;nPlan+=P.length;nDone+=P.filter(x=>x.done).length;if(p>=0&&(!best||p>best[1]))best=[k,p];
+  const tg=[...new Set(P.map(x=>x.tag||'me'))].slice(0,3);
+  cells+=`<button class="cd ${d===t?'tdy':''} ${d===calSel?'sel':''} ${p>=.999?'full':''} ${dn(d)>dn(t)?'fut':''}" data-cd="${d}" style="--p:${p>0?p.toFixed(2):0}"><span class="dnum">${k}</span><span class="dots">${j&&j.mood?`<span class="dmo">${['','😞','😕','🙂','😊','🤩'][j.mood]}</span>`:''}${c.note?'<i class="dn"></i>':''}${tg.map(x=>`<i class="dt" style="background:${TAGS[x][2]}"></i>`).join('')}</span>${p>=0?`<span class="hb2"><i style="width:${Math.round(p*100)}%"></i></span>`:''}</button>`}
+ const ma=monthAvg(calM);
+ const sel=calDay(calSel),SP=plansOf(calSel),sp=startOK(calSel)?Math.round(pctOf(calSel)*100):null,j=S.journal[calSel],sd=new Date(calSel+'T12:00:00');
+ const ag=[];for(let i=0;i<7;i++){const d=addDays(t,i),L=plansOf(d).filter(x=>!x.done);if(L.length)ag.push([d,L])}
+ return `<h1 class="fx">📅 Хуанли, төлөвлөгч</h1>
+ <div class="card calc" id="calc"><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><button class="ghost sm" id="cprev" aria-label="Өмнөх сар">‹</button><div style="text-align:center"><div class="tiny mut" style="letter-spacing:3px">${Y}</div><b class="serif cm">${MN_MON[Mo-1]}</b></div><button class="ghost sm" id="cnext" aria-label="Дараах сар">›</button></div>
+ <div class="msum"><div><b>${ma?Math.round(ma*100)+'%':'—'}</b><span>дадал</span></div><div><b>${nDone}/${nPlan}</b><span>төлөвлөгөө</span></div><div><b>${nNote}</b><span>тэмдэглэл</span></div><div><b>${best?best[0]:'—'}</b><span>шилдэг өдөр</span></div></div>
+ <div class="cgrid head">${['Да','Мя','Лх','Пү','Ба','Бя','Ня'].map(x=>`<span>${x}</span>`).join('')}</div><div class="cgrid">${cells}</div>
+ <div class="row tiny mut lgd"><span><i class="dn"></i> тэмдэглэл</span>${Object.values(TAGS).map(x=>`<span><i class="dt" style="background:${x[2]}"></i> ${x[1]}</span>`).join('')}<span>🌟 100%</span></div>
+ <div class="tiny mut" style="text-align:center;margin-top:4px">Өнгө тод байх тусам тэр өдөр дадлаа сайн хийсэн · хажуу тийш шудраад сар солино</div>
+ ${calM!==t.slice(0,7)||calSel!==t?'<div class="row" style="justify-content:center;margin-top:8px"><button class="ghost sm" id="ctoday">Өнөөдөр рүү</button></div>':''}</div>
+ <div class="card"><div class="row" style="justify-content:space-between"><h3>${sd.getMonth()+1}-р сарын ${sd.getDate()}, ${WDL[sd.getDay()]}</h3>${sp!=null?`<span class="pill">🍎 ${sp}%</span>`:''}</div>
+ <label>🗓️ Төлөвлөгөө</label>${SP.length?SP.map(x=>planRow(x,'p')).join(''):'<div class="tiny mut" style="padding:6px 0">Төлөвлөгөө алга.</div>'}
+ <div class="addp"><div class="row" style="flex-wrap:nowrap"><input id="ptime" type="time" style="width:116px"><input id="ptext" placeholder="Юу хийх вэ?"></div>
+ <div class="chips" id="ptag">${Object.entries(TAGS).map(([k,v])=>`<button class="chip ${calTag===k?'on':''}" data-tg="${k}" style="--tg:${v[2]}">${v[0]} ${v[1]}</button>`).join('')}</div>
+ <div class="chips" id="prep">${Object.entries(REP).map(([k,v])=>`<button class="chip ${calRep===k?'on':''}" data-rp="${k}">${k?'🔁 ':''}${v}</button>`).join('')}</div>
+ <div class="row" style="margin-top:8px;justify-content:space-between"><label class="row" style="margin:0;gap:6px;font-size:14px"><input type="checkbox" id="prem" checked style="width:auto"> 🔔 Цагт нь аялгуугаар сануулах</label><button class="rose sm" id="padd">➕ Нэмэх</button></div></div>
+ <label style="margin-top:16px">📝 Өдрийн тэмдэглэл</label><textarea id="cnote" rows="6" placeholder="Өнөөдөр юу болов, юу бодов, юу сурав…">${esc(sel.note)}</textarea>
+ <div class="row" style="margin-top:8px"><button class="rose" id="csave">Хадгалах</button><span class="tiny mut" id="csv"></span></div>
+ ${j&&(j.g.some(Boolean)||j.win)?`<div class="quote" style="margin-top:14px"><span class="qe">${['','😞','😕','🙂','😊','🤩'][j.mood]||'🌙'}</span><div>${j.g.filter(Boolean).length?`<b>🙏 ${j.g.filter(Boolean).map(esc).join(' · ')}</b>`:''}${j.win?`<span>🏆 ${esc(j.win)}</span>`:''}</div></div>`:''}</div>
+ <div class="card"><h3>✨ Ойрын 7 хоног</h3>${ag.length?ag.map(([d,L])=>{const x=new Date(d+'T12:00:00');return `<div class="agd" data-go="${d}"><div class="agl"><b>${x.getDate()}</b><span>${d===t?'Өнөөдөр':d===addDays(t,1)?'Маргааш':WDL[x.getDay()]}</span></div><div style="flex:1">${L.map(p=>`<div class="agi" style="--tg:${(TAGS[p.tag]||TAGS.me)[2]}"><i></i>${p.time?`<b>${esc(p.time)}</b> `:''}${esc(p.t)}${p.rep?' 🔁':''}</div>`).join('')}</div></div>`}).join(''):'<div class="tiny mut" style="padding:6px 0">Ойрын 7 хоногт хийх зүйл алга — төлөвлөгөө нэмээрэй.</div>'}</div>
+ <div class="card"><h3>🔎 Тэмдэглэл хайх</h3><input id="csq" placeholder="Үг бичээд хай…" style="margin-top:8px"><div id="csr"></div></div>`}
+vCal2.bind=()=>{$$('[data-cd]').forEach(b=>b.onclick=()=>{calSel=b.dataset.cd;render()});
+ const mv=k=>{const [Y,M]=calM.split('-').map(Number);const d=new Date(Y,M-1+k,1);calM=d.getFullYear()+'-'+pad(d.getMonth()+1);render()};
+ $('#cprev').onclick=()=>mv(-1);$('#cnext').onclick=()=>mv(1);const ct=$('#ctoday');if(ct)ct.onclick=()=>{calM=today().slice(0,7);calSel=today();render()};
+ const cc=$('#calc');let sx=null,sy=0;cc.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});cc.addEventListener('touchend',e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;sx=null;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5)mv(dx<0?1:-1)});
+ $$('[data-tg]').forEach(b=>b.onclick=()=>{calTag=b.dataset.tg;$$('[data-tg]').forEach(x=>x.classList.toggle('on',x===b))});
+ $$('[data-rp]').forEach(b=>b.onclick=()=>{calRep=b.dataset.rp;$$('[data-rp]').forEach(x=>x.classList.toggle('on',x===b))});
+ $('#padd').onclick=()=>{const tx=$('#ptext').value.trim();if(!tx){toast('Юу хийхээ бичнэ үү');return}const o={t:tx,time:$('#ptime').value||'',rem:$('#prem').checked,tag:calTag};
+  if(calRep){S.rplans=S.rplans||[];S.rplans.push(Object.assign({id:uid(),rep:calRep,start:calSel,dd:{}},o))}else{const v=calDay(calSel);v.plans=v.plans||[];v.plans.push(Object.assign({id:uid(),done:false},o));setDay(calSel,v)}
+  const wasRep=calRep;calRep='';save();render();toast(wasRep?`🔁 ${REP[wasRep]} давтагдах төлөвлөгөө нэмэгдлээ`:'🗓️ Төлөвлөгөө нэмэгдлээ')};
+ $$('[data-pt]').forEach(b=>b.onclick=()=>togPlan(calSel,b.dataset.pt));
+ $$('[data-px]').forEach(b=>b.onclick=()=>{if(!b.dataset.s){b.dataset.s=1;b.textContent=b.dataset.px[0]==='r'?'Цаашид устгах?':'?';return}delPlan(calSel,b.dataset.px)});
+ $('#csave').onclick=()=>{const v=calDay(calSel);v.note=$('#cnote').value.trim();setDay(calSel,v);save();$('#csv').textContent='✓ Хадгалагдлаа';setTimeout(render,500)};
+ $$('.agd').forEach(x=>x.onclick=()=>{calSel=x.dataset.go;calM=calSel.slice(0,7);render();scrollTo(0,0)});
+ $('#csq').oninput=e=>{const q=e.target.value.trim().toLowerCase(),r=$('#csr');if(q.length<2){r.innerHTML='';return}const L=Object.entries(S.cal||{}).filter(([d,v])=>(v.note||'').toLowerCase().includes(q)||(v.plans||[]).some(p=>p.t.toLowerCase().includes(q))).sort((a,b)=>b[0].localeCompare(a[0])).slice(0,20);
+  r.innerHTML=L.length?L.map(([d,v])=>`<div class="li" data-go="${d}" style="cursor:pointer"><span>📄</span><span><b>${d}</b><br><span class="tiny mut">${esc((v.note||v.plans.map(p=>p.t).join(', ')).slice(0,80))}</span></span></div>`).join(''):'<div class="tiny mut" style="padding:8px 0">Олдсонгүй</div>';
+  r.querySelectorAll('[data-go]').forEach(x=>x.onclick=()=>{calSel=x.dataset.go;calM=calSel.slice(0,7);render();scrollTo(0,0)})}};
+
+/* ---------- Сонгодог аялгууны том цомог ---------- */
+const MCAT={bal:'🩰 Балет',pia:'🎹 Төгөлдөр хуур',sym:'🎻 Симфони, найрал',op:'🎭 Дуурь, найрал дуу',bar:'🕯️ Барокко',soft:'🌙 Зөөлөн, бүүвэй'};
+Object.assign(MEL,{
+ sugar:['Чайковский — «Шөлхий»: Чихэр сахар дагины бүжиг',96,'B4:.5 G4:.5 B4:.5 A#4:.5 F#4:.5 G4:.5 F#4:.5 F4:.5 E4:1 E4:.5 E4:.5 E4:.5 D#4:.5 D4:1 D4:.5 D4:.5 D4:.5 C#4:.5 C4:1.5 B3:1.5','bal'],
+ morning:['Григ — «Пер Гюнт»: Өглөөний уур амьсгал',100,'B4:1 G#4:1 F#4:1 E4:1 F#4:1 G#4:1 B4:1 G#4:1 F#4:1 E4:1 F#4:.5 G#4:.5 F#4:.5 G#4:.5 B4:1 G#4:1 B4:1 C#5:1 G#4:1 C#5:1 B4:1 G#4:1 F#4:1 E4:3','sym'],
+ hall:['Григ — «Уулын хааны ордонд»',150,'B3:.5 C#4:.5 D4:.5 E4:.5 F#4:.5 D4:.5 F#4:1 F4:.5 C#4:.5 F4:1 E4:.5 C4:.5 E4:1 B3:.5 C#4:.5 D4:.5 E4:.5 F#4:.5 D4:.5 F#4:.5 B4:.5 A4:.5 F#4:.5 D4:.5 F#4:.5 A4:2','sym'],
+ danube:['Штраус — «Цэнхэр Дунай» вальс',150,'D4:1 D4:1 F#4:1 A4:1 A4:2 A5:1 A5:2 F#5:1 F#5:2 D4:1 D4:1 F#4:1 A4:1 A4:2 A5:1 A5:2 G5:1 G5:2 C#4:1 C#4:1 E4:1 B4:1 B4:2 B5:1 B5:2 G5:1 G5:3','sym'],
+ cancan:['Оффенбах — «Канкан»',160,'C4:2 D4:.5 F4:.5 E4:.5 D4:.5 G4:1 G4:1 G4:.5 A4:.5 E4:.5 F4:.5 D4:1 D4:1 D4:.5 F4:.5 E4:.5 D4:.5 C4:.5 C5:.5 B4:.5 A4:.5 G4:.5 F4:.5 E4:.5 D4:.5 C4:2','op'],
+ turca:['Моцарт — «Турк маягийн марш»',130,'B4:.5 A4:.5 G#4:.5 A4:.5 C5:2 D5:.5 C5:.5 B4:.5 C5:.5 E5:2 F5:.5 E5:.5 D#5:.5 E5:.5 B5:.5 A5:.5 G#5:.5 A5:.5 B5:.5 A5:.5 G#5:.5 A5:.5 C6:2','pia'],
+ sym40:['Моцарт — 40-р симфони',140,'D#5:.5 D5:.5 D5:1 D#5:.5 D5:.5 D5:1 D#5:.5 D5:.5 D5:1 A#5:2 A#5:.5 A5:.5 G5:1 G5:.5 F5:.5 D#5:1 D#5:.5 D5:.5 C5:1 C5:2','sym'],
+ twinkle:['Моцарт — «Ах, ээжээ» (Од гялалзана)',110,'C4:1 C4:1 G4:1 G4:1 A4:1 A4:1 G4:2 F4:1 F4:1 E4:1 E4:1 D4:1 D4:1 C4:2 G4:1 G4:1 F4:1 F4:1 E4:1 E4:1 D4:2','soft'],
+ fifth:['Бетховен — 5-р симфони «Хувь заяа»',120,'G4:.5 G4:.5 G4:.5 D#4:3 F4:.5 F4:.5 F4:.5 D4:3 G4:.5 G4:.5 G4:.5 D#4:.5 G#4:.5 G#4:.5 G#4:.5 G4:.5 D#5:.5 D#5:.5 D#5:.5 C5:3','sym'],
+ moon:['Бетховен — «Сарны гэрэл» соната',62,'G#3:.33 C#4:.33 E4:.33 G#3:.33 C#4:.33 E4:.33 G#3:.33 C#4:.33 E4:.33 G#3:.33 C#4:.33 E4:.33 A3:.33 C#4:.33 E4:.33 A3:.33 C#4:.33 E4:.33 A3:.33 D4:.33 F#4:.33 A3:.33 D4:.33 F#4:.33 G#3:.33 C4:.33 F#4:.33 G#3:.33 C#4:.33 E4:.33 G#3:.33 C#4:.33 D#4:.33 F#3:.33 C4:.33 D#4:.33 E4:2','pia'],
+ toccata:['Бах — Токката, ре минор',90,'A5:.25 G5:.25 A5:2 G5:.25 F5:.25 E5:.25 D5:.25 C#5:1 D5:2 A4:.25 G4:.25 A4:2 E4:.5 F4:.5 C#4:.5 D4:2','bar'],
+ jesu:['Бах — «Есүс, хүний хүслийн баяр»',120,'G4:1 A4:1 B4:1 D5:1 C5:1 C5:1 E5:1 D5:1 D5:1 G5:1 F#5:1 G5:1 D5:1 B4:1 G4:1 A4:1 B4:1 C5:1 D5:1 E5:1 D5:1 C5:1 B4:1 A4:1 B4:1 G4:1 F#4:1 G4:3','bar'],
+ prelude:['Бах — До мажор прелюд',110,'C4:.5 E4:.5 G4:.5 C5:.5 E5:.5 G4:.5 C5:.5 E5:.5 C4:.5 E4:.5 G4:.5 C5:.5 E5:.5 G4:.5 C5:.5 E5:.5 C4:.5 D4:.5 A4:.5 D5:.5 F5:.5 A4:.5 D5:.5 F5:.5 B3:.5 D4:.5 G4:.5 D5:.5 F5:.5 G4:.5 D5:.5 F5:.5 C4:.5 E4:.5 G4:.5 C5:.5 E5:2','bar'],
+ air:['Бах — «Соль утсан дээрх ари»',60,'F#5:4 F#5:.5 B5:.5 G5:.5 E5:.5 D5:.5 C#5:.5 D5:.5 C#5:.5 B4:1 B4:.5 C#5:.5 D5:2 A4:2','bar'],
+ halle:['Гендель — «Аллилуяа»',110,'D5:1.5 A4:.5 B4:.5 A4:1.5 D5:1.5 A4:.5 B4:.5 A4:1.5 A4:.5 D5:.5 D5:.5 D5:.5 E5:.5 E5:.5 F#5:1 E5:.5 F#5:.5 G5:1 F#5:1 E5:2 D5:3','op'],
+ tell:['Россини — «Вильгельм Телль»',150,'E4:.5 E4:.5 E4:1 E4:.5 E4:.5 E4:1 E4:.5 E4:.5 A4:1 B4:1 C#5:1 E4:.5 E4:.5 E4:1 E4:.5 E4:.5 E4:1 E4:.5 A4:.5 C#5:1 B4:1 G#4:1 E4:.5 E4:.5 E4:1 E4:.5 E4:.5 E4:1 E4:.5 E4:.5 A4:1 B4:1 C#5:1 A4:.5 C#5:.5 E5:2 D5:1 B4:1 A4:2','op'],
+ gymno:['Сати — «Гимнопеди №1»',72,'F#5:1 A5:1 G5:1 F#5:1 C#5:1 B4:1 C#5:1 D5:1 A4:3 F#4:3 F#5:1 A5:1 G5:1 F#5:1 C#5:1 B4:1 C#5:1 D5:1 A4:3 C#5:3 F#5:4','soft'],
+ largo:['Дворжак — «Шинэ ертөнц»: Ларго',60,'E4:1.5 G4:.5 G4:2 E4:1.5 D4:.5 C4:2 D4:1 E4:1 G4:1 E4:1 D4:4 E4:1.5 G4:.5 G4:2 E4:1.5 D4:.5 C4:2 D4:1 E4:1 D4:1 C4:1 C4:4','soft'],
+ humor:['Дворжак — «Хумореск»',100,'G4:.75 A4:.25 G4:.75 A4:.25 B4:.75 D5:.25 E5:.75 D5:.25 G5:.75 F#5:.25 A5:.75 G5:.25 F#5:.75 A5:.25 G5:.75 E5:.25 D5:2','pia'],
+ bridal:['Вагнер — «Сүйт бүсгүйн найрал дуу»',80,'C4:1 F4:.75 F4:.25 F4:2 C4:1 G4:.75 E4:.25 F4:2 C4:1 F4:.75 A#4:.25 A#4:1 A4:.75 G4:.25 F4:.75 E4:.25 F4:.75 G4:.25 C4:3','op'],
+ nocturne:['Шопен — Ноктюрн, оп.9 №2',66,'A#4:1 G5:2 F5:.5 G5:.5 F5:1.5 D#5:1 A#4:2 G5:1 C5:1 C6:1 G5:1 A#5:1.5 G#5:.5 G5:2 F5:1.5 G5:.5 D5:1 D#5:2','pia'],
+ toreador:['Бизе — «Кармен»: Тореадор',112,'C5:1 D5:.5 C5:.5 A4:1 A4:1 A4:.5 G4:.5 A4:.5 A#4:.5 A4:2 A#4:1 G4:.5 C5:.5 A4:2','op'],
+ habanera:['Бизе — «Кармен»: Хабанера',100,'D5:1.5 C#5:.5 C5:1 C5:1 B4:.66 A#4:.66 A4:.66 G#4:1.5 G4:.5 F#4:.5 G4:.5 F#4:.5 F4:.5 E4:2','op'],
+ surprise:['Гайдн — «Гэнэтийн бэлэг» симфони',100,'C4:1 C4:1 E4:1 E4:1 G4:1 G4:1 E4:2 F4:1 F4:1 D4:1 D4:1 B3:1 B3:1 G3:2 C4:1 C4:1 E4:1 E4:1 G4:1 G4:1 C5:2 A4:1 F4:1 D4:1 B3:1 C4:3','sym'],
+ prom:['Мусоргский — «Үзэсгэлэнгийн зургууд»: Промнад',100,'G4:1 F4:1 A#4:1 C5:.5 F5:.5 D5:1 C5:.5 F5:.5 D5:1 C5:1 A#4:1 C5:1 G4:1 F4:2','pia'],
+ green:['Ардын — «Ногоон ханцуй»',120,'A4:1 C5:2 D5:1 E5:1.5 F5:.5 E5:1 D5:2 B4:1 G4:1.5 A4:.5 B4:1 C5:2 A4:1 A4:1.5 G#4:.5 A4:1 B4:2 G#4:1 E4:2','soft'],
+ swanw:['Чайковский — «Хунт нуур»: Бяцхан хунгуудын бүжиг',130,'F#4:.5 G#4:.5 A4:1 F#4:.5 G#4:.5 A4:1 F#4:.5 G#4:.5 A4:.5 G#4:.5 F#4:.5 E#4:.5 F#4:2 C#5:.5 D5:.5 E5:1 C#5:.5 D5:.5 E5:1 C#5:.5 D5:.5 E5:.5 D5:.5 C#5:.5 B4:.5 C#5:2','bal'],
+ sleepw:['Чайковский — «Нойрсож буй гүнж» вальс',150,'E5:3 D#5:2 E5:1 G5:3 E5:3 D5:3 C#5:2 D5:1 B5:3 B4:3 C5:3 B4:2 C5:1 E5:3 C5:3 B4:3 A4:2 B4:1 G#4:6','bal']
+});
+[['swan','bal'],['elise','pia'],['mozart','sym'],['minuet','bar'],['spring','bar'],['canon','bar'],['joy','sym'],['lull','soft']].forEach(([k,c])=>{if(MEL[k]&&!MEL[k][3])MEL[k][3]=c});
+function albumHTML(){return Object.entries(MCAT).map(([c,n])=>{const L=Object.entries(MEL).filter(([k,v])=>(v[3]||'soft')===c);if(!L.length)return '';
+ return `<div class="alc"><div class="alh">${n} <span class="tiny mut">${L.length}</span></div>${L.map(([k,v])=>`<div class="li"><span>🎵</span><span style="flex:1"><b>${esc(v[0])}</b></span><button class="ghost sm" data-alp="${k}" aria-label="Сонсох">▶</button></div>`).join('')}</div>`}).join('')}
+function melOptions(sel){return Object.entries(MCAT).map(([c,n])=>`<optgroup label="${n}">${Object.entries(MEL).filter(([k,v])=>(v[3]||'soft')===c).map(([k,v])=>`<option value="${k}" ${sel===k?'selected':''}>${esc(v[0])}</option>`).join('')}</optgroup>`).join('')}
+
+/* ---------- рендер ---------- */
+const V={today:vToday,cal:vCal2,habits:vHabits,alarms:vAlarms,rewards:vRewards,money:vMoney,path:vPath};
+function render(){route=(location.hash.slice(1)||'today');if(!V[route])route='today';
+ $('#nav').innerHTML=TABS.map(([k,i,t])=>`<a href="#${k}" class="${route===k?'on':''}"><span>${i}</span>${t}</a>`).join('');
+ $('#ptsb').textContent='💎 '+fmt(S.pts);const y=scrollY;$('#app').innerHTML=V[route]();(V[route].bind||(()=>{}))()}
+addEventListener('hashchange',()=>{closeM();render();scrollTo(0,0)});
+function daily(){const t=today();if(S.lastOpen===t)return;const prev=Object.keys(S.log).filter(d=>d<t&&Object.keys(S.log[d]).length).sort().pop();const gap=prev?dn(t)-dn(prev):0;S.lastOpen=t;save();
+ if(gap>=3)cheer(`Эргэн ирсэнд баяртай байна! 🤗`,`${gap-1} өдөр завсарласан ч зүгээр. Өнөөдөр бол шинэ эхлэл — ердөө нэг дадлаас эхэл.`,'🌅');
+ else if(!motivPop()){const m=MINE[Math.floor(Math.random()*MINE.length)];cheer(m[0],'Өнөөдөр ч гэсэн өөртөө өгсөн амлалтаа биелүүлье.',m[1])}}
+render();setTimeout(daily,900);
+try{if('serviceWorker' in navigator&&location.protocol==='https:'&&window.top===window)navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
+(async()=>{const C=window.claude;if(!C||!C.use)return;try{const [db,us]=await Promise.all(['db','user'].map(n=>C.use(n).catch(()=>null)));if(!db||!us)return;const id=await us.id();if(!id)return;
+ DOC=db.collection('data/users/'+id).doc('state');const snap=await Promise.race([DOC.get(),new Promise(r=>setTimeout(()=>r(null),10000))]);const v=snap&&(snap.data?snap.data():snap);const j=v&&v.json?JSON.parse(v.json):null;
+ if(j&&j.ts>S.ts){S=Object.assign(fresh(),j);migrate();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}render()}else if(S.ts)DOC.set({json:JSON.stringify(S)}).catch(()=>{})}catch(e){}})();
+})();
+</script>
+</body>
+</html>
